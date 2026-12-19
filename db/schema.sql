@@ -63,7 +63,8 @@ CREATE TABLE IF NOT EXISTS problems (
   skipped INTEGER NOT NULL DEFAULT 0,
   reason TEXT,
   compare TEXT NOT NULL DEFAULT 'exact',
-  design TEXT
+  design TEXT,
+  join_flag INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS testcases (

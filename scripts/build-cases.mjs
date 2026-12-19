@@ -521,7 +521,10 @@ function parseExpected(ret, raw) {
     while (arr.length && arr[arr.length - 1] === null) arr.pop();
     return '[' + arr.map(x => x === null ? 'null' : x).join(',') + ']';
   }
-  if (ret === 'node') return parseExpected('int[]', t);
+  if (ret === 'node') {
+    if (t === '#') return '[]';
+    return parseExpected('int[]', t);
+  }
   if (ret === 'randomnode') {
     const rows = t.split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split(/[\s,]+/).filter(Boolean).map(Number));
     return JSON.stringify(rows);
@@ -724,6 +727,16 @@ const ADAPTERS = {
     const lines = nonEmpty(raw);
     const n = Number(lines[0]);
     return [lines.slice(1, 1 + n).map(l => splitNumbers(l).map(Number))];
+  },
+  // 相交链表：三行分别为前缀 A、前缀 B、共享后缀
+  '相交链表': raw => {
+    const lines = nonEmpty(raw);
+    const seg = line => {
+      const toks = splitNumbers(line || '');
+      const k = toks.length ? Number(toks[0]) : 0;
+      return toks.slice(1, 1 + k).map(Number);
+    };
+    return [seg(lines[0] || '0'), seg(lines[1] || '0'), seg(lines[2] || '0')];
   }
 };
 
@@ -804,7 +817,8 @@ const COMPARE = {
   'hot100:top-k-frequent-elements': 'topk_freq',
   'hot100:flatten-binary-tree-to-linked-list': 'ignore_null',
   'hot100:n-queens': 'queens',
-  'hot100:lowest-common-ancestor-of-a-binary-tree': 'first_value'
+  'hot100:lowest-common-ancestor-of-a-binary-tree': 'first_value',
+  'hot100:intersection-of-two-linked-lists': 'first_value'
 };
 
 // 示例输出与 LeetCode 返回值结构差异过大，暂不转函数模式
@@ -880,7 +894,11 @@ for (const c of DATA.collections) {
               const adapter = ADAPTERS[q.title];
               const adapted = adapter ? adapter(e.input) : null;
               const args = adapted || parseArgs(q, sig, e.input);
-              if (args.length !== sig.params.length) {
+              const isJoin = q.id === 'hot100:intersection-of-two-linked-lists';
+              if (isJoin && args[2].length === 0 && String(e.expectedOutput).trim() !== '#') {
+                throw new Error('示例前缀与共享后缀不一致');
+              }
+              if (!isJoin && args.length !== sig.params.length) {
                 throw new Error(`解析出 ${args.length} 个参数，与签名 ${sig.params.length} 个不一致`);
               }
               const expected = parseExpected(compareType, e.expectedOutput);
@@ -893,7 +911,7 @@ for (const c of DATA.collections) {
           if (!cases.length) {
             reason = skippedReasons[0] || '示例无法转换成函数参数';
           } else {
-            entry = { mode: 'func', signature: formatSignature(sig), name: sig.name, params: sig.params, ret: sig.ret, compare: COMPARE[q.id] || 'exact', cases, skipped: examples.length - cases.length };
+            entry = { mode: 'func', signature: formatSignature(sig), name: sig.name, params: sig.params, ret: sig.ret, compare: COMPARE[q.id] || 'exact', join: q.id === 'hot100:intersection-of-two-linked-lists', cases, skipped: examples.length - cases.length };
             if (VERBOSE && skippedReasons.length) {
               stats.skipDetails.push({ title: q.title, id: q.id, reasons: skippedReasons });
             }
@@ -917,13 +935,13 @@ for (const c of DATA.collections) {
   }
 }
 
-const insProblem = db.prepare('INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare, design) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+const insProblem = db.prepare('INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare, design, join_flag) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 const insCase = db.prepare('INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES(?, ?, ?, ?, ?, ?)');
 db.exec('BEGIN');
 try {
   db.exec('DELETE FROM testcases; DELETE FROM problems;');
   for (const [qid, p] of Object.entries(pack.problems)) {
-    insProblem.run(qid, p.mode, p.signature || null, p.name || null, p.ret || null, JSON.stringify(p.params || []), p.skipped || 0, p.reason || null, p.compare || 'exact', p.design ? JSON.stringify(p.design) : null);
+    insProblem.run(qid, p.mode, p.signature || null, p.name || null, p.ret || null, JSON.stringify(p.params || []), p.skipped || 0, p.reason || null, p.compare || 'exact', p.design ? JSON.stringify(p.design) : null, p.join ? 1 : 0);
     (p.cases || []).forEach((c, i) => {
       insCase.run(qid, i + 1, c.input ?? null, c.args === undefined ? null : JSON.stringify(c.args), c.expected ?? null, c.expectedText ?? null);
     });

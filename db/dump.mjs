@@ -38,7 +38,7 @@ export function dumpDatabase(db) {
   ], db.prepare('SELECT * FROM questions ORDER BY collection_id, group_id, sort').all()));
   parts.push(...insert('examples', ['question_id', 'sort', 'input', 'expected_output', 'explanation'],
     db.prepare('SELECT * FROM examples ORDER BY question_id, sort').all()));
-  parts.push(...insert('problems', ['question_id', 'mode', 'signature', 'name', 'ret', 'params', 'skipped', 'reason', 'compare', 'design'],
+  parts.push(...insert('problems', ['question_id', 'mode', 'signature', 'name', 'ret', 'params', 'skipped', 'reason', 'compare', 'design', 'join_flag'],
     db.prepare('SELECT * FROM problems ORDER BY question_id').all()));
   parts.push(...insert('testcases', ['question_id', 'idx', 'input', 'args', 'expected', 'expected_text'],
     db.prepare('SELECT * FROM testcases ORDER BY question_id, idx').all()));

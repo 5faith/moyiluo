@@ -163,7 +163,7 @@ npm run db:init
 | `npm run db:rebuild` | 同 `npm run cases` |
 | `npm run verify` | 校验函数模式调用壳 |
 
-原理题的方法签名来自 LeetCode 中文站：目前 182 道为函数模式、4 道为设计类模式；仅「相交链表」因示例包含相交位置编码，暂按标准输入/输出判题。
+原理题的方法签名来自 LeetCode 中文站：目前 183 道为函数模式、4 道为设计类模式，187 道题全部接入在线判题。
 
 ## HTTP 接口
 

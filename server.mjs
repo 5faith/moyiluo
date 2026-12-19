@@ -91,6 +91,7 @@ function getProblem(id) {
     reason: p.reason || '',
     compare: p.compare || 'exact',
     design: p.design ? JSON.parse(p.design) : null,
+    join: !!p.join_flag,
     cases
   };
 }
