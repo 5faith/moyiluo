@@ -842,14 +842,22 @@ function render(){
 
 /* ---------- theme ---------- */
 const root = document.documentElement;
+// 安卓外壳据此同步状态栏图标与底色（浏览器里没有这个对象，直接跳过）
+function syncShellTheme(){
+  try {
+    if (window.CampShell && window.CampShell.setDark) window.CampShell.setDark(root.dataset.theme === 'dark');
+  } catch (e) {}
+}
 const saved = localStorage.getItem('camp-theme');
 if (saved) root.dataset.theme = saved;
 $('#theme').onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('camp-theme', root.dataset.theme);
   $('#theme').textContent = root.dataset.theme === 'dark' ? '浅色' : '深色';
+  syncShellTheme();
 };
 $('#theme').textContent = root.dataset.theme === 'dark' ? '浅色' : '深色';
+syncShellTheme();
 
 /* ---------- search ---------- */
 let timer = null;
