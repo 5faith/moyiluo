@@ -62,7 +62,8 @@ CREATE TABLE IF NOT EXISTS problems (
   params TEXT NOT NULL DEFAULT '[]',
   skipped INTEGER NOT NULL DEFAULT 0,
   reason TEXT,
-  compare TEXT NOT NULL DEFAULT 'exact'
+  compare TEXT NOT NULL DEFAULT 'exact',
+  design TEXT
 );
 
 CREATE TABLE IF NOT EXISTS testcases (

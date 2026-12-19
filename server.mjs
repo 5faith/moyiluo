@@ -6,7 +6,7 @@ import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { openDatabase, DEFAULT_DB } from './db/init.mjs';
-import { genHarness } from './lib/harness.mjs';
+import { genHarness, genDesignHarness } from './lib/harness.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -90,6 +90,7 @@ function getProblem(id) {
     skipped: p.skipped || 0,
     reason: p.reason || '',
     compare: p.compare || 'exact',
+    design: p.design ? JSON.parse(p.design) : null,
     cases
   };
 }
@@ -284,7 +285,54 @@ function normalizeIgnoreNull(text) {
   }
 }
 
-function sameFuncOutput(problem, actual, expected) {
+// N 皇后：实际返回棋盘字符串，统一转成每行的皇后列下标后排序比较
+function normalizeQueens(text, actual) {
+  try {
+    const v = JSON.parse(text);
+    if (!Array.isArray(v)) return text;
+    const sols = v.map(sol => Array.isArray(sol)
+      ? sol.map(x => actual ? String(x).indexOf('Q') : Number(x))
+      : []);
+    sols.sort((a, b) => {
+      const sa = JSON.stringify(a);
+      const sb = JSON.stringify(b);
+      return sa < sb ? -1 : sa > sb ? 1 : 0;
+    });
+    return JSON.stringify(sols);
+  } catch {
+    return text;
+  }
+}
+
+// 前 K 个高频元素：并列时允许任意一组，只比较频率分布
+function checkTopK(actualText, expectedText, input) {
+  try {
+    const a = JSON.parse(actualText);
+    const b = JSON.parse(expectedText);
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    if (new Set(a).size !== a.length) return false;
+    const lines = String(input || '').split('\n').map(s => s.trim()).filter(Boolean);
+    const nums = lines.length > 1 ? lines[1].split(/\s+/).filter(Boolean).map(Number) : [];
+    const freq = new Map();
+    for (const n of nums) freq.set(n, (freq.get(n) || 0) + 1);
+    const fa = a.map(x => freq.get(x) || 0).sort((x, y) => x - y);
+    const fb = b.map(x => freq.get(x) || 0).sort((x, y) => x - y);
+    return JSON.stringify(fa) === JSON.stringify(fb);
+  } catch {
+    return false;
+  }
+}
+
+// 最近公共祖先：只比较返回子树的根节点值
+function normalizeFirst(text) {
+  try {
+    const v = JSON.parse(text);
+    if (Array.isArray(v)) return JSON.stringify(v.length ? [v[0]] : []);
+  } catch {}
+  return text;
+}
+
+function sameFuncOutput(problem, actual, expected, testcase = {}) {
   const ret = problem.ret;
   const compare = problem.compare || 'exact';
   let a = String(actual).trim();
@@ -296,6 +344,14 @@ function sameFuncOutput(problem, actual, expected) {
   } else if (compare === 'ignore_null') {
     a = normalizeIgnoreNull(a);
     b = normalizeIgnoreNull(b);
+  } else if (compare === 'queens') {
+    a = normalizeQueens(a, true);
+    b = normalizeQueens(b, false);
+  } else if (compare === 'first_value') {
+    a = normalizeFirst(a);
+    b = normalizeFirst(b);
+  } else if (compare === 'topk_freq') {
+    return checkTopK(a, b, testcase.input);
   }
   if (ret === 'double') {
     const x = Number(a);
@@ -441,7 +497,7 @@ async function judgeFunc(q, pack, code) {
         else {
           hasResult = true;
           actual = res;
-          st = sameFuncOutput(pack, res, c.expected) ? 'passed' : 'wrong_answer';
+          st = sameFuncOutput(pack, res, c.expected, c) ? 'passed' : 'wrong_answer';
         }
       }
       results.push({
@@ -476,6 +532,74 @@ async function judgeFunc(q, pack, code) {
   }
 }
 
+async function judgeDesign(q, pack, code) {
+  if (!pack || !pack.design || !pack.cases.length) {
+    return { status: 400, body: { error: '该题暂无可用设计类用例' } };
+  }
+  let harness;
+  try {
+    harness = genDesignHarness(pack.design, pack.cases);
+  } catch (err) {
+    return { status: 500, body: { error: '生成设计类调用壳失败：' + err.message } };
+  }
+
+  const className = pack.design.className;
+  const started = Date.now();
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'moyiluo-judge-'));
+  try {
+    await fs.writeFile(path.join(dir, className + '.java'), 'import java.util.*;\n' + code, 'utf8');
+    await fs.writeFile(path.join(dir, 'Main.java'), harness, 'utf8');
+    const build = await runProcess(JAVAC, compileArgs([className + '.java', 'Main.java']), { cwd: dir, timeoutMs: COMPILE_TIMEOUT });
+    const failure = compileFailure(build, started);
+    if (failure) return failure;
+
+    const limit = parseTimeLimit(q.timeLimit) + JVM_STARTUP_GRACE;
+    const results = [];
+    for (let i = 0; i < pack.cases.length; i++) {
+      const c = pack.cases[i];
+      const run = await runProcess(JAVA, javaArgs(dir, [String(i)]), { cwd: dir, timeoutMs: limit });
+      let st;
+      let actual = '';
+      if (run.spawnError) st = 'internal_error';
+      else if (run.timedOut) st = 'timeout';
+      else if (run.overflow) st = 'output_limit';
+      else if (run.code !== 0) st = 'runtime_error';
+      else {
+        actual = String(run.stdout).trim();
+        st = sameOutput(actual, c.expected) ? 'passed' : 'wrong_answer';
+      }
+      results.push({
+        index: i + 1,
+        status: st,
+        label: CASE_LABEL[st] || st,
+        timeMs: run.timeMs || 0,
+        input: c.input,
+        expected: c.expected,
+        stdout: clip(actual || run.stdout),
+        stderr: clip(run.stderr)
+      });
+    }
+
+    const passed = results.filter(c => c.status === 'passed').length;
+    const overall = passed === results.length ? 'accepted' : results.find(c => c.status !== 'passed').status;
+    return {
+      status: 200,
+      body: {
+        mode: 'design',
+        status: overall,
+        total: results.length,
+        passed,
+        skipped: pack.skipped || 0,
+        timeMs: Date.now() - started,
+        compileError: null,
+        cases: results
+      }
+    };
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
 async function judge({ problemId, code }) {
   const q = getQuestion(problemId);
   if (!q) return { status: 404, body: { error: '题目不存在：' + problemId } };
@@ -484,6 +608,7 @@ async function judge({ problemId, code }) {
   const mode = pack?.mode || (q.method ? null : 'acm');
 
   if (mode === 'func') return judgeFunc(q, pack, code);
+  if (mode === 'design') return judgeDesign(q, pack, code);
   if (mode !== 'acm') {
     return { status: 400, body: { error: '该题暂未开放在线判题（用例未生成或函数签名类型暂不支持）' } };
   }

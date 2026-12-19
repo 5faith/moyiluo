@@ -509,6 +509,11 @@ function parseExpected(ret, raw) {
     const n = Number(t.replace(/\s+/g, ''));
     return Number.isFinite(n) ? String(n) : null;
   }
+  if (ret === 'ulong[]') {
+    const s = t.replace(/^\[/, '').replace(/\]$/, '').trim();
+    const toks = s ? s.split(/[\s,]+/).filter(Boolean) : [];
+    return '[' + toks.map(x => BigInt(x).toString()).join(',') + ']';
+  }
   if (ret === 'char') return t.length === 1 ? t : null;
   if (ret === 'tree') {
     const toks = t.split(/\s+/).filter(Boolean);
@@ -517,6 +522,10 @@ function parseExpected(ret, raw) {
     return '[' + arr.map(x => x === null ? 'null' : x).join(',') + ']';
   }
   if (ret === 'node') return parseExpected('int[]', t);
+  if (ret === 'randomnode') {
+    const rows = t.split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split(/[\s,]+/).filter(Boolean).map(Number));
+    return JSON.stringify(rows);
+  }
   if (ret === 'list<int>' || ret === 'list<long>') return parseExpected(ret === 'list<long>' ? 'long[]' : 'int[]', t);
   if (ret === 'list<string>') return parseExpected('string[]', t);
   if (ret === 'list<list<int>>') {
@@ -690,11 +699,95 @@ const ADAPTERS = {
     const m = Number(splitNumbers(lines[0])[0]);
     return [parseCharRows(lines.slice(2, 2 + m).join('\n')), lines[1]];
   },
-  // 单词拆分：部分示例只有 "词数 + 单词"，此时把单词同时作为 s 与词典
-  '单词拆分': raw => {
+  // 二叉树守卫：层序用逗号分隔
+  '二叉树守卫': raw => [parseTree(String(raw).replace(/,/g, ' '))],
+  // 最近公共祖先：首行 p q，第二行层序
+  '二叉树的最近公共祖先': raw => {
     const lines = nonEmpty(raw);
-    if (lines.length === 2 && INT_RE.test(lines[0])) return [lines[1], [lines[1]]];
-    return null;
+    const [p, q] = splitNumbers(lines[0]).map(Number);
+    return [parseTree(lines[1]), p, q];
+  },
+  // 合并 K 个链表：首行 k，其后每行 "n + n 个值"
+  '合并 K 个升序链表': raw => {
+    const lines = nonEmpty(raw);
+    const k = Number(lines[0]);
+    const lists = [];
+    for (let i = 1; i <= k; i++) {
+      const toks = splitNumbers(lines[i] || '');
+      const n = toks.length ? Number(toks[0]) : 0;
+      lists.push(toks.slice(1, 1 + n).map(Number));
+    }
+    return [lists];
+  },
+  // 随机链表：首行 n，其后每行 "值 random 下标"
+  '随机链表的复制': raw => {
+    const lines = nonEmpty(raw);
+    const n = Number(lines[0]);
+    return [lines.slice(1, 1 + n).map(l => splitNumbers(l).map(Number))];
+  }
+};
+
+/* ---------- 设计类题目 ---------- */
+
+function designArg(type, tok) {
+  if (type === 'int') return /^-?\d+$/.test(tok) ? Number(tok) : (tok.length === 1 ? tok.charCodeAt(0) - 97 : Number(tok));
+  if (type === 'double') return Number(tok);
+  return tok;
+}
+
+function designOps(lines, spec) {
+  return lines.slice(1).map(line => {
+    const toks = line.split(/\s+/).filter(Boolean);
+    const name = toks[0];
+    const def = spec.ops[name];
+    if (!def) throw new Error('未知操作：' + name);
+    return { name, args: toks.slice(1).map((t, i) => designArg(def.params[i] || 'string', t)) };
+  });
+}
+
+const DESIGN_SPECS = {
+  'hot100:min-stack': {
+    className: 'MinStack',
+    ctor: [],
+    ops: {
+      push: { method: 'push', params: ['int'], ret: 'void' },
+      pop: { method: 'pop', params: [], ret: 'void' },
+      top: { method: 'top', params: [], ret: 'int' },
+      min: { method: 'getMin', params: [], ret: 'int' }
+    },
+    parse: (raw, spec) => ({ ctor: [], ops: designOps(nonEmpty(raw), spec) })
+  },
+  'hot100:implement-trie-prefix-tree': {
+    className: 'Trie',
+    ctor: [],
+    ops: {
+      insert: { method: 'insert', params: ['string'], ret: 'void' },
+      contains: { method: 'search', params: ['string'], ret: 'boolean' },
+      prefix: { method: 'startsWith', params: ['string'], ret: 'boolean' }
+    },
+    parse: (raw, spec) => ({ ctor: [], ops: designOps(nonEmpty(raw), spec) })
+  },
+  'hot100:lru-cache': {
+    className: 'LRUCache',
+    ctor: ['int'],
+    ops: {
+      get: { method: 'get', params: ['int'], ret: 'int' },
+      put: { method: 'put', params: ['int', 'int'], ret: 'void' }
+    },
+    parse: (raw, spec) => {
+      const lines = nonEmpty(raw);
+      const capacity = Number(splitNumbers(lines[0])[0]);
+      return { ctor: [capacity], ops: designOps(lines, spec) };
+    }
+  },
+  'hot100:find-median-from-data-stream': {
+    className: 'MedianFinder',
+    ctor: [],
+    ops: {
+      add: { method: 'addNum', params: ['int'], ret: 'void' },
+      median: { method: 'findMedian', params: [], ret: 'double' }
+    },
+    parse: (raw, spec) => ({ ctor: [], ops: designOps(nonEmpty(raw), spec) })
   }
 };
 
@@ -708,15 +801,14 @@ const COMPARE = {
   'hot100:generate-parentheses': 'unordered_rows',
   'hot100:letter-combinations-of-a-phone-number': 'unordered_rows',
   'hot100:palindrome-partitioning': 'unordered_rows',
-  'hot100:top-k-frequent-elements': 'unordered_rows',
-  'hot100:flatten-binary-tree-to-linked-list': 'ignore_null'
+  'hot100:top-k-frequent-elements': 'topk_freq',
+  'hot100:flatten-binary-tree-to-linked-list': 'ignore_null',
+  'hot100:n-queens': 'queens',
+  'hot100:lowest-common-ancestor-of-a-binary-tree': 'first_value'
 };
 
 // 示例输出与 LeetCode 返回值结构差异过大，暂不转函数模式
-const SKIP_FUNC = {
-  'hot100:n-queens': 'N 皇后示例输出为棋盘列坐标，暂不支持函数模式',
-  'hot100:top-k-frequent-elements': '前 K 个高频元素存在并列答案，示例只给一种顺序，暂按标准输入/输出判题'
-};
+const SKIP_FUNC = {};
 
 // 这些题的空输入示例语义与 LeetCode 不一致（示例给空数组，标准答案为包含空集），跳过
 const SKIP_EMPTY_INPUT = new Set(['hot100:permutations', 'hot100:subsets']);
@@ -724,7 +816,7 @@ const SKIP_EMPTY_INPUT = new Set(['hot100:permutations', 'hot100:subsets']);
 /* ---------- 构建 ---------- */
 
 const pack = { generatedAt: new Date().toISOString(), total: DATA.collections.reduce((n, c) => n + c.groups.reduce((m, g) => m + g.questions.length, 0), 0), problems: {} };
-const stats = { func: 0, acm: 0, downgraded: [], skippedExamples: 0, funcSamples: [], skipDetails: [] };
+const stats = { func: 0, design: 0, acm: 0, downgraded: [], skippedExamples: 0, funcSamples: [], skipDetails: [] };
 
 for (const c of DATA.collections) {
   for (const g of c.groups) {
@@ -738,14 +830,44 @@ for (const c of DATA.collections) {
       }
       const acmCases = usable.map(e => ({ input: e.input, expected: String(e.expectedOutput).replace(/\r/g, '').trim() }));
 
-      const sig = signatureOf(q);
-      let typeOk = !!sig && SUPPORTED_TYPES.has(sig.ret) && sig.params.every(p => SUPPORTED_TYPES.has(p.type));
       let entry = null;
-      let reason = q.starterCode && !sig ? '无法从 starterCode 解析出受支持的方法签名' : '';
+      let reason = '';
 
-      if (sig && !typeOk) reason = '签名包含暂不支持的 Java 类型';
-      if (SKIP_FUNC[q.id]) { typeOk = false; reason = SKIP_FUNC[q.id]; }
-      if (typeOk) {
+      const design = DESIGN_SPECS[q.id];
+      if (design) {
+        const cases = [];
+        const skippedReasons = [];
+        for (let i = 0; i < usable.length; i++) {
+          const e = usable[i];
+          try {
+            const args = design.parse(e.input, design);
+            const expected = String(e.expectedOutput).replace(/\r/g, '').trim();
+            cases.push({ index: i + 1, input: e.input.replace(/\r/g, '').trim(), args, expected, expectedText: expected });
+          } catch (err) {
+            skippedReasons.push(`示例 ${i + 1}：${err.message}`);
+          }
+        }
+        if (!cases.length) reason = skippedReasons[0] || '没有可用示例';
+        else entry = { mode: 'design', design: { className: design.className, ctor: design.ctor, ops: design.ops }, cases, skipped: examples.length - cases.length };
+      }
+
+      let sig = null;
+      let typeOk = false;
+      if (!entry) {
+        sig = signatureOf(q);
+        if (q.id === 'hot100:lowest-common-ancestor-of-a-binary-tree') {
+          sig = { name: 'lowestCommonAncestor', params: [{ name: 'root', type: 'tree' }, { name: 'p', type: 'treevalue' }, { name: 'q', type: 'treevalue' }], ret: 'tree' };
+        }
+        if (q.id === 'csdn:163831069') {
+          sig = { name: 'calculateChannelMask', params: [{ name: 'maskStrA', type: 'string' }, { name: 'maskStrB', type: 'string' }], ret: 'ulong[]' };
+        }
+        typeOk = !!sig && SUPPORTED_TYPES.has(sig.ret) && sig.params.every(p => SUPPORTED_TYPES.has(p.type));
+        reason = q.starterCode && !sig ? '无法从 starterCode 解析出受支持的方法签名' : '';
+        if (sig && !typeOk) reason = '签名包含暂不支持的 Java 类型';
+        if (SKIP_FUNC[q.id]) { typeOk = false; reason = SKIP_FUNC[q.id]; }
+      }
+
+      if (!entry && typeOk) {
         if (!usable.length) {
           reason = '没有带期望输出的示例';
         } else {
@@ -783,9 +905,11 @@ for (const c of DATA.collections) {
         entry = { mode: 'acm', reason: sig ? (reason || '无法自动映射输入参数') : '', cases: acmCases, skipped: examples.length - usable.length };
         stats.acm++;
         if (sig) stats.downgraded.push({ title: q.title, id: q.id, reason: entry.reason });
+      } else if (entry.mode === 'design') {
+        stats.design++;
       } else {
         stats.func++;
-        if (VERBOSE) stats.funcSamples.push({ title: q.title, name: sig.name, params: sig.params, firstArgs: entry.cases[0]?.args, firstExpected: entry.cases[0]?.expected });
+        if (VERBOSE && sig) stats.funcSamples.push({ title: q.title, name: sig.name, params: sig.params, firstArgs: entry.cases[0]?.args, firstExpected: entry.cases[0]?.expected });
       }
 
       pack.problems[q.id] = entry;
@@ -793,15 +917,15 @@ for (const c of DATA.collections) {
   }
 }
 
-const insProblem = db.prepare('INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)');
+const insProblem = db.prepare('INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare, design) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 const insCase = db.prepare('INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES(?, ?, ?, ?, ?, ?)');
 db.exec('BEGIN');
 try {
   db.exec('DELETE FROM testcases; DELETE FROM problems;');
   for (const [qid, p] of Object.entries(pack.problems)) {
-    insProblem.run(qid, p.mode, p.signature || null, p.name || null, p.ret || null, JSON.stringify(p.params || []), p.skipped || 0, p.reason || null, p.compare || 'exact');
+    insProblem.run(qid, p.mode, p.signature || null, p.name || null, p.ret || null, JSON.stringify(p.params || []), p.skipped || 0, p.reason || null, p.compare || 'exact', p.design ? JSON.stringify(p.design) : null);
     (p.cases || []).forEach((c, i) => {
-      insCase.run(qid, i + 1, c.input ?? null, Array.isArray(c.args) ? JSON.stringify(c.args) : null, c.expected ?? null, c.expectedText ?? null);
+      insCase.run(qid, i + 1, c.input ?? null, c.args === undefined ? null : JSON.stringify(c.args), c.expected ?? null, c.expectedText ?? null);
     });
   }
   db.exec('COMMIT');
@@ -815,7 +939,7 @@ const caseCount = db.prepare('SELECT COUNT(*) AS n FROM testcases').get().n;
 db.close();
 
 console.log(`已更新数据库并导出 db/seed.sql（${(seedBytes / 1024 / 1024).toFixed(2)} MB，${caseCount} 个用例）`);
-console.log(`  函数模式 ${stats.func} 题 · ACM 模式 ${stats.acm} 题（其中签名降级 ${stats.downgraded.length} 题）`);
+console.log(`  函数模式 ${stats.func} 题 · 设计类 ${stats.design} 题 · ACM 模式 ${stats.acm} 题（其中签名降级 ${stats.downgraded.length} 题）`);
 console.log(`  跳过无期望输出的示例 ${stats.skippedExamples} 个`);
 if (stats.downgraded.length) {
   console.log('  降级清单：');

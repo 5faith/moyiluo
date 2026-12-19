@@ -493,6 +493,18 @@ function javaTypeName(t){
   if (t === 'string') return 'String';
   if (t === 'boolean') return 'boolean';
   if (t === 'int' || t === 'long' || t === 'double') return t;
+  if (t === 'char') return 'char';
+  if (t === 'ulong') return 'long';
+  if (t === 'tree' || t === 'treevalue') return 'TreeNode';
+  if (t === 'node') return 'ListNode';
+  if (t === 'randomnode') return 'Node';
+  const lm = /^list<(.+)>$/.exec(t);
+  if (lm){
+    const inner = lm[1];
+    const boxed = { int: 'Integer', long: 'Long', double: 'Double', boolean: 'Boolean', char: 'Character', string: 'String' };
+    const innerJava = inner.startsWith('list<') ? javaTypeName(inner) : boxed[inner];
+    return innerJava ? `List<${innerJava}>` : null;
+  }
   if (t.endsWith('[]')){
     const inner = javaTypeName(t.slice(0, -2));
     return inner ? inner + '[]' : null;
@@ -501,11 +513,13 @@ function javaTypeName(t){
 }
 
 function defaultReturn(t){
+  if (t === 'void') return '';
   if (t === 'int') return 'return 0;';
-  if (t === 'long') return 'return 0L;';
+  if (t === 'long' || t === 'ulong') return 'return 0L;';
   if (t === 'double') return 'return 0.0;';
   if (t === 'boolean') return 'return false;';
   if (t === 'string') return 'return "";';
+  if (t === 'char') return "return ' ';";
   return 'return null;';
 }
 
@@ -519,6 +533,7 @@ function judgeModeOf(q){
 }
 
 function javaTemplate(q, mode){
+  if (mode === 'design') return q.starterCode || 'class Solution {\n}\n';
   if (mode !== 'func') return JAVA_TPL;
   const sig = parseMethodSig(methodTextOf(q));
   if (!sig) return JAVA_TPL;
@@ -534,10 +549,14 @@ function javaTemplate(q, mode){
 
 function judgeCardHtml(q){
   const mode = judgeModeOf(q);
-  const modeText = mode === 'func' ? '函数模式 · 只需实现 Solution 方法' : '标准输入 / 输出';
+  const modeText = mode === 'func' ? '函数模式 · 只需实现 Solution 方法'
+    : mode === 'design' ? '设计类 · 实现完整类'
+    : '标准输入 / 输出';
   const hint = mode === 'func'
     ? '实现下方方法并返回结果即可，无需读取输入或打印输出。'
-    : (methodTextOf(q) ? '该题暂以标准输入 / 输出方式判题，函数签名仅供参考。' : '编写 Main 类，从标准输入读取数据并输出答案。');
+    : mode === 'design'
+      ? '按题目要求实现整个类及方法，判题会按操作序列调用。'
+      : (methodTextOf(q) ? '该题暂以标准输入 / 输出方式判题，函数签名仅供参考。' : '编写 Main 类，从标准输入读取数据并输出答案。');
   return `<div class="card" id="judgeCard">
     <h2>在线判题 · Java</h2>
     <div class="jbar">
