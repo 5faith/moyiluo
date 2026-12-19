@@ -347,6 +347,10 @@ function openDetail(id){
   let found = null;
   c.groups.forEach(g => g.questions.forEach(q => { if (q.id === id) found = { q, g }; }));
   if (!found) DATA.collections.forEach(cc => cc.groups.forEach(g => g.questions.forEach(q => { if (q.id === id) found = { q, g, c: cc }; })));
+  if (found){
+    state.collection = found.c ? found.c.id : state.collection;
+    state.group = found.g.id;
+  }
   state.detail = found;
   render();
   window.scrollTo({ top: 0 });
