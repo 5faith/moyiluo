@@ -81,7 +81,7 @@ main{min-width:0;display:flex;flex-direction:column}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.45}
 .ghost{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 13px;font-size:13px;color:var(--text-2)}
 .ghost:hover{border-color:var(--brand);color:var(--brand)}
-.content{padding:22px 26px 60px;max-width:none;width:100%}
+.content{padding:22px 26px 60px;max-width:1680px;width:100%;margin:0 auto}
 
 /* list */
 .list-head{padding:6px 2px 16px}
@@ -111,12 +111,13 @@ main{min-width:0;display:flex;flex-direction:column}
 .detail-top .navbtn{font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:10px}
 .detail-top .navbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
 .detail-top .navbtn:disabled{opacity:.4;cursor:not-allowed}
-.detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(540px,600px);gap:18px;align-items:start}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
 .detail-main{min-width:0}
-.detail-side{min-width:540px}
+.detail-main .rich p,.detail-main .rich li{max-width:860px}
+.detail-side{min-width:0;max-width:720px;position:sticky;top:16px}
 @media (max-width:1200px){
   .detail-layout{grid-template-columns:1fr}
-  .detail-side{min-width:0}
+  .detail-side{min-width:0;max-width:none;position:static}
 }
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:16px}
 .card h2{margin:0 0 14px;font-size:15px;letter-spacing:.04em;color:var(--brand);display:flex;align-items:center;gap:8px}
@@ -554,8 +555,8 @@ function javaTemplate(q, mode){
 
 function judgeCardHtml(q){
   const mode = judgeModeOf(q);
-  const modeText = mode === 'func' ? '函数模式 · 只需实现 Solution 方法'
-    : mode === 'design' ? '设计类 · 实现完整类'
+  const modeText = mode === 'func' ? '函数模式'
+    : mode === 'design' ? '设计类'
     : '标准输入 / 输出';
   const hint = mode === 'func'
     ? '实现下方方法并返回结果即可，无需读取输入或打印输出。'
