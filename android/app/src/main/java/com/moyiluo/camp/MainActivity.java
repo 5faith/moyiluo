@@ -1,17 +1,21 @@
 package com.moyiluo.camp;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 
 // 离线题库外壳：把打包在 assets/www 里的页面与题库数据用 WebView 打开
 public class MainActivity extends Activity {
@@ -38,7 +42,18 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setSupportZoom(false);
         s.setTextZoom(100);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return openInBrowser(request.getUrl().toString());
+            }
+
+            @SuppressWarnings("deprecation")
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return openInBrowser(url);
+            }
+        });
 
         applySystemBarInsets(web);
         web.addJavascriptInterface(new ThemeBridge(), "CampShell");
@@ -46,6 +61,22 @@ public class MainActivity extends Activity {
         setContentView(web);
         applySystemBars(false);
         web.loadUrl("file:///android_asset/www/index.html");
+    }
+
+    // 站外链接交给系统浏览器，离线包自身不申请网络权限
+    private boolean openInBrowser(String url) {
+        if (url == null) return false;
+        if (url.startsWith("file://") || url.startsWith("about:") || url.startsWith("data:") || url.startsWith("javascript:")) {
+            return false;
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(this, "没有可以打开该链接的应用", Toast.LENGTH_SHORT).show();
+        }
+        return true;
     }
 
     // 页面内容整体让出状态栏与导航栏，避免顶栏被通知栏盖住。
