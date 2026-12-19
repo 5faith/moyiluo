@@ -445,14 +445,44 @@ function solutionsHtml(list){
     </details>`).join('');
 }
 
+/* ---------- 复制到剪贴板 ---------- */
+function legacyCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;border:0;padding:0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyText(text){
+  // 安卓外壳优先用原生剪贴板：file:// 页面拿不到 navigator.clipboard
+  try {
+    if (window.CampShell && typeof window.CampShell.copy === 'function') {
+      if (window.CampShell.copy(text)) return true;
+    }
+  } catch (e) {}
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+    return true;
+  }
+  return legacyCopy(text);
+}
+
 function paintSolutions(box, list){
   box.innerHTML = solutionsHtml(list);
   box.querySelectorAll('.sol-code .copy').forEach(btn => {
     btn.onclick = () => {
       const code = btn.closest('.sol-code').querySelector('pre').textContent;
-      navigator.clipboard && navigator.clipboard.writeText(code);
-      btn.textContent = '已复制';
-      setTimeout(() => { btn.textContent = '复制代码'; }, 1200);
+      const ok = copyText(code);
+      btn.textContent = ok ? '已复制' : '复制失败';
+      setTimeout(() => { btn.textContent = '复制代码'; }, 1400);
     };
   });
 }
@@ -558,10 +588,11 @@ function renderDetail(){
     rv.classList.toggle('hide');
     rt.textContent = rv.classList.contains('hide') ? '展开题解 ▾' : '收起题解 ▴';
   };
-  view.querySelectorAll('.copy').forEach(b => b.onclick = () => {
-    navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy || '');
-    b.textContent = '已复制';
-    setTimeout(() => b.textContent = '复制输入', 1200);
+  // 只绑定示例的复制按钮，避免把参考解法的复制按钮一起覆盖掉
+  view.querySelectorAll('.ex-head .copy').forEach(b => b.onclick = () => {
+    const ok = copyText(b.dataset.copy || '');
+    b.textContent = ok ? '已复制' : '复制失败';
+    setTimeout(() => b.textContent = '复制输入', 1400);
   });
   bindJudge(q);
 }

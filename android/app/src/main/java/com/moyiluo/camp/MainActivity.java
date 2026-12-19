@@ -1,6 +1,9 @@
 package com.moyiluo.camp;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -117,10 +120,41 @@ public class MainActivity extends Activity {
         window.getDecorView().setSystemUiVisibility(flags);
     }
 
-    private class ThemeBridge {
+    // 必须是 public 类，否则 WebView 反射调用 @JavascriptInterface 方法会被拒绝
+    public class ThemeBridge {
         @JavascriptInterface
         public void setDark(final boolean dark) {
             runOnUiThread(() -> applySystemBars(dark));
+        }
+
+        // file:// 页面用不了 navigator.clipboard，复制改走原生剪贴板；返回是否写入成功
+        @JavascriptInterface
+        public boolean copy(final String text) {
+            if (text == null) return false;
+            final boolean[] ok = { false };
+            final java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+            runOnUiThread(() -> {
+                try {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        cm.setPrimaryClip(ClipData.newPlainText("CAMP 代码", text));
+                        ok[0] = true;
+                        // Android 13 起系统会自己弹复制提示，旧版本手动提示
+                        if (Build.VERSION.SDK_INT < 33) {
+                            Toast.makeText(MainActivity.this, "已复制到剪贴板", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                } catch (Exception ignored) {
+                } finally {
+                    latch.countDown();
+                }
+            });
+            try {
+                // JS 桥线程等主线程写完再返回，页面才知道成没成
+                latch.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS);
+            } catch (InterruptedException ignored) {
+            }
+            return ok[0];
         }
     }
 
