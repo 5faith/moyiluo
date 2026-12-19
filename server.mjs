@@ -1,52 +1,141 @@
-// 本地 Java 判题服务：静态托管题库页面 + /api/judge 编译运行接口
+// Node.js 服务：SQLite 题库 + 静态前端 + Java 判题接口
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { openDatabase, DEFAULT_DB } from './db/init.mjs';
 import { genHarness } from './lib/harness.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const INDEX_FILE = path.join(PUBLIC_DIR, 'index.html');
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 8787);
 const JAVA = process.env.JAVA || 'java';
 const JAVAC = process.env.JAVAC || 'javac';
+const DB_FILE = process.env.DB_FILE || DEFAULT_DB;
 
-const DATA_FILE = path.join(ROOT, 'moyiluo-187.json');
-const PAGE_FILE = path.join(ROOT, 'moyiluo-187.html');
-
-const BODY_LIMIT = 512 * 1024;   // 提交代码上限
-const OUTPUT_LIMIT = 64 * 1024;  // 单路输出上限
+const BODY_LIMIT = 512 * 1024;
+const OUTPUT_LIMIT = 64 * 1024;
 const COMPILE_TIMEOUT = 20_000;
 const DEFAULT_TIME_LIMIT = 1000;
 const JVM_STARTUP_GRACE = 1500;
 const MEMORY_LIMIT = '256m';
 
-const DATA = JSON.parse(await fs.readFile(DATA_FILE, 'utf8'));
-const QUESTIONS = new Map();
-for (const c of DATA.collections) {
-  for (const g of c.groups) {
-    for (const q of g.questions) QUESTIONS.set(q.id, q);
+const db = openDatabase(DB_FILE);
+const stmtQuestion = db.prepare('SELECT * FROM questions WHERE id = ?');
+const stmtExamples = db.prepare('SELECT * FROM examples WHERE question_id = ? ORDER BY sort');
+const stmtProblem = db.prepare('SELECT * FROM problems WHERE question_id = ?');
+const stmtCases = db.prepare('SELECT * FROM testcases WHERE question_id = ? ORDER BY idx');
+const stmtSolutions = db.prepare('SELECT approach_key, approach_title, approach_desc, lang, code, verified FROM solutions WHERE question_id = ? ORDER BY approach_key, id');
+const stmtAllCollections = db.prepare('SELECT * FROM collections ORDER BY sort');
+const stmtAllGroups = db.prepare('SELECT * FROM groups ORDER BY collection_id, sort');
+const stmtAllQuestions = db.prepare('SELECT * FROM questions ORDER BY collection_id, group_id, sort');
+const stmtAllExamples = db.prepare('SELECT * FROM examples ORDER BY question_id, sort');
+const stmtAllProblems = db.prepare('SELECT question_id, mode, signature FROM problems');
+
+/* ---------- 数据访问 ---------- */
+
+function rowToExample(r) {
+  return { input: r.input ?? '', expectedOutput: r.expected_output ?? '', explanation: r.explanation || '' };
+}
+
+function rowToQuestion(r, examples = []) {
+  return {
+    id: r.id,
+    title: r.title,
+    tags: JSON.parse(r.tags || '[]'),
+    score: r.score ?? undefined,
+    difficulty: r.difficulty || '',
+    timeLimit: r.time_limit || '',
+    memoryLimit: r.memory_limit || '',
+    topic: r.topic || '',
+    description: r.description || '',
+    input: r.input || '',
+    output: r.output || '',
+    method: r.method || '',
+    starterCode: r.starter_code || '',
+    source: r.source || '',
+    sourceUrl: r.source_url || '',
+    images: JSON.parse(r.images || '[]'),
+    review: r.review || '',
+    examples
+  };
+}
+
+function getQuestion(id) {
+  const row = stmtQuestion.get(id);
+  if (!row) return null;
+  return rowToQuestion(row, stmtExamples.all(id).map(rowToExample));
+}
+
+function getProblem(id) {
+  const p = stmtProblem.get(id);
+  if (!p) return null;
+  const cases = stmtCases.all(id).map(c => ({
+    index: c.idx,
+    input: c.input ?? '',
+    args: c.args ? JSON.parse(c.args) : null,
+    expected: c.expected ?? '',
+    expectedText: c.expected_text ?? ''
+  }));
+  return {
+    mode: p.mode,
+    signature: p.signature || '',
+    name: p.name,
+    ret: p.ret,
+    params: JSON.parse(p.params || '[]'),
+    skipped: p.skipped || 0,
+    reason: p.reason || '',
+    cases
+  };
+}
+
+let libraryCache = null;
+function getLibrary() {
+  if (libraryCache) return libraryCache;
+  const groups = stmtAllGroups.all();
+  const questions = stmtAllQuestions.all();
+  const examplesByQ = new Map();
+  for (const e of stmtAllExamples.all()) {
+    if (!examplesByQ.has(e.question_id)) examplesByQ.set(e.question_id, []);
+    examplesByQ.get(e.question_id).push(rowToExample(e));
   }
+  const qByGroup = new Map();
+  for (const q of questions) {
+    const key = q.collection_id + '/' + q.group_id;
+    if (!qByGroup.has(key)) qByGroup.set(key, []);
+    qByGroup.get(key).push(rowToQuestion(q, examplesByQ.get(q.id) || []));
+  }
+  const modes = {};
+  const signatures = {};
+  for (const p of stmtAllProblems.all()) {
+    modes[p.question_id] = p.mode;
+    if (p.signature) signatures[p.question_id] = p.signature;
+  }
+  const collections = stmtAllCollections.all().map(c => {
+    const gs = groups.filter(g => g.collection_id === c.id).map(g => ({
+      id: g.id,
+      title: g.title,
+      desc: g.description || '',
+      questions: qByGroup.get(c.id + '/' + g.id) || []
+    }));
+    return { id: c.id, title: c.title, subtitle: c.subtitle || '', groups: gs };
+  });
+  libraryCache = {
+    data: {
+      source: 'sqlite',
+      generatedAt: new Date().toISOString(),
+      total: questions.length,
+      collections
+    },
+    modes,
+    signatures
+  };
+  return libraryCache;
 }
-
-// 用例包（函数模式 / ACM 模式），由 scripts/build-cases.mjs 生成
-let PACK = { problems: {} };
-try {
-  PACK = JSON.parse(await fs.readFile(path.join(ROOT, 'testcases.json'), 'utf8'));
-} catch {}
-const MODES = {};
-const SIGS = {};
-for (const [id, p] of Object.entries(PACK.problems || {})) {
-  MODES[id] = p.mode;
-  if (p.signature) SIGS[id] = p.signature;
-}
-
-// 把判题模式与函数签名注入页面，前端据此选择函数模板或 ACM 模板
-const PAGE_HTML = await fs.readFile(PAGE_FILE, 'utf8');
-const INJECT = `<script>window.JUDGE_MODES=${JSON.stringify(MODES)};window.JUDGE_SIGS=${JSON.stringify(SIGS)};</script>\n`;
-const PAGE = Buffer.from(PAGE_HTML.replace('<script>', INJECT + '<script>'), 'utf8');
 
 /* ---------- 输出比较 ---------- */
 
@@ -61,7 +150,6 @@ function sameOutput(actual, expected) {
   const a = normalize(actual);
   const b = normalize(expected);
   if (a === b) return true;
-  // 退一步忽略行内空白差异（多余空格 / Tab）
   return a.split(/\s+/).join(' ') === b.split(/\s+/).join(' ');
 }
 
@@ -101,12 +189,10 @@ function runProcess(cmd, args, { cwd, timeoutMs, stdin }) {
     let timedOut = false;
     let overflow = false;
     let spawnError = null;
-
     const timer = setTimeout(() => {
       timedOut = true;
       killTree(child);
     }, Math.max(500, timeoutMs));
-
     child.stdout.on('data', d => {
       outBytes += d.length;
       if (outBytes > OUTPUT_LIMIT) {
@@ -150,12 +236,12 @@ const CASE_LABEL = {
   internal_error: '执行失败'
 };
 
+const RESULT_MARK = '__RESULT__';
+
 function clip(text, max = 8000) {
   const s = String(text ?? '');
   return s.length > max ? s.slice(0, max) + '\n…（已截断）' : s;
 }
-
-const RESULT_MARK = '__RESULT__';
 
 function extractResult(stdout) {
   const lines = String(stdout || '').split(/\r?\n/);
@@ -175,6 +261,23 @@ function sameFuncOutput(ret, actual, expected) {
     return Number.isFinite(x) && Number.isFinite(y) && Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(y));
   }
   return a === b;
+}
+
+function compileArgs(files) {
+  return ['-J-Dstdout.encoding=UTF-8', '-J-Dstderr.encoding=UTF-8', '-encoding', 'UTF-8', '-proc:none', ...files];
+}
+
+function javaArgs(dir, extra = []) {
+  return [
+    '-Xmx' + MEMORY_LIMIT,
+    '-XX:+UseSerialGC',
+    '-Dfile.encoding=UTF-8',
+    '-Dstdout.encoding=UTF-8',
+    '-Dstderr.encoding=UTF-8',
+    '-cp', dir,
+    'Main',
+    ...extra
+  ];
 }
 
 function compileFailure(build, started) {
@@ -202,29 +305,6 @@ function compileFailure(build, started) {
     };
   }
   return null;
-}
-
-function compileArgs(files) {
-  return [
-    '-J-Dstdout.encoding=UTF-8',
-    '-J-Dstderr.encoding=UTF-8',
-    '-encoding', 'UTF-8',
-    '-proc:none',
-    ...files
-  ];
-}
-
-function javaArgs(dir, extra = []) {
-  return [
-    '-Xmx' + MEMORY_LIMIT,
-    '-XX:+UseSerialGC',
-    '-Dfile.encoding=UTF-8',
-    '-Dstdout.encoding=UTF-8',
-    '-Dstderr.encoding=UTF-8',
-    '-cp', dir,
-    'Main',
-    ...extra
-  ];
 }
 
 async function judgeAcm(q, cases, code) {
@@ -263,10 +343,18 @@ async function judgeAcm(q, cases, code) {
 
     const passed = results.filter(c => c.status === 'passed').length;
     const overall = passed === results.length ? 'accepted' : results.find(c => c.status !== 'passed').status;
-    const skipped = Math.max(0, (q.examples || []).length - cases.length);
     return {
       status: 200,
-      body: { mode: 'acm', status: overall, total: results.length, passed, skipped, timeMs: Date.now() - started, compileError: null, cases: results }
+      body: {
+        mode: 'acm',
+        status: overall,
+        total: results.length,
+        passed,
+        skipped: Math.max(0, q.examples.length - cases.length),
+        timeMs: Date.now() - started,
+        compileError: null,
+        cases: results
+      }
     };
   } finally {
     await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
@@ -274,7 +362,7 @@ async function judgeAcm(q, cases, code) {
 }
 
 async function judgeFunc(q, pack, code) {
-  if (!pack || !pack.cases || !pack.cases.length) {
+  if (!pack || !pack.cases.length) {
     return { status: 400, body: { error: '该题暂无可用测试用例' } };
   }
   let harness;
@@ -314,7 +402,6 @@ async function judgeFunc(q, pack, code) {
           st = sameFuncOutput(pack.ret, res, c.expected) ? 'passed' : 'wrong_answer';
         }
       }
-
       results.push({
         index: i + 1,
         status: st,
@@ -348,10 +435,10 @@ async function judgeFunc(q, pack, code) {
 }
 
 async function judge({ problemId, code }) {
-  const q = QUESTIONS.get(problemId);
+  const q = getQuestion(problemId);
   if (!q) return { status: 404, body: { error: '题目不存在：' + problemId } };
 
-  const pack = PACK.problems?.[problemId];
+  const pack = getProblem(problemId);
   const mode = pack?.mode || (q.method ? null : 'acm');
 
   if (mode === 'func') return judgeFunc(q, pack, code);
@@ -361,14 +448,14 @@ async function judge({ problemId, code }) {
 
   const cases = pack?.cases?.length
     ? pack.cases
-    : (q.examples || [])
-        .filter(e => e && typeof e.input === 'string' && String(e.expectedOutput || '').trim())
+    : q.examples
+        .filter(e => String(e.expectedOutput || '').trim())
         .map(e => ({ input: e.input, expected: String(e.expectedOutput).trim() }));
   if (!cases.length) return { status: 400, body: { error: '该题没有可用测试用例' } };
   return judgeAcm(q, cases, code);
 }
 
-// 编译运行任务串行排队，避免多个 javac 抢占 CPU
+// 编译运行任务串行排队，避免并发抢占 CPU
 let chain = Promise.resolve();
 function serial(task) {
   const next = chain.then(task, task);
@@ -423,16 +510,15 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
-    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/moyiluo-187.html')) {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': PAGE.length, 'Cache-Control': 'no-cache' });
-      res.end(PAGE);
-      return;
-    }
-
-    if (req.method === 'GET' && url.pathname === '/moyiluo-187.json') {
-      const buf = await fs.readFile(DATA_FILE);
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': buf.length });
-      res.end(buf);
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
+      try {
+        const buf = await fs.readFile(INDEX_FILE);
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': buf.length, 'Cache-Control': 'no-cache' });
+        res.end(buf);
+      } catch {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('缺少 public/index.html');
+      }
       return;
     }
 
@@ -442,18 +528,26 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    if (req.method === 'GET' && url.pathname === '/api/modes') {
-      sendJson(res, 200, MODES);
+    if (req.method === 'GET' && url.pathname === '/api/library') {
+      sendJson(res, 200, getLibrary());
       return;
     }
 
-    if (req.method === 'GET' && url.pathname === '/api/signatures') {
-      sendJson(res, 200, SIGS);
+    if (req.method === 'GET' && url.pathname === '/api/solutions') {
+      const questionId = String(url.searchParams.get('questionId') || '');
+      if (!questionId) {
+        sendJson(res, 400, { error: '缺少 questionId' });
+        return;
+      }
+      sendJson(res, 200, { questionId, solutions: stmtSolutions.all(questionId) });
       return;
     }
 
     if (req.method === 'GET' && url.pathname === '/api/health') {
-      sendJson(res, 200, { ok: true, total: QUESTIONS.size, java: JAVA, javac: JAVAC, pack: Object.keys(PACK.problems || {}).length });
+      const questions = db.prepare('SELECT COUNT(*) AS n FROM questions').get().n;
+      const cases = db.prepare('SELECT COUNT(*) AS n FROM testcases').get().n;
+      const solutions = db.prepare('SELECT COUNT(*) AS n FROM solutions').get().n;
+      sendJson(res, 200, { ok: true, db: DB_FILE, questions, cases, solutions, java: JAVA, javac: JAVAC });
       return;
     }
 
@@ -497,6 +591,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`判题服务已启动：http://${HOST}:${PORT}/`);
-  console.log(`题库 ${QUESTIONS.size} 题 · 编译命令 ${JAVAC} · 运行命令 ${JAVA}`);
+  const total = db.prepare('SELECT COUNT(*) AS n FROM questions').get().n;
+  console.log(`服务已启动：http://${HOST}:${PORT}/`);
+  console.log(`数据库 ${DB_FILE} · 题目 ${total} 道 · 编译 ${JAVAC} · 运行 ${JAVA}`);
 });

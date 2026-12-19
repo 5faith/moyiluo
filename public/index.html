@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMP 题库 · Node.js + SQLite</title>
+<style>
+:root{
+  --bg:#eef2f6; --bg-soft:#f6f9fb; --panel:#ffffff; --panel-2:#f7fafc;
+  --line:#dfe7ee; --line-soft:#eaf0f5;
+  --text:#16202b; --text-2:#4a5b6b; --text-3:#7d8f9f;
+  --brand:#0f766e; --brand-2:#12897f; --brand-soft:#e3f3f1;
+  --chip:#eef3f7; --warn:#b45309; --warn-bg:#fdf4e3;
+  --shadow:0 1px 2px rgba(16,32,43,.05),0 8px 24px -12px rgba(16,32,43,.18);
+  --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0f1519; --bg-soft:#131b21; --panel:#161f26; --panel-2:#1b252d;
+  --line:#26323c; --line-soft:#212c35;
+  --text:#e8eef4; --text-2:#a9bac8; --text-3:#7d8f9f;
+  --brand:#38b2a3; --brand-2:#4ec7b7; --brand-soft:#17332f;
+  --chip:#202b34; --warn:#e5b064; --warn-bg:#2a2317;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em}
+.app{display:grid;grid-template-columns:288px 1fr;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  background:var(--panel); border-right:1px solid var(--line);
+  display:flex; flex-direction:column; position:sticky; top:0; height:100vh;
+}
+.brand{padding:20px 20px 14px;display:flex;align-items:baseline;gap:10px}
+.brand b{font-size:19px;letter-spacing:.14em;font-weight:800}
+.brand span{font-size:11px;color:var(--text-3);letter-spacing:.02em}
+.side-head{padding:0 16px 10px;font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:8px}
+.side-head::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--brand)}
+.tabs{margin:0 14px 12px;padding:4px;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:12px;display:flex;gap:4px}
+.tabs button{flex:1;padding:8px 6px;border-radius:9px;font-size:13.5px;color:var(--text-2);display:flex;align-items:center;justify-content:center;gap:6px;transition:.16s}
+.tabs button em{font-style:normal;font-size:11px;color:var(--text-3);background:var(--chip);border-radius:20px;padding:1px 7px}
+.tabs button.on{background:var(--panel);color:var(--brand);box-shadow:0 1px 3px rgba(16,32,43,.10);font-weight:600}
+.tabs button.on em{background:var(--brand-soft);color:var(--brand)}
+.groups{overflow:auto;padding:0 12px 8px;flex:1}
+.group{
+  width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;
+  border:1px solid var(--line-soft);border-radius:12px;background:var(--panel);
+  color:var(--text-2);text-align:left;transition:.16s;
+}
+.group:hover{border-color:var(--brand);color:var(--brand)}
+.group.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.group .no{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--text-3)}
+.group.on .no{color:rgba(255,255,255,.75)}
+.group .nm{flex:1;font-size:14px;font-weight:600;color:var(--text)}
+.group.on .nm{color:#fff}
+.group .ct{font-size:11.5px;color:var(--text-3);white-space:nowrap}
+.group.on .ct{color:rgba(255,255,255,.85)}
+.side-foot{padding:12px 18px 16px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--text-3);line-height:1.7}
+
+/* ---------- main ---------- */
+main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;
+  padding:14px 26px;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.search{flex:1;max-width:520px;position:relative}
+.search input{
+  width:100%;padding:10px 14px 10px 38px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);outline:none;transition:.16s;
+}
+.search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.45}
+.ghost{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 13px;font-size:13px;color:var(--text-2)}
+.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.content{padding:22px 26px 60px;max-width:1180px;width:100%}
+
+/* list */
+.list-head{padding:6px 2px 16px}
+.list-head h1{margin:0 0 6px;font-size:22px;letter-spacing:.01em}
+.list-head p{margin:0;color:var(--text-3);font-size:13px}
+.rows{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.row{
+  width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;text-align:left;
+  border-bottom:1px solid var(--line-soft);background:var(--panel);transition:.14s;
+}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--panel-2)}
+.row .idx{font-size:12px;color:var(--text-3);width:22px;flex:none;font-variant-numeric:tabular-nums}
+.row .main{flex:1;min-width:0}
+.row .t{font-size:15px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.row .t .tag-new{font-size:10px;color:var(--brand);border:1px solid var(--brand);border-radius:4px;padding:0 4px}
+.row .sub{margin-top:3px;font-size:12.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:12px;padding:2.5px 9px;border-radius:20px;border:1px solid var(--line);color:var(--text-2);background:var(--panel-2);white-space:nowrap}
+.badge.score{border-color:#cfe0e6;color:#2f6f7d}
+.badge.hard{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
+
+/* detail */
+.detail-top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.detail-top .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:10px}
+.detail-top .back:hover{color:var(--brand);border-color:var(--brand)}
+.detail-top .spacer{flex:1}
+.detail-top .navbtn{font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:10px}
+.detail-top .navbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
+.detail-top .navbtn:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:16px}
+.card h2{margin:0 0 14px;font-size:15px;letter-spacing:.04em;color:var(--brand);display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--brand)}
+.qtitle{margin:0 0 10px;font-size:26px;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.chip{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--chip);color:var(--text-2)}
+.chip.k{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.chip.s{background:var(--warn-bg);color:var(--warn)}
+.rich p{margin:0 0 12px}
+.rich p:last-child{margin-bottom:0}
+.rich ul,.rich ol{margin:0 0 12px;padding-left:22px}
+.rich li{margin:4px 0}
+.rich strong{color:var(--text);font-weight:700}
+.rich code{background:var(--chip);padding:1px 5px;border-radius:5px;color:var(--brand)}
+.ex{border:1px solid var(--line-soft);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.ex-head{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--panel-2);border-bottom:1px solid var(--line-soft)}
+.ex-head b{font-size:12.5px;color:var(--text-2);font-weight:600}
+.ex-head .copy{margin-left:auto;font-size:11.5px;color:var(--text-3);border:1px solid var(--line);border-radius:7px;padding:2px 8px}
+.ex-head .copy:hover{color:var(--brand);border-color:var(--brand)}
+.ex-body{padding:12px 14px}
+.ex-body .lbl{font-size:11.5px;letter-spacing:.06em;color:var(--text-3);margin-bottom:4px;text-transform:uppercase}
+.ex-body pre{
+  margin:0 0 12px;padding:11px 13px;background:var(--bg-soft);border:1px solid var(--line-soft);
+  border-radius:9px;overflow:auto;font-size:12.5px;line-height:1.55;white-space:pre;
+}
+.ex-body pre:last-child{margin-bottom:0}
+.why{font-size:13.5px;color:var(--text-2)}
+.fig{margin:6px 0 14px;text-align:center}
+.fig img{max-width:100%;border-radius:10px;border:1px solid var(--line-soft);background:#fff}
+.fig figcaption{font-size:12px;color:var(--text-3);margin-top:6px;line-height:1.6}
+.review-toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand);border:1px dashed var(--brand);background:var(--brand-soft);border-radius:10px;padding:8px 14px}
+.review{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 10px 10px 0;padding:14px 16px;margin-top:12px;font-size:13.8px}
+html[data-theme="dark"] .review{background:var(--panel-2)}
+.review .rich code{background:rgba(255,255,255,.08)}
+.sig{font-size:13px;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:9px;padding:10px 13px;overflow:auto;white-space:pre-wrap}
+.jhint{margin:10px 0 0;font-size:12px;color:var(--text-3)}
+.empty{padding:40px;text-align:center;color:var(--text-3);font-size:14px}
+.hide{display:none !important}
+
+/* ---------- judge ---------- */
+.jbar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.jbar .jmode{font-size:12px;color:var(--text-3);letter-spacing:.02em}
+.jbar .jspacer{flex:1}
+.jbtn{font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:10px}
+.jbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
+.jbtn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.jbtn.primary:hover:not(:disabled){color:#fff;filter:brightness(1.06)}
+.jbtn:disabled{opacity:.55;cursor:not-allowed}
+.editor{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg-soft)}
+.editor .ln{padding:12px 10px;text-align:right;color:var(--text-3);background:var(--panel-2);border-right:1px solid var(--line-soft);user-select:none;overflow:hidden;white-space:pre;min-width:46px}
+.editor .ln,.editor textarea{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.editor textarea{flex:1;min-height:280px;padding:12px 14px;border:0;outline:none;resize:vertical;background:transparent;color:var(--text);white-space:pre;overflow:auto;tab-size:4}
+.jstatus{margin-top:10px;padding:8px 12px;border-radius:9px;font-size:13px;background:var(--chip);color:var(--text-2)}
+.jstatus.ok{background:var(--brand-soft);color:var(--brand)}
+.jstatus.bad{background:var(--warn-bg);color:var(--warn)}
+.jcase{border:1px solid var(--line-soft);border-radius:10px;margin-top:10px;overflow:hidden}
+.jcase .h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel-2);font-size:12.5px;color:var(--text-2)}
+.jcase .dot{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex:none}
+.jcase.ok .dot{background:#16a34a}
+.jcase.bad .dot{background:#dc2626}
+.jcase .body{padding:10px 12px}
+.jcase .lbl{font-size:11px;letter-spacing:.06em;color:var(--text-3);margin:8px 0 4px}
+.jcase .lbl:first-child{margin-top:0}
+.jcase pre{margin:0;padding:9px 11px;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:8px;overflow:auto;white-space:pre;font-size:12px;line-height:1.55;max-height:240px}
+
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .groups{max-height:220px}
+  .content{padding:16px 14px 50px}
+  .topbar{padding:12px 14px}
+  .card{padding:18px 16px}
+  .qtitle{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><b>CAMP</b><span>Node + SQLite</span></div>
+    <div class="side-head">题型分类</div>
+    <div class="tabs" id="tabs"></div>
+    <div class="groups" id="groups"></div>
+    <div class="side-foot" id="foot"></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜索题目 / 考点 / 关键词（按 / 聚焦）" autocomplete="off">
+      </div>
+      <button class="ghost" id="theme">深色</button>
+    </div>
+    <div class="content">
+      <section id="listView"></section>
+      <section id="detailView" class="hide"></section>
+    </div>
+  </main>
+</div>
+
+<script>
+
+const state = { collection: 'applied', group: null, detail: null, query: '' };
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function inline(t){
+  return t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function rich(text){
+  if (!text) return '';
+  const lines = esc(text).replace(/\r/g, '').split('\n');
+  const out = [];
+  let buf = [], mode = '', items = [];
+  const flushList = () => {
+    if (!items.length) return;
+    const tag = mode === 'ol' ? 'ol' : 'ul';
+    out.push('<' + tag + '>' + items.map(i => '<li>' + inline(i) + '</li>').join('') + '</' + tag + '>');
+    items = [];
+  };
+  const flushP = () => {
+    if (!buf.length) return;
+    out.push('<p>' + buf.map(inline).join('<br>') + '</p>');
+    buf = [];
+  };
+  for (const raw of lines){
+    const line = raw.trim();
+    if (!line){ flushList(); flushP(); continue; }
+    let m;
+    if ((m = line.match(/^[•\-]\s+(.*)$/))){ flushP(); mode = 'ul'; items.push(m[1]); continue; }
+    if ((m = line.match(/^\d+\s*[.、)]\s+(.*)$/))){ flushP(); mode = 'ol'; items.push(m[1]); continue; }
+    flushList(); buf.push(line);
+  }
+  flushList(); flushP();
+  return out.join('');
+}
+
+let DATA = null;
+const COLL = {};
+function buildColl(){
+  Object.keys(COLL).forEach(k => delete COLL[k]);
+  DATA.collections.forEach(c => {
+    COLL[c.id] = c;
+    c.total = c.groups.reduce((n, g) => n + g.questions.length, 0);
+  });
+}
+
+/* ---------- sidebar ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML = DATA.collections.map(c =>
+    `<button data-c="${c.id}" class="${state.collection === c.id ? 'on' : ''}">${esc(c.title)}<em>${c.total}</em></button>`
+  ).join('');
+  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.collection = b.dataset.c;
+    state.group = COLL[state.collection].groups[0].id;
+    state.detail = null; state.query = ''; $('#q').value = '';
+    render();
+  });
+}
+
+function renderGroups(){
+  const c = COLL[state.collection];
+  $('#groups').innerHTML = c.groups.map((g, i) =>
+    `<button class="group ${state.group === g.id ? 'on' : ''}" data-g="${esc(g.id)}">
+       <span class="no">${String(i + 1).padStart(2, '0')}</span>
+       <span class="nm">${esc(g.title)}</span>
+       <span class="ct">${g.questions.length} 题</span>
+     </button>`).join('');
+  $('#groups').querySelectorAll('.group').forEach(b => b.onclick = () => {
+    state.group = b.dataset.g; state.detail = null; render();
+  });
+}
+
+/* ---------- list ---------- */
+function rowHtml(q, i){
+  const meta = [q.topic || '', ...(q.tags || [])].filter((v, idx, a) => v && a.indexOf(v) === idx).join(' · ');
+  const right = q.score
+    ? `<span class="badge score">${q.score} 分</span>`
+    : (q.difficulty ? `<span class="badge ${/难|中等/.test(q.difficulty) ? 'hard' : ''}">${esc(q.difficulty)}</span>` : '');
+  return `<button class="row" data-id="${esc(q.id)}">
+      <span class="idx">${String(i + 1).padStart(2, '0')}</span>
+      <span class="main"><span class="t">${esc(q.title)}</span><span class="sub">${esc(meta)}</span></span>
+      ${right}
+    </button>`;
+}
+
+function bindRows(scope){
+  scope.querySelectorAll('.row').forEach(b => b.onclick = () => openDetail(b.dataset.id));
+}
+
+function renderList(){
+  const view = $('#listView');
+  if (state.query.trim()){
+    const kw = state.query.trim().toLowerCase();
+    const hits = [];
+    DATA.collections.forEach(c => c.groups.forEach(g => g.questions.forEach(q => {
+      const hay = [q.title, q.topic, ...(q.tags || []), q.description, q.input, q.output].join('\n').toLowerCase();
+      if (hay.includes(kw)) hits.push({ q, g, c });
+    })));
+    view.innerHTML = `<div class="list-head"><h1>搜索结果</h1><p>“${esc(state.query)}” 命中 ${hits.length} 题</p></div>` +
+      (hits.length ? `<div class="rows">${hits.map((h, i) =>
+        `<button class="row" data-id="${esc(h.q.id)}"><span class="idx">${String(i + 1).padStart(2, '0')}</span>
+         <span class="main"><span class="t">${esc(h.q.title)}</span>
+         <span class="sub">${esc(h.c.title)} · ${esc(h.g.title)}${h.q.tags && h.q.tags.length ? ' · ' + esc(h.q.tags.join(' / ')) : ''}</span></span>
+         ${h.q.score ? `<span class="badge score">${h.q.score} 分</span>` : `<span class="badge">${esc(h.q.difficulty || '')}</span>`}</button>`).join('')}</div>`
+        : `<div class="empty">没有匹配的题目</div>`);
+    bindRows(view);
+    return;
+  }
+  const c = COLL[state.collection];
+  const g = c.groups.find(x => x.id === state.group) || c.groups[0];
+  view.innerHTML = `<div class="list-head"><h1>${esc(g.title)}</h1>
+      <p>${esc(c.title)}${g.desc ? ' · ' + esc(g.desc) : ''} · 共 ${g.questions.length} 题</p></div>
+    <div class="rows">${g.questions.map(rowHtml).join('')}</div>`;
+  bindRows(view);
+}
+
+/* ---------- detail ---------- */
+function currentGroup(){
+  const c = COLL[state.collection];
+  return c.groups.find(x => x.id === state.group) || c.groups[0];
+}
+
+function openDetail(id){
+  const c = COLL[state.collection];
+  let found = null;
+  c.groups.forEach(g => g.questions.forEach(q => { if (q.id === id) found = { q, g }; }));
+  if (!found) DATA.collections.forEach(cc => cc.groups.forEach(g => g.questions.forEach(q => { if (q.id === id) found = { q, g, c: cc }; })));
+  state.detail = found;
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function renderDetail(){
+  const view = $('#detailView');
+  const f = state.detail;
+  if (!f){ view.classList.add('hide'); return; }
+  const { q, g, c } = f;
+  const list = (c || COLL[state.collection]).groups.find(x => x.id === g.id).questions;
+  const idx = list.findIndex(x => x.id === q.id);
+
+  const chips = [];
+  if (q.score) chips.push(`<span class="chip k">${q.score} 分</span>`);
+  if (q.difficulty) chips.push(`<span class="chip ${/难|中等/.test(q.difficulty) ? 's' : ''}">${esc(q.difficulty)}</span>`);
+  if (q.topic) chips.push(`<span class="chip">${esc(q.topic)}</span>`);
+  (q.tags || []).forEach(t => chips.push(`<span class="chip">${esc(t)}</span>`));
+  if (q.timeLimit) chips.push(`<span class="chip">${esc(q.timeLimit)}</span>`);
+  if (q.memoryLimit) chips.push(`<span class="chip">${esc(q.memoryLimit)}</span>`);
+  if (q.source) chips.push(`<span class="chip">${esc(q.source)}</span>`);
+
+  const figs = (q.images || []).filter(i => i.src).map(i =>
+    `<figure class="fig"><img loading="lazy" src="${i.src}" alt="${esc(i.alt)}">${i.alt ? `<figcaption>${esc(i.alt)}</figcaption>` : ''}</figure>`).join('');
+
+  const examples = (q.examples || []).map((e, i) => `
+    <div class="ex">
+      <div class="ex-head"><b>示例 ${i + 1}</b><button class="copy" data-copy="${esc(e.input || '')}">复制输入</button></div>
+      <div class="ex-body">
+        <div class="lbl">输入</div><pre>${esc(e.input || '')}</pre>
+        <div class="lbl">输出</div><pre>${esc(e.expectedOutput || '')}</pre>
+        ${e.explanation ? `<div class="lbl">说明</div><div class="why rich">${rich(e.explanation)}</div>` : ''}
+      </div>
+    </div>`).join('');
+
+  view.innerHTML = `
+    <div class="detail-top">
+      <button class="back" id="back">← 返回列表</button>
+      <span class="spacer"></span>
+      <button class="navbtn" id="prev" ${idx <= 0 ? 'disabled' : ''}>上一题</button>
+      <button class="navbtn" id="next" ${idx < 0 || idx >= list.length - 1 ? 'disabled' : ''}>下一题</button>
+    </div>
+    <div class="card">
+      <h1 class="qtitle">${esc(q.title)}</h1>
+      <div class="meta">${chips.join('')}</div>
+      <div style="margin-top:14px" class="rich">${rich(q.description)}</div>
+      ${figs}
+    </div>
+    ${q.input || q.output ? `<div class="card"><h2>输入 / 输出</h2>
+      ${q.input ? `<div class="rich">${rich(q.input)}</div>` : ''}
+      ${q.output ? `<div class="rich" style="margin-top:12px">${rich(q.output)}</div>` : ''}
+    </div>` : ''}
+    ${examples ? `<div class="card"><h2>示例</h2>${examples}</div>` : ''}
+    ${judgeCardHtml(q)}
+    ${methodTextOf(q) ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(methodTextOf(q))}</code></div></div>` : ''}
+    ${q.review ? `<div class="card"><h2>题解思路</h2>
+       <button class="review-toggle" id="rt">展开题解 ▾</button>
+       <div class="review hide" id="rv"><div class="rich">${rich(q.review)}</div></div>
+     </div>` : ''}
+    ${q.sourceUrl ? `<div class="card"><h2>题目来源</h2><div class="rich"><p><a href="${esc(q.sourceUrl)}" target="_blank" rel="noreferrer">${esc(q.sourceUrl)}</a></p></div></div>` : ''}
+  `;
+  view.classList.remove('hide');
+
+  $('#back').onclick = () => { state.detail = null; render(); };
+  $('#prev').onclick = () => idx > 0 && openDetail(list[idx - 1].id);
+  $('#next').onclick = () => idx < list.length - 1 && openDetail(list[idx + 1].id);
+  const rt = $('#rt');
+  if (rt) rt.onclick = () => {
+    const rv = $('#rv');
+    rv.classList.toggle('hide');
+    rt.textContent = rv.classList.contains('hide') ? '展开题解 ▾' : '收起题解 ▴';
+  };
+  view.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+    navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy || '');
+    b.textContent = '已复制';
+    setTimeout(() => b.textContent = '复制输入', 1200);
+  });
+  bindJudge(q);
+}
+
+/* ---------- judge ---------- */
+const API_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8787' : '';
+let JUDGE_MODES = {};
+let JUDGE_SIGS = {};
+const JAVA_TPL = `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        // TODO: 在这里读取输入、计算并输出结果
+    }
+}
+`;
+const CASE_LABEL = {
+  accepted: '全部通过',
+  passed: '通过',
+  wrong_answer: '答案错误',
+  runtime_error: '运行错误',
+  timeout: '运行超时',
+  output_limit: '输出超限',
+  internal_error: '执行失败',
+  compile_error: '编译失败'
+};
+let judgeBusy = false;
+
+function methodTextOf(q){
+  return JUDGE_SIGS[q.id] || q.method || '';
+}
+
+function parseMethodSig(method){
+  const m = /^\s*([A-Za-z_$][\w$]*)\s*\((.*)\)\s*->\s*(.+?)\s*$/.exec(method || '');
+  if (!m) return null;
+  const parts = [];
+  let depth = 0, buf = '';
+  for (const ch of m[2]){
+    if (ch === '[') depth++;
+    if (ch === ']') depth--;
+    if (ch === ',' && depth === 0){ parts.push(buf); buf = ''; }
+    else buf += ch;
+  }
+  if (buf.trim()) parts.push(buf);
+  const params = [];
+  for (const p of parts){
+    const i = p.indexOf(':');
+    if (i < 0) return null;
+    const name = p.slice(0, i).trim();
+    const type = p.slice(i + 1).trim();
+    if (!name || !type) return null;
+    params.push({ name, type });
+  }
+  return { name: m[1], params, ret: m[3].trim() };
+}
+
+function javaTypeName(t){
+  if (!t) return null;
+  if (t === 'string') return 'String';
+  if (t === 'boolean') return 'boolean';
+  if (t === 'int' || t === 'long' || t === 'double') return t;
+  if (t.endsWith('[]')){
+    const inner = javaTypeName(t.slice(0, -2));
+    return inner ? inner + '[]' : null;
+  }
+  return null;
+}
+
+function defaultReturn(t){
+  if (t === 'int') return 'return 0;';
+  if (t === 'long') return 'return 0L;';
+  if (t === 'double') return 'return 0.0;';
+  if (t === 'boolean') return 'return false;';
+  if (t === 'string') return 'return "";';
+  return 'return null;';
+}
+
+function judgeModeOf(q){
+  const known = JUDGE_MODES[q.id];
+  if (known) return known;
+  const method = methodTextOf(q);
+  if (!method) return 'acm';
+  const sig = parseMethodSig(method);
+  return sig && javaTypeName(sig.ret) && sig.params.every(p => javaTypeName(p.type)) ? 'func' : 'acm';
+}
+
+function javaTemplate(q, mode){
+  if (mode !== 'func') return JAVA_TPL;
+  const sig = parseMethodSig(methodTextOf(q));
+  if (!sig) return JAVA_TPL;
+  const params = sig.params.map(p => javaTypeName(p.type) + ' ' + p.name).join(', ');
+  return `public class Solution {
+    public ${javaTypeName(sig.ret)} ${sig.name}(${params}) {
+        // TODO: 在这里实现
+        ${defaultReturn(sig.ret)}
+    }
+}
+`;
+}
+
+function judgeCardHtml(q){
+  const mode = judgeModeOf(q);
+  const modeText = mode === 'func' ? '函数模式 · 只需实现 Solution 方法' : '标准输入 / 输出';
+  const hint = mode === 'func'
+    ? '实现下方方法并返回结果即可，无需读取输入或打印输出。'
+    : (methodTextOf(q) ? '该题暂以标准输入 / 输出方式判题，函数签名仅供参考。' : '编写 Main 类，从标准输入读取数据并输出答案。');
+  return `<div class="card" id="judgeCard">
+    <h2>在线判题 · Java</h2>
+    <div class="jbar">
+      <span class="jmode">${esc(modeText)}</span>
+      <span class="jspacer"></span>
+      <button class="jbtn" id="jReset">重置模板</button>
+      <button class="jbtn" id="jRun">运行示例</button>
+      <button class="jbtn primary" id="jSubmit">提交</button>
+    </div>
+    <p class="jhint">${esc(hint)}</p>
+    <div class="editor">
+      <div class="ln" id="jLn" aria-hidden="true"></div>
+      <textarea id="jCode" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Java 代码"></textarea>
+    </div>
+    <div class="jstatus hide" id="jStatus"></div>
+    <div id="jResults"></div>
+  </div>`;
+}
+
+function bindJudge(q){
+  const card = $('#judgeCard');
+  if (!card) return;
+  const codeEl = $('#jCode');
+  const ln = $('#jLn');
+  const statusEl = $('#jStatus');
+  const resultsEl = $('#jResults');
+  const runBtn = $('#jRun');
+  const submitBtn = $('#jSubmit');
+  const resetBtn = $('#jReset');
+  const mode = judgeModeOf(q);
+  const tpl = javaTemplate(q, mode);
+  const key = 'camp-code:' + q.id + ':' + mode;
+
+  codeEl.value = localStorage.getItem(key) || tpl;
+
+  const syncLines = () => {
+    const n = codeEl.value.split('\n').length;
+    if (ln.dataset.n !== String(n)){
+      ln.dataset.n = String(n);
+      ln.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+    }
+    ln.scrollTop = codeEl.scrollTop;
+  };
+  const save = () => {
+    try { localStorage.setItem(key, codeEl.value); } catch {}
+  };
+
+  codeEl.oninput = () => { save(); syncLines(); };
+  codeEl.onscroll = () => { ln.scrollTop = codeEl.scrollTop; };
+  codeEl.onkeydown = e => {
+    if (e.key === 'Tab'){
+      e.preventDefault();
+      codeEl.setRangeText('    ', codeEl.selectionStart, codeEl.selectionEnd, 'end');
+      save();
+      syncLines();
+    }
+  };
+
+  resetBtn.onclick = () => {
+    if (!confirm('恢复初始模板会覆盖当前代码，确定继续？')) return;
+    codeEl.value = tpl;
+    save();
+    syncLines();
+  };
+  runBtn.onclick = () => runJudge(q, codeEl.value, statusEl, resultsEl, [runBtn, submitBtn], 'run');
+  submitBtn.onclick = () => runJudge(q, codeEl.value, statusEl, resultsEl, [runBtn, submitBtn], 'submit');
+  syncLines();
+}
+
+function renderJudgeResult(data, statusEl, resultsEl){
+  if (data.status === 'compile_error'){
+    statusEl.className = 'jstatus bad';
+    statusEl.textContent = '编译失败';
+    resultsEl.innerHTML = `<div class="jcase bad">
+      <div class="h"><span class="dot"></span>javac 编译输出</div>
+      <div class="body"><pre>${esc(data.compileError || '')}</pre></div>
+    </div>`;
+    return;
+  }
+  const ok = data.status === 'accepted';
+  statusEl.className = 'jstatus ' + (ok ? 'ok' : 'bad');
+  statusEl.textContent = (CASE_LABEL[data.status] || data.status) +
+    ` · ${data.passed}/${data.total} 用例通过 · 总耗时 ${data.timeMs} ms` +
+    (data.skipped ? ` · 跳过 ${data.skipped} 个无期望输出示例` : '');
+  resultsEl.innerHTML = (data.cases || []).map(c => {
+    const passed = c.status === 'passed';
+    return `<div class="jcase ${passed ? 'ok' : 'bad'}">
+      <div class="h"><span class="dot"></span>用例 ${c.index} · ${passed ? '通过' : (c.label || c.status)} · ${c.timeMs} ms</div>
+      ${passed ? '' : `<div class="body">
+        <div class="lbl">输入</div><pre>${esc(c.input)}</pre>
+        <div class="lbl">期望输出</div><pre>${esc(c.expected)}</pre>
+        <div class="lbl">实际输出</div><pre>${esc(c.stdout || '（空）')}</pre>
+        ${c.stderr ? `<div class="lbl">错误输出</div><pre>${esc(c.stderr)}</pre>` : ''}
+      </div>`}
+    </div>`;
+  }).join('');
+}
+
+async function runJudge(q, code, statusEl, resultsEl, buttons, mode){
+  if (judgeBusy) return;
+  judgeBusy = true;
+  buttons.forEach(b => { b.disabled = true; });
+  resultsEl.innerHTML = '';
+  statusEl.className = 'jstatus';
+  statusEl.textContent = mode === 'submit' ? '正在评测…' : '正在运行示例…';
+  statusEl.classList.remove('hide');
+  try {
+    const res = await fetch(API_BASE + '/api/judge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ problemId: q.id, code, mode })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('请求失败（HTTP ' + res.status + '）'));
+    if (!state.detail || state.detail.q.id !== q.id) return;
+    renderJudgeResult(data, statusEl, resultsEl);
+  } catch (err) {
+    if (!state.detail || state.detail.q.id !== q.id) return;
+    statusEl.className = 'jstatus bad';
+    statusEl.innerHTML = esc(err.message) +
+      '<br><span style="font-size:12px">请确认判题服务已启动：在项目目录运行 <code>node server.mjs</code> 后访问 http://127.0.0.1:8787/</span>';
+  } finally {
+    judgeBusy = false;
+    buttons.forEach(b => { b.disabled = false; });
+  }
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderTabs();
+  renderGroups();
+  if (state.detail){
+    $('#listView').classList.add('hide');
+    renderDetail();
+  } else {
+    $('#detailView').classList.add('hide');
+    $('#listView').classList.remove('hide');
+    renderList();
+  }
+  const g = currentGroup();
+  $('#foot').innerHTML = `共 ${DATA.total} 题 · 应用题 ${COLL.applied.total} / 原理题 ${COLL.principles.total}<br>数据取自 moyiluo.com · ${esc(DATA.generatedAt)}`;
+}
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const saved = localStorage.getItem('camp-theme');
+if (saved) root.dataset.theme = saved;
+$('#theme').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('camp-theme', root.dataset.theme);
+  $('#theme').textContent = root.dataset.theme === 'dark' ? '浅色' : '深色';
+};
+$('#theme').textContent = root.dataset.theme === 'dark' ? '浅色' : '深色';
+
+/* ---------- search ---------- */
+let timer = null;
+$('#q').oninput = e => {
+  clearTimeout(timer);
+  const v = e.target.value;
+  timer = setTimeout(() => {
+    if (!DATA) return;
+    state.query = v;
+    state.detail = null;
+    render();
+  }, 120);
+};
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT')) return;
+  if (e.key === '/' && document.activeElement !== $('#q')){ e.preventDefault(); $('#q').focus(); }
+  if (e.key === 'Escape' && state.detail){ state.detail = null; render(); }
+  if (e.key === 'ArrowLeft' && state.detail){ const p = $('#prev'); if (p && !p.disabled) p.click(); }
+  if (e.key === 'ArrowRight' && state.detail){ const n = $('#next'); if (n && !n.disabled) n.click(); }
+});
+
+async function boot(){
+  try {
+    const res = await fetch(API_BASE + '/api/library');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const lib = await res.json();
+    DATA = lib.data;
+    JUDGE_MODES = lib.modes || {};
+    JUDGE_SIGS = lib.signatures || {};
+    buildColl();
+    state.group = COLL.applied.groups[0].id;
+    render();
+  } catch (err) {
+    $('#listView').innerHTML = `<div class="empty">题库加载失败：${esc(err.message)}<br>请通过 <code>node server.mjs</code> 启动服务后访问 http://127.0.0.1:8787/</div>`;
+  }
+}
+boot();
+</script>
+</body>
+</html>

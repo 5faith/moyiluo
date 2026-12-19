@@ -1,0 +1,17 @@
+{
+  "name": "moyiluo-camp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CAMP 题库：Node.js + SQLite 本地刷题与 Java 判题",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "db:init": "node scripts/init-db.mjs",
+    "db:rebuild": "node scripts/build-cases.mjs && node scripts/init-db.mjs",
+    "cases": "node scripts/build-cases.mjs",
+    "verify": "node scripts/verify-harness.mjs"
+  }
+}
