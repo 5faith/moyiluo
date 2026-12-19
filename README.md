@@ -1,203 +1,176 @@
 # CAMP 题库（Node.js + SQLite）
 
-本地刷题与在线判题工具，题库共 187 道：87 道应用题、100 道 LeetCode 原理题。题目、示例、图解和判题用例全部存入 SQLite，浏览器端只负责展示与提交代码。
+本地刷题与在线判题工具，共 187 道题：87 道应用题、100 道 LeetCode 原理题。题库、示例、图解与判题用例全部存放在 SQLite 中，浏览器只负责展示和提交代码，判题由本机 JDK 完成。
 
 ## 功能
 
 - 题库浏览：按题型 / 分组 / 难度筛选，支持关键词搜索
 - 题目详情：描述、示例、图解、题解思路、来源链接
-- 在线判题（Java）：浏览器内编辑代码，运行示例或提交，逐用例展示期望输出、实际输出、耗时与报错
-- 两种判题模式：
-  - 函数模式：只需实现 `Solution` 中的方法，由服务端生成调用壳
-  - 标准输入/输出：编写完整 `Main` 类，按 ACM 方式读写
-- 草稿自动保存：代码按题存放在浏览器 `localStorage`
-- 零 npm 依赖：数据库使用 Node 内置 `node:sqlite`
-
-## 技术栈
-
-- Node.js 22.5+（`node:sqlite`、ESM）
-- SQLite（WAL 模式）
-- 原生 HTTP 服务，无 Web 框架
-- 浏览器端单文件 HTML/CSS/JS
-- JDK（`javac` / `java`）用于判题
-
-## 目录结构
-
-```
-.
-├── public/
-│   └── index.html          前端页面（通过 API 加载题库）
-├── server.mjs              HTTP 服务、题库接口、Java 判题
-├── db/
-│   ├── schema.sql          表结构
-│   ├── seed.sql            全量数据（题目 / 示例 / 用例），由爬虫数据生成
-│   └── init.mjs            建库、导入种子数据
-├── lib/
-│   ├── harness.mjs         函数模式 Java 调用壳生成与返回值序列化
-│   └── signature.mjs       方法签名解析（DSL 与 starterCode）
-├── scripts/
-│   ├── init-db.mjs         从 seed.sql 重建数据库
-│   ├── json-to-sql.mjs     爬虫 JSON → db/seed.sql
-│   ├── build-cases.mjs     由示例生成判题用例（需要爬虫 JSON）
-│   └── verify-harness.mjs  用空实现校验全部函数模式题的可执行性
-├── data/
-│   └── app.db              SQLite 数据库（运行时生成，已 gitignore）
-├── start.bat               Windows 一键启动
-└── package.json
-```
+- 在线判题（Java）：运行示例或提交，逐用例展示期望输出、实际输出、耗时与报错
+- 两种模式：函数模式（只写 `Solution` 方法）与标准输入/输出模式（写完整 `Main`）
+- 草稿按题自动保存到浏览器 `localStorage`
+- 零 npm 依赖，数据库使用 Node 内置 `node:sqlite`
 
 ## 环境要求
 
-- Node.js >= 22.5
-- JDK 17+，并确保 `javac`、`java` 在 `PATH` 中
+| 依赖 | 要求 | 用途 |
+| --- | --- | --- |
+| Node.js | >= 22.5 | 启动服务、SQLite |
+| JDK | 17+，`javac` / `java` 在 `PATH` 中 | 编译与运行判题代码 |
 
-检查环境：
+不需要执行 `npm install`，项目没有第三方依赖。
+
+## 第一次运行
+
+### 1. 检查环境
+
+打开终端（Windows 可用 Git Bash 或 PowerShell）：
 
 ```bash
-node --version
+node --version    # 需要 >= 22.5
 javac -version
 java -version
 ```
 
-## 快速开始
+任一命令找不到时，先安装 Node.js 或 JDK，并确认已加入系统 `PATH`。
 
-双击 `start.bat`，或：
+### 2. 启动服务
+
+Windows 可直接双击项目根目录的 `start.bat`，会自动打开浏览器。
+
+也可以在项目根目录执行：
 
 ```bash
 npm start
 ```
 
-启动后访问 <http://127.0.0.1:8787/>。
+看到以下输出即启动成功：
 
-首次启动时如果 `data/app.db` 不存在，会自动执行 `db/schema.sql` 并导入 `db/seed.sql`，无需手动建库。
+```
+服务已启动：http://127.0.0.1:8787/
+数据库 ...\data\app.db · 题目 187 道 · 编译 javac · 运行 java
+```
+
+首次启动会自动创建 `data/app.db`，并从 `db/seed.sql` 导入全部题目，无需手动建库。
+
+启动时出现 `ExperimentalWarning: SQLite is an experimental feature` 属于 Node 内置 SQLite 的提示，可以忽略。
+
+### 3. 打开页面
+
+浏览器访问 <http://127.0.0.1:8787/>。
+
+### 4. 开始刷题
+
+1. 左侧选择「应用题」或「原理题」，再选择题组与题目
+2. 阅读题目描述、示例与图解，底部「在线判题」卡片会显示当前判题模式
+3. 在编辑器中编写 Java 代码：
+   - 函数模式：保留 `public class Solution`，只实现题目方法
+   - 标准输入/输出模式：在 `public class Main` 的 `main` 中读写标准输入输出
+4. 点击「运行示例」快速自测，或点击「提交」跑完全部用例
+5. 结果区会逐个用例展示状态、期望输出、实际输出、耗时与报错
+
+代码会按题目自动保存，刷新页面不会丢失。
+
+### 5. 停止服务
+
+在启动窗口按 `Ctrl+C`；双击 `start.bat` 启动的，直接关闭窗口即可。
+
+### 常见问题
+
+**页面打不开**
+
+确认启动服务的窗口仍在运行，并访问 `http://127.0.0.1:8787/`，不要用 `file://` 直接打开 HTML。
+
+**端口被占用**
+
+换一个端口启动，然后访问新端口：
+
+```bash
+PORT=9000 npm start
+```
+
+Windows CMD 使用 `set PORT=9000 && npm start`。
+
+**判题提示找不到 javac**
+
+说明 JDK 未安装或未加入 `PATH`。也可以显式指定：
+
+```bash
+JAVA="C:/Program Files/Java/jdk-21/bin/java" JAVAC="C:/Program Files/Java/jdk-21/bin/javac" npm start
+```
+
+**想重置题库数据**
+
+```bash
+npm run db:init
+```
+
+会删除并重建 `data/app.db`，再导入 `db/seed.sql`。
+
+## 项目结构
+
+```
+.
+├── public/index.html       前端页面（通过 API 加载题库）
+├── server.mjs              HTTP 服务、题库接口、Java 判题
+├── db/
+│   ├── schema.sql          表结构
+│   ├── seed.sql            全量题目与用例数据
+│   └── init.mjs            建库、导入种子数据
+├── lib/
+│   ├── harness.mjs         函数模式 Java 调用壳与返回值序列化
+│   └── signature.mjs       方法签名解析
+├── scripts/
+│   ├── init-db.mjs         从 seed.sql 重建数据库
+│   ├── json-to-sql.mjs     爬虫 JSON → db/seed.sql
+│   ├── build-cases.mjs     由示例生成判题用例
+│   └── verify-harness.mjs  校验函数模式调用壳
+├── data/app.db             SQLite 数据库（运行时生成，已 gitignore）
+├── start.bat               Windows 一键启动
+└── package.json
+```
+
+## 判题说明
+
+- 每次判题在系统临时目录编译运行，结束后清理
+- 编译使用 `javac -encoding UTF-8 -proc:none`，超时 20 秒
+- 运行使用 `java -Xmx256m`，单用例超时为题目限制加 1.5 秒启动宽限
+- 单用例输出上限 64 KB，判题任务串行执行
+- 输出比较忽略行尾空白、首尾空行与多余空格
+
+服务默认只监听 `127.0.0.1`，没有容器级隔离，请勿暴露到公网或提交不可信代码。
 
 ## 配置
 
-通过环境变量覆盖默认值：
-
-| 变量 | 默认值 | 说明 |
+| 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `HOST` | `127.0.0.1` | 监听地址，默认仅本机可访问 |
+| `HOST` | `127.0.0.1` | 监听地址 |
 | `PORT` | `8787` | 监听端口 |
 | `DB_FILE` | `data/app.db` | SQLite 文件路径 |
 | `JAVA` | `java` | Java 运行命令 |
 | `JAVAC` | `javac` | Java 编译命令 |
 
-示例：
-
-```bash
-PORT=9000 JAVA="C:/Program Files/Java/jdk-21/bin/java" npm start
-```
-
-## 数据说明
-
-- `db/seed.sql` 是当前的数据源，包含全部题目与判题用例
-- `db/schema.sql` 定义以下表：
-  - `collections` / `groups` / `questions` / `examples`：题库内容
-  - `problems`：每题的判题模式、函数签名、参数与返回类型
-  - `testcases`：判题用例（函数参数或标准输入、期望输出）
-  - `solutions`：多语言题解（预留）
-- 原理题目前按标准输入/输出判题；题目数据补齐 `method` 或 `starterCode` 后，会由 `build-cases.mjs` 自动转为函数模式
-
-### 重新爬取后的更新流程
-
-爬虫产物 `moyiluo-187.json`、`testcases.json` 属于中间数据，已被 `.gitignore` 忽略。更新步骤：
-
-```bash
-# 1. 把新的 moyiluo-187.json 放到项目根目录
-npm run db:rebuild   # 生成用例 → 导出 SQL → 重建数据库
-rm moyiluo-187.json testcases.json
-```
-
-单独执行的命令：
-
-```bash
-npm run cases      # 只重新生成 testcases.json
-npm run db:sql     # JSON → db/seed.sql
-npm run db:init    # 从 seed.sql 重建数据库
-npm run verify     # 校验 85 道函数模式题的调用壳
-```
-
-## HTTP 接口
-
-### `GET /api/library`
-
-返回完整题库、判题模式与函数签名，前端启动时调用一次：
-
-```json
-{
-  "data": { "source": "sqlite", "total": 187, "collections": [] },
-  "modes": { "csdn:163238577": "func" },
-  "signatures": { "csdn:163238577": "digitConvert(num: string, sourceDigits: string, targetDigits: string) -> string" }
-}
-```
-
-### `POST /api/judge`
-
-请求：
-
-```json
-{
-  "problemId": "csdn:163238577",
-  "code": "public class Solution { ... }"
-}
-```
-
-返回：
-
-```json
-{
-  "mode": "func",
-  "status": "accepted",
-  "passed": 2,
-  "total": 2,
-  "skipped": 0,
-  "timeMs": 620,
-  "compileError": null,
-  "cases": [
-    { "index": 1, "status": "passed", "expected": "[0,1]", "stdout": "[0,1]", "timeMs": 210 }
-  ]
-}
-```
-
-`status` 取值：`accepted`、`wrong_answer`、`runtime_error`、`timeout`、`output_limit`、`compile_error`。
-
-### `GET /api/solutions?questionId=...`
-
-返回该题的多语言题解对象 `{ questionId, solutions }`（当前题库尚未填充，`solutions` 为空数组）。
-
-### `GET /api/health`
-
-返回数据库路径、题目 / 用例 / 题解数量以及编译运行命令，用于自检。
-
-## 判题机制与限制
-
-- 每次判题在系统临时目录生成 `Main.java` 与 `Solution.java`，结束后删除
-- 编译使用 `javac -encoding UTF-8 -proc:none`，超时 20 秒
-- 运行使用 `java -Xmx256m`，逐用例超时时间为题目限制 + 1.5 秒 JVM 启动宽限
-- 单用例输出上限 64 KB，超出即终止
-- 所有编译 / 运行任务串行排队，避免并发抢占 CPU
-- 输出比较会忽略行尾空白、首尾空行与多余空格
-- 服务默认只监听 `127.0.0.1`
-
-注意：当前为本地自用场景，没有容器或系统级沙箱。不要把服务暴露到公网，也不要提交不可信代码。
-
-## 相关命令
+## 常用命令
 
 | 命令 | 说明 |
 | --- | --- |
-| `npm start` | 启动服务（缺少数据库时自动建库） |
+| `npm start` | 启动服务，缺少数据库时自动建库 |
 | `npm run db:init` | 从 `db/seed.sql` 重建数据库 |
-| `npm run db:sql` | 爬虫 JSON → `db/seed.sql` |
-| `npm run db:rebuild` | 用例 → SQL → 重建数据库 |
+| `npm run db:sql` | 爬虫 JSON 导出为 `db/seed.sql` |
+| `npm run db:rebuild` | 生成用例 → 导出 SQL → 重建数据库 |
 | `npm run cases` | 重新生成判题用例 |
 | `npm run verify` | 校验函数模式调用壳 |
 
-## 后续计划
+重新爬取后，把新的 `moyiluo-187.json` 放到项目根目录，执行 `npm run db:rebuild`，完成后可删除 JSON 与 `testcases.json` 中间产物。
 
-- 为每题补充 2~3 个解题思路，并提供 Java / Python / Go / Rust / JavaScript 五种语言代码
-- 题解代码需通过对应题目示例验证后入库，通过 `solutions` 表与 `/api/solutions` 展示
-- 补齐原理题的方法签名，使其从标准输入/输出模式切换为函数模式
+## HTTP 接口
+
+| 接口 | 说明 |
+| --- | --- |
+| `GET /api/library` | 题库、判题模式与函数签名 |
+| `POST /api/judge` | 提交代码判题，请求体 `{ problemId, code }` |
+| `GET /api/solutions?questionId=...` | 查询该题多语言题解 |
+| `GET /api/health` | 数据库与判题环境自检 |
 
 ## 许可证
 
