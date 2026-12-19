@@ -104,7 +104,7 @@ main{min-width:0;display:flex;flex-direction:column}
 .badge.hard{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
 
 /* detail */
-.detail-top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.detail-top{position:sticky;top:var(--topbar-h,60px);z-index:4;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);padding:10px 0 12px;margin:-4px 0 12px;border-bottom:1px solid var(--line)}
 .detail-top .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:10px}
 .detail-top .back:hover{color:var(--brand);border-color:var(--brand)}
 .detail-top .spacer{flex:1}
@@ -753,6 +753,10 @@ async function boot(){
     $('#listView').innerHTML = `<div class="empty">题库加载失败：${esc(err.message)}<br>请通过 <code>node server.mjs</code> 启动服务后访问 http://127.0.0.1:8787/</div>`;
   }
 }
+const topbarEl = document.querySelector('.topbar');
+const syncTopbarHeight = () => document.documentElement.style.setProperty('--topbar-h', topbarEl.offsetHeight + 'px');
+syncTopbarHeight();
+addEventListener('resize', syncTopbarHeight);
 boot();
 </script>
 </body>
