@@ -28,7 +28,7 @@ function defaultReturn(type) {
 function stubSolution(problem) {
   const params = problem.params.map((p, i) => `${javaType(p.type)} p${i}`).join(', ');
   const body = problem.ret === 'void' ? '' : `        return ${defaultReturn(problem.ret)};`;
-  return `public class Solution {\n    public ${javaType(problem.ret)} ${problem.name}(${params}) {\n${body}\n    }\n}\n`;
+  return `import java.util.*;\npublic class Solution {\n    public ${javaType(problem.ret)} ${problem.name}(${params}) {\n${body}\n    }\n}\n`;
 }
 
 function run(cmd, args, cwd, timeoutMs) {

@@ -89,6 +89,7 @@ function getProblem(id) {
     params: JSON.parse(p.params || '[]'),
     skipped: p.skipped || 0,
     reason: p.reason || '',
+    compare: p.compare || 'exact',
     cases
   };
 }
@@ -252,9 +253,50 @@ function extractResult(stdout) {
   return null;
 }
 
-function sameFuncOutput(ret, actual, expected) {
-  const a = String(actual).trim();
-  const b = String(expected).trim();
+function sortRows(value, deep) {
+  if (!Array.isArray(value)) return value;
+  const arr = value.map(v => deep ? sortRows(v, true) : v);
+  arr.sort((a, b) => {
+    const sa = typeof a === 'string' ? a : JSON.stringify(a);
+    const sb = typeof b === 'string' ? b : JSON.stringify(b);
+    return sa < sb ? -1 : sa > sb ? 1 : 0;
+  });
+  return arr;
+}
+
+function normalizeUnordered(text, deep) {
+  try {
+    const v = JSON.parse(text);
+    if (!Array.isArray(v)) return text;
+    return JSON.stringify(sortRows(v, deep));
+  } catch {
+    return text;
+  }
+}
+
+function normalizeIgnoreNull(text) {
+  try {
+    const v = JSON.parse(text);
+    if (!Array.isArray(v)) return text;
+    return JSON.stringify(v.filter(x => x !== null));
+  } catch {
+    return text;
+  }
+}
+
+function sameFuncOutput(problem, actual, expected) {
+  const ret = problem.ret;
+  const compare = problem.compare || 'exact';
+  let a = String(actual).trim();
+  let b = String(expected).trim();
+  if (compare === 'unordered_rows' || compare === 'unordered_all') {
+    const deep = compare === 'unordered_all';
+    a = normalizeUnordered(a, deep);
+    b = normalizeUnordered(b, deep);
+  } else if (compare === 'ignore_null') {
+    a = normalizeIgnoreNull(a);
+    b = normalizeIgnoreNull(b);
+  }
   if (ret === 'double') {
     const x = Number(a);
     const y = Number(b);
@@ -375,7 +417,7 @@ async function judgeFunc(q, pack, code) {
   const started = Date.now();
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'moyiluo-judge-'));
   try {
-    await fs.writeFile(path.join(dir, 'Solution.java'), code, 'utf8');
+    await fs.writeFile(path.join(dir, 'Solution.java'), 'import java.util.*;\n' + code, 'utf8');
     await fs.writeFile(path.join(dir, 'Main.java'), harness, 'utf8');
     const build = await runProcess(JAVAC, compileArgs(['Solution.java', 'Main.java']), { cwd: dir, timeoutMs: COMPILE_TIMEOUT });
     const failure = compileFailure(build, started);
@@ -399,7 +441,7 @@ async function judgeFunc(q, pack, code) {
         else {
           hasResult = true;
           actual = res;
-          st = sameFuncOutput(pack.ret, res, c.expected) ? 'passed' : 'wrong_answer';
+          st = sameFuncOutput(pack, res, c.expected) ? 'passed' : 'wrong_answer';
         }
       }
       results.push({

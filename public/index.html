@@ -357,8 +357,10 @@ function renderDetail(){
   const f = state.detail;
   if (!f){ view.classList.add('hide'); return; }
   const { q, g, c } = f;
-  const list = (c || COLL[state.collection]).groups.find(x => x.id === g.id).questions;
-  const idx = list.findIndex(x => x.id === q.id);
+  const scope = c || COLL[state.collection];
+  const flat = [];
+  scope.groups.forEach(gg => gg.questions.forEach(qq => flat.push({ q: qq, g: gg })));
+  const idx = flat.findIndex(x => x.q.id === q.id);
 
   const chips = [];
   if (q.score) chips.push(`<span class="chip k">${q.score} 分</span>`);
@@ -387,7 +389,7 @@ function renderDetail(){
       <button class="back" id="back">← 返回列表</button>
       <span class="spacer"></span>
       <button class="navbtn" id="prev" ${idx <= 0 ? 'disabled' : ''}>上一题</button>
-      <button class="navbtn" id="next" ${idx < 0 || idx >= list.length - 1 ? 'disabled' : ''}>下一题</button>
+      <button class="navbtn" id="next" ${idx < 0 || idx >= flat.length - 1 ? 'disabled' : ''}>下一题</button>
     </div>
     <div class="detail-layout">
       <div class="detail-main">
@@ -417,8 +419,8 @@ function renderDetail(){
   view.classList.remove('hide');
 
   $('#back').onclick = () => { state.detail = null; render(); };
-  $('#prev').onclick = () => idx > 0 && openDetail(list[idx - 1].id);
-  $('#next').onclick = () => idx < list.length - 1 && openDetail(list[idx + 1].id);
+  $('#prev').onclick = () => idx > 0 && openDetail(flat[idx - 1].q.id);
+  $('#next').onclick = () => idx < flat.length - 1 && openDetail(flat[idx + 1].q.id);
   const rt = $('#rt');
   if (rt) rt.onclick = () => {
     const rv = $('#rv');

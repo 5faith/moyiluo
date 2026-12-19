@@ -162,7 +162,7 @@ npm run db:init
 | `npm run db:rebuild` | 同 `npm run cases` |
 | `npm run verify` | 校验函数模式调用壳 |
 
-原理题的方法签名来自 LeetCode 中文站，共 52 道已转为函数模式；树、链表、设计类以及返回 `List` 的题目暂按标准输入/输出判题。
+原理题的方法签名来自 LeetCode 中文站，目前 90 道已转为函数模式；设计类、N 皇后、合并 K 个链表、最近公共祖先、环形链表等 10 道暂按标准输入/输出判题。
 
 ## HTTP 接口
 

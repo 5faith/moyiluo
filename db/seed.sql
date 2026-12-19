@@ -9399,200 +9399,198 @@ INSERT INTO examples(question_id, sort, input, expected_output, explanation) VAL
   "states": [1,0,1,0],
   "links": [[1,2],[2,3],[3,4]]
 }', '[1,2]', '按 1 只翻转灯 1、2，不会继续触发按钮 2。再按 2 翻转灯 2、3，所有灯熄灭。');
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-brackets', 'func', 'isValid(s: string) -> boolean', 'isValid', 'boolean', '[{"name":"s","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-inorder', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-insert-position', 'func', 'searchInsert(nums: int[], target: int) -> int', 'searchInsert', 'int', '[{"name":"nums","type":"int[]"},{"name":"target","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-majority', 'func', 'majorityElement(nums: int[]) -> int', 'majorityElement', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-merge-lists', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-mirror-tree', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-move-zeroes', 'func', 'moveZeroes(nums: int[]) -> void', 'moveZeroes', 'void', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-reverse-list', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-single-trade', 'func', 'maxProfit(prices: int[]) -> int', 'maxProfit', 'int', '[{"name":"prices","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-stairs', 'func', 'climbStairs(n: int) -> int', 'climbStairs', 'int', '[{"name":"n","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-triangle', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-two-sum', 'func', 'twoSum(nums: int[], target: int) -> int[]', 'twoSum', 'int[]', '[{"name":"nums","type":"int[]"},{"name":"target","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('beginner:algorithm-unique-reading', 'func', 'singleNumber(nums: int[]) -> int', 'singleNumber', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163230092', 'func', 'countBombField(isChainExplosion: int[][]) -> int', 'countBombField', 'int', '[{"name":"isChainExplosion","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163231187', 'func', 'sortArr(nums: int[]) -> int[]', 'sortArr', 'int[]', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163238577', 'func', 'digitConvert(num: string, sourceDigits: string, targetDigits: string) -> string', 'digitConvert', 'string', '[{"name":"num","type":"string"},{"name":"sourceDigits","type":"string"},{"name":"targetDigits","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163321672', 'func', 'collision(n: int, energy: int[]) -> int[]', 'collision', 'int[]', '[{"name":"n","type":"int"},{"name":"energy","type":"int[]"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163321674', 'func', 'getRealTimeMaxValue(data: int[][], interval: int) -> int[]', 'getRealTimeMaxValue', 'int[]', '[{"name":"data","type":"int[][]"},{"name":"interval","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163321677', 'func', 'calculateWaitTime(R: int, W: int, directs: string[], arrivalTime: int[]) -> int[]', 'calculateWaitTime', 'int[]', '[{"name":"R","type":"int"},{"name":"W","type":"int"},{"name":"directs","type":"string[]"},{"name":"arrivalTime","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163437751', 'func', 'minimumSkillSegments(k: int, m: int, w: int, cooldowns: int[]) -> int', 'minimumSkillSegments', 'int', '[{"name":"k","type":"int"},{"name":"m","type":"int"},{"name":"w","type":"int"},{"name":"cooldowns","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163439035', 'func', 'calculateRange(capacity: double, efficiency: double, type: int) -> long', 'calculateRange', 'long', '[{"name":"capacity","type":"double"},{"name":"efficiency","type":"double"},{"name":"type","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163445063', 'func', 'maximumSemanticVersion(versions: string[]) -> string', 'maximumSemanticVersion', 'string', '[{"name":"versions","type":"string[]"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163527171', 'func', 'longestNonContinuous(nums: int[]) -> int', 'longestNonContinuous', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163531094', 'func', 'mergeStations(n: int, stations: string) -> string', 'mergeStations', 'string', '[{"name":"n","type":"int"},{"name":"stations","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163534155', 'func', 'allocateSubnets(cidr: string, n: int, requirements: int[]) -> string[]', 'allocateSubnets', 'string[]', '[{"name":"cidr","type":"string"},{"name":"n","type":"int"},{"name":"requirements","type":"int[]"}]', 2, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163624727', 'func', 'bestChargingStart(priceRecords: int, hours: int, prices: int[]) -> int', 'bestChargingStart', 'int', '[{"name":"priceRecords","type":"int"},{"name":"hours","type":"int"},{"name":"prices","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163624850', 'func', 'lightStripTransform(colors: string, steps: int) -> string', 'lightStripTransform', 'string', '[{"name":"colors","type":"string"},{"name":"steps","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163625351', 'func', 'maximumMushroomValue(count: int, total: int, values: long[], decays: long[]) -> long', 'maximumMushroomValue', 'long', '[{"name":"count","type":"int"},{"name":"total","type":"int"},{"name":"values","type":"long[]"},{"name":"decays","type":"long[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163713292', 'func', 'maximumInferenceBatch(requests: int[][]) -> int', 'maximumInferenceBatch', 'int', '[{"name":"requests","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163716492', 'func', 'minimizeMaximumAllocation(nums: int[], k: int) -> int', 'minimizeMaximumAllocation', 'int', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163718277', 'func', 'kthLevelValues(n: int, values: int[], edges: int[][], k: int) -> int[]', 'kthLevelValues', 'int[]', '[{"name":"n","type":"int"},{"name":"values","type":"int[]"},{"name":"edges","type":"int[][]"},{"name":"k","type":"int"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163831069', 'acm', NULL, NULL, NULL, '[]', 0, '签名包含暂不支持的 Java 类型');
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163831634', 'func', 'minimumRemovedModes(maxPower: int, modes: int[][]) -> int', 'minimumRemovedModes', 'int', '[{"name":"maxPower","type":"int"},{"name":"modes","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163832489', 'func', 'calculate_charging_time(batteryCapacity: int, maxCurrent: int, initialSOC: int, targetSOC: int) -> double', 'calculate_charging_time', 'double', '[{"name":"batteryCapacity","type":"int"},{"name":"maxCurrent","type":"int"},{"name":"initialSOC","type":"int"},{"name":"targetSOC","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163902364', 'func', 'countLowPowerPeriods(power: int[], target: long, maxHour: int) -> long', 'countLowPowerPeriods', 'long', '[{"name":"power","type":"int[]"},{"name":"target","type":"long"},{"name":"maxHour","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163902547', 'func', 'reverseBinaryDigits(num: string) -> string', 'reverseBinaryDigits', 'string', '[{"name":"num","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:163902695', 'acm', NULL, NULL, NULL, '[]', 0, '签名包含暂不支持的 Java 类型');
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164011718', 'func', 'sprintSteps(tiles: int[]) -> int', 'sprintSteps', 'int', '[{"name":"tiles","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164011725', 'func', 'shortestPurchaseRange(n: int, limit: int, prices: int[]) -> int', 'shortestPurchaseRange', 'int', '[{"name":"n","type":"int"},{"name":"limit","type":"int"},{"name":"prices","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164011737', 'func', 'countDryRegions(waterLevel: int, rows: int, cols: int, heights: int[][]) -> int', 'countDryRegions', 'int', '[{"name":"waterLevel","type":"int"},{"name":"rows","type":"int"},{"name":"cols","type":"int"},{"name":"heights","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164119849', 'func', 'queryWarehousePrices(n: int, m: int, prices: int[], queries: int[]) -> int[]', 'queryWarehousePrices', 'int[]', '[{"name":"n","type":"int"},{"name":"m","type":"int"},{"name":"prices","type":"int[]"},{"name":"queries","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164123883', 'func', 'palindromeDeletionIndices(s: string) -> int[]', 'palindromeDeletionIndices', 'int[]', '[{"name":"s","type":"string"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164124256', 'func', 'summarizePerformance(n: int, left: int[], right: int[], base: int[]) -> int[]', 'summarizePerformance', 'int[]', '[{"name":"n","type":"int"},{"name":"left","type":"int[]"},{"name":"right","type":"int[]"},{"name":"base","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164314589', 'func', 'longestLuckySubstrings(digits: string) -> string[]', 'longestLuckySubstrings', 'string[]', '[{"name":"digits","type":"string"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164314780', 'func', 'mergeTerritories(originalLand: int[][]) -> int[][]', 'mergeTerritories', 'int[][]', '[{"name":"originalLand","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164314887', 'func', 'minimumInspectionDistance(n: int, towers: int[][]) -> int', 'minimumInspectionDistance', 'int', '[{"name":"n","type":"int"},{"name":"towers","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164438540', 'func', 'minimumStorageMoves(n: int, goods: int[]) -> int', 'minimumStorageMoves', 'int', '[{"name":"n","type":"int"},{"name":"goods","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164438717', 'func', 'maxMountainScore(n: int, scores: int[]) -> int', 'maxMountainScore', 'int', '[{"name":"n","type":"int"},{"name":"scores","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164438995', 'func', 'parseSensorPacket(packet: long) -> long', 'parseSensorPacket', 'long', '[{"name":"packet","type":"long"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164765237', 'func', 'getResult(n: int) -> int', 'getResult', 'int', '[{"name":"n","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164765346', 'func', 'dfsTraversal(n: int, m: int, graph: int[][]) -> int[]', 'dfsTraversal', 'int[]', '[{"name":"n","type":"int"},{"name":"m","type":"int"},{"name":"graph","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:164765514', 'func', 'assignTasks(newTasks: int, budget: int, addCost: int, returnCost: int) -> int[]', 'assignTasks', 'int[]', '[{"name":"newTasks","type":"int"},{"name":"budget","type":"int"},{"name":"addCost","type":"int"},{"name":"returnCost","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:165457342', 'func', 'manageAppDesktop(capacity: int, operations: string[]) -> int[]', 'manageAppDesktop', 'int[]', '[{"name":"capacity","type":"int"},{"name":"operations","type":"string[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:165472699', 'func', 'reachableRouterCount(n: int, edges: int[][], target: int) -> int', 'reachableRouterCount', 'int', '[{"name":"n","type":"int"},{"name":"edges","type":"int[][]"},{"name":"target","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:165485071', 'func', 'countRestrictedReorders(n: int, k: int, values: int[]) -> long', 'countRestrictedReorders', 'long', '[{"name":"n","type":"int"},{"name":"k","type":"int"},{"name":"values","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:165755605', 'func', 'spiralFeatureCoordinates(matrix: int[][]) -> int[][]', 'spiralFeatureCoordinates', 'int[][]', '[{"name":"matrix","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:165852594', 'func', 'minimumStationRadius(positions: int[], minOverlap: int, m: int) -> int', 'minimumStationRadius', 'int', '[{"name":"positions","type":"int[]"},{"name":"minOverlap","type":"int"},{"name":"m","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:165991075', 'func', 'countSmoothNumbers(n: long, nums: string[]) -> int', 'countSmoothNumbers', 'int', '[{"name":"n","type":"long"},{"name":"nums","type":"string[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166485818', 'func', 'groupSignedSums(n: int, values: string[]) -> long[]', 'groupSignedSums', 'long[]', '[{"name":"n","type":"int"},{"name":"values","type":"string[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166486813', 'func', 'frequentUrlPrefixes(urls: string[]) -> string[]', 'frequentUrlPrefixes', 'string[]', '[{"name":"urls","type":"string[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166488211', 'func', 'increasingDifferencePermutations(n: int, k: int) -> int[][]', 'increasingDifferencePermutations', 'int[][]', '[{"name":"n","type":"int"},{"name":"k","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166578861', 'func', 'medalCompletionTime(medals: string[], k: int) -> string', 'medalCompletionTime', 'string', '[{"name":"medals","type":"string[]"},{"name":"k","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166585868', 'func', 'shortestTreasurePath(n: int, edges: int[][], start: int, target: int) -> int', 'shortestTreasurePath', 'int', '[{"name":"n","type":"int"},{"name":"edges","type":"int[][]"},{"name":"start","type":"int"},{"name":"target","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166591730', 'func', 'maximumPhotographyProfit(times: int[], deadlines: int[], profits: int[]) -> long', 'maximumPhotographyProfit', 'long', '[{"name":"times","type":"int[]"},{"name":"deadlines","type":"int[]"},{"name":"profits","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166756714', 'func', 'maxMinNuts(grid: int[][]) -> int', 'maxMinNuts', 'int', '[{"name":"grid","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166757107', 'func', 'balanceTaskQueues(a: int[], b: int[]) -> int[]', 'balanceTaskQueues', 'int[]', '[{"name":"a","type":"int[]"},{"name":"b","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('csdn:166757453', 'func', 'bestMaintenanceWindow(n: int, windowSize: int, scores: int[]) -> long[]', 'bestMaintenanceWindow', 'long[]', '[{"name":"n","type":"int"},{"name":"windowSize","type":"int"},{"name":"scores","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:3sum', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:add-two-numbers', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:binary-tree-level-order-traversal', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:binary-tree-maximum-path-sum', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:binary-tree-right-side-view', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:coin-change', 'func', 'coinChange(coins: int[], amount: int) -> int', 'coinChange', 'int', '[{"name":"coins","type":"int[]"},{"name":"amount","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:combination-sum', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:container-with-most-water', 'func', 'maxArea(height: int[]) -> int', 'maxArea', 'int', '[{"name":"height","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:convert-sorted-array-to-binary-search-tree', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:copy-list-with-random-pointer', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:course-schedule', 'func', 'canFinish(numCourses: int, prerequisites: int[][]) -> boolean', 'canFinish', 'boolean', '[{"name":"numCourses","type":"int"},{"name":"prerequisites","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:daily-temperatures', 'func', 'dailyTemperatures(temperatures: int[]) -> int[]', 'dailyTemperatures', 'int[]', '[{"name":"temperatures","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:decode-string', 'func', 'decodeString(s: string) -> string', 'decodeString', 'string', '[{"name":"s","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:diameter-of-binary-tree', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:edit-distance', 'func', 'minDistance(word1: string, word2: string) -> int', 'minDistance', 'int', '[{"name":"word1","type":"string"},{"name":"word2","type":"string"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:find-all-anagrams-in-a-string', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:find-first-and-last-position-of-element-in-sorted-array', 'func', 'searchRange(nums: int[], target: int) -> int[]', 'searchRange', 'int[]', '[{"name":"nums","type":"int[]"},{"name":"target","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:find-median-from-data-stream', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:find-minimum-in-rotated-sorted-array', 'func', 'findMin(nums: int[]) -> int', 'findMin', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:find-the-duplicate-number', 'func', 'findDuplicate(nums: int[]) -> int', 'findDuplicate', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:first-missing-positive', 'func', 'firstMissingPositive(nums: int[]) -> int', 'firstMissingPositive', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:flatten-binary-tree-to-linked-list', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:generate-parentheses', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:group-anagrams', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:house-robber', 'func', 'rob(nums: int[]) -> int', 'rob', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:implement-trie-prefix-tree', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:intersection-of-two-linked-lists', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:jump-game', 'func', 'canJump(nums: int[]) -> boolean', 'canJump', 'boolean', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:jump-game-ii', 'func', 'jump(nums: int[]) -> int', 'jump', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:kth-largest-element-in-an-array', 'func', 'findKthLargest(nums: int[], k: int) -> int', 'findKthLargest', 'int', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:kth-smallest-element-in-a-bst', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:largest-rectangle-in-histogram', 'func', 'largestRectangleArea(heights: int[]) -> int', 'largestRectangleArea', 'int', '[{"name":"heights","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:letter-combinations-of-a-phone-number', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:linked-list-cycle', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:linked-list-cycle-ii', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:longest-common-subsequence', 'func', 'longestCommonSubsequence(text1: string, text2: string) -> int', 'longestCommonSubsequence', 'int', '[{"name":"text1","type":"string"},{"name":"text2","type":"string"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:longest-consecutive-sequence', 'func', 'longestConsecutive(nums: int[]) -> int', 'longestConsecutive', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:longest-increasing-subsequence', 'func', 'lengthOfLIS(nums: int[]) -> int', 'lengthOfLIS', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:longest-palindromic-substring', 'func', 'longestPalindrome(s: string) -> string', 'longestPalindrome', 'string', '[{"name":"s","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:longest-substring-without-repeating-characters', 'func', 'lengthOfLongestSubstring(s: string) -> int', 'lengthOfLongestSubstring', 'int', '[{"name":"s","type":"string"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:longest-valid-parentheses', 'func', 'longestValidParentheses(s: string) -> int', 'longestValidParentheses', 'int', '[{"name":"s","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:lowest-common-ancestor-of-a-binary-tree', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:lru-cache', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:maximum-depth-of-binary-tree', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:maximum-product-subarray', 'func', 'maxProduct(nums: int[]) -> int', 'maxProduct', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:maximum-subarray', 'func', 'maxSubArray(nums: int[]) -> int', 'maxSubArray', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:median-of-two-sorted-arrays', 'func', 'findMedianSortedArrays(nums1: int[], nums2: int[]) -> double', 'findMedianSortedArrays', 'double', '[{"name":"nums1","type":"int[]"},{"name":"nums2","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:merge-intervals', 'func', 'merge(intervals: int[][]) -> int[][]', 'merge', 'int[][]', '[{"name":"intervals","type":"int[][]"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:merge-k-sorted-lists', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:min-stack', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:minimum-path-sum', 'func', 'minPathSum(grid: int[][]) -> int', 'minPathSum', 'int', '[{"name":"grid","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:minimum-window-substring', 'func', 'minWindow(s: string, t: string) -> string', 'minWindow', 'string', '[{"name":"s","type":"string"},{"name":"t","type":"string"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:n-queens', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:next-permutation', 'func', 'nextPermutation(nums: int[]) -> void', 'nextPermutation', 'void', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:number-of-islands', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:palindrome-linked-list', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:palindrome-partitioning', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:partition-equal-subset-sum', 'func', 'canPartition(nums: int[]) -> boolean', 'canPartition', 'boolean', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:partition-labels', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:path-sum-iii', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:perfect-squares', 'func', 'numSquares(n: int) -> int', 'numSquares', 'int', '[{"name":"n","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:permutations', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:product-of-array-except-self', 'func', 'productExceptSelf(nums: int[]) -> int[]', 'productExceptSelf', 'int[]', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:remove-nth-node-from-end-of-list', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:reverse-nodes-in-k-group', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:rotate-array', 'func', 'rotate(nums: int[], k: int) -> void', 'rotate', 'void', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:rotate-image', 'func', 'rotate(matrix: int[][]) -> void', 'rotate', 'void', '[{"name":"matrix","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:rotting-oranges', 'func', 'orangesRotting(grid: int[][]) -> int', 'orangesRotting', 'int', '[{"name":"grid","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:search-a-2d-matrix', 'func', 'searchMatrix(matrix: int[][], target: int) -> boolean', 'searchMatrix', 'boolean', '[{"name":"matrix","type":"int[][]"},{"name":"target","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:search-a-2d-matrix-ii', 'func', 'searchMatrix(matrix: int[][], target: int) -> boolean', 'searchMatrix', 'boolean', '[{"name":"matrix","type":"int[][]"},{"name":"target","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:search-in-rotated-sorted-array', 'func', 'search(nums: int[], target: int) -> int', 'search', 'int', '[{"name":"nums","type":"int[]"},{"name":"target","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:set-matrix-zeroes', 'func', 'setZeroes(matrix: int[][]) -> void', 'setZeroes', 'void', '[{"name":"matrix","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:sliding-window-maximum', 'func', 'maxSlidingWindow(nums: int[], k: int) -> int[]', 'maxSlidingWindow', 'int[]', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:sort-colors', 'func', 'sortColors(nums: int[]) -> void', 'sortColors', 'void', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:sort-list', 'acm', NULL, NULL, NULL, '[]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:spiral-matrix', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:subarray-sum-equals-k', 'func', 'subarraySum(nums: int[], k: int) -> int', 'subarraySum', 'int', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:subsets', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:swap-nodes-in-pairs', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:symmetric-tree', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:top-k-frequent-elements', 'func', 'topKFrequent(nums: int[], k: int) -> int[]', 'topKFrequent', 'int[]', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 1, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:trapping-rain-water', 'func', 'trap(height: int[]) -> int', 'trap', 'int', '[{"name":"height","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:unique-paths', 'func', 'uniquePaths(m: int, n: int) -> int', 'uniquePaths', 'int', '[{"name":"m","type":"int"},{"name":"n","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:validate-binary-search-tree', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:word-break', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hot100:word-search', 'acm', NULL, NULL, NULL, '[]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-01', 'func', 'normalizeStudentIds(ids: string[]) -> string[]', 'normalizeStudentIds', 'string[]', '[{"name":"ids","type":"string[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-02', 'func', 'kthLargestProfit(a: int[], k: int) -> long', 'kthLargestProfit', 'long', '[{"name":"a","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-03', 'func', 'planRescueRoute(n: int, alpha: int, beta: int, spanLimit: int, nodes: int[][]) -> int[]', 'planRescueRoute', 'int[]', '[{"name":"n","type":"int"},{"name":"alpha","type":"int"},{"name":"beta","type":"int"},{"name":"spanLimit","type":"int"},{"name":"nodes","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-04', 'func', 'countClosedRoutes(locations: int[]) -> int', 'countClosedRoutes', 'int', '[{"name":"locations","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-05', 'func', 'evaluateRiverFlow(flow: int[], expr: string) -> long', 'evaluateRiverFlow', 'long', '[{"name":"flow","type":"int[]"},{"name":"expr","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-06', 'func', 'bestFocusAverage(contrastMatrix: int[][], maxArea: int) -> string', 'bestFocusAverage', 'string', '[{"name":"contrastMatrix","type":"int[][]"},{"name":"maxArea","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-07', 'func', 'minLoadDifferenceIndex(nums: int[]) -> int', 'minLoadDifferenceIndex', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-08', 'func', 'peakHttpRequests(input: string) -> int', 'peakHttpRequests', 'int', '[{"name":"input","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261115-09', 'func', 'shortestDeliveryTime(orders: int[][], capacity: int) -> int', 'shortestDeliveryTime', 'int', '[{"name":"orders","type":"int[][]"},{"name":"capacity","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-01', 'func', 'mergePipes(pipes: int[][]) -> int[][]', 'mergePipes', 'int[][]', '[{"name":"pipes","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-02', 'func', 'slowestCallAverages(n: int, q: int, calls: int[][], queries: int[][]) -> int[]', 'slowestCallAverages', 'int[]', '[{"name":"n","type":"int"},{"name":"q","type":"int"},{"name":"calls","type":"int[][]"},{"name":"queries","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-03', 'func', 'shortestMiningSegment(n: int, d: int, m: long, depths: int[], ores: int[]) -> int', 'shortestMiningSegment', 'int', '[{"name":"n","type":"int"},{"name":"d","type":"int"},{"name":"m","type":"long"},{"name":"depths","type":"int[]"},{"name":"ores","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-04', 'func', 'nearestVectors(N: int[], M: int[][]) -> int[]', 'nearestVectors', 'int[]', '[{"name":"N","type":"int[]"},{"name":"M","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-05', 'func', 'dispatchCargoCounts(goods: int[][], maxCap: int, maxVol: int) -> int[]', 'dispatchCargoCounts', 'int[]', '[{"name":"goods","type":"int[][]"},{"name":"maxCap","type":"int"},{"name":"maxVol","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-06', 'func', 'minimumPipelineTime(times: int[][], dependencies: int[][]) -> long', 'minimumPipelineTime', 'long', '[{"name":"times","type":"int[][]"},{"name":"dependencies","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-07', 'func', 'rankTokenUsage(records: int[][], k: int) -> int[]', 'rankTokenUsage', 'int[]', '[{"name":"records","type":"int[][]"},{"name":"k","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-08', 'func', 'firstAnomalousCommit(commits: int[], performanceScores: int[], w: int, threshold: int) -> int', 'firstAnomalousCommit', 'int', '[{"name":"commits","type":"int[]"},{"name":"performanceScores","type":"int[]"},{"name":"w","type":"int"},{"name":"threshold","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('hwod-20261125-09', 'func', 'largestUniformRectangle(matrix: int[][]) -> int', 'largestUniformRectangle', 'int', '[{"name":"matrix","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-01', 'func', 'findPanelSpace(board: int[][]) -> int[]', 'findPanelSpace', 'int[]', '[{"name":"board","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-02', 'func', 'countInspectionBatches(records: int[], minKinds: int, maxKinds: int, repeatLimit: int) -> long', 'countInspectionBatches', 'long', '[{"name":"records","type":"int[]"},{"name":"minKinds","type":"int"},{"name":"maxKinds","type":"int"},{"name":"repeatLimit","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-03', 'func', 'countSquareFrames(marks: int[][]) -> long', 'countSquareFrames', 'long', '[{"name":"marks","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-04', 'func', 'totalProcessingFee(baseAmount: int, steps: string[][]) -> long', 'totalProcessingFee', 'long', '[{"name":"baseAmount","type":"int"},{"name":"steps","type":"string[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-05', 'func', 'maxPoweredCamps(sources: int[], camps: int[]) -> int', 'maxPoweredCamps', 'int', '[{"name":"sources","type":"int[]"},{"name":"camps","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-06', 'func', 'shortestMissing(n: int, labels: int[], q: int, targets: int[]) -> int[]', 'shortestMissing', 'int[]', '[{"name":"n","type":"int"},{"name":"labels","type":"int[]"},{"name":"q","type":"int"},{"name":"targets","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-07', 'func', 'arrangeCabinets(records: int[][]) -> int[]', 'arrangeCabinets', 'int[]', '[{"name":"records","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-08', 'func', 'countSteadySegments(n: int, limit: int, readings: int[]) -> long', 'countSteadySegments', 'long', '[{"name":"n","type":"int"},{"name":"limit","type":"int"},{"name":"readings","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-09', 'func', 'visibleNotices(data: int[][]) -> int[]', 'visibleNotices', 'int[]', '[{"name":"data","type":"int[][]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-10', 'func', 'reorderLetters(text: string) -> string', 'reorderLetters', 'string', '[{"name":"text","type":"string"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-11', 'func', 'firstStart(loads: int[], costs: int[], capacity: int) -> int', 'firstStart', 'int', '[{"name":"loads","type":"int[]"},{"name":"costs","type":"int[]"},{"name":"capacity","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-12', 'func', 'zeroBrackets(values: int[], modulus: int) -> int', 'zeroBrackets', 'int', '[{"name":"values","type":"int[]"},{"name":"modulus","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-13', 'func', 'finishTime(priorities: int[]) -> int', 'finishTime', 'int', '[{"name":"priorities","type":"int[]"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-14', 'func', 'countRoutes(n: int, edges: int[][], start: int, end: int) -> long', 'countRoutes', 'long', '[{"name":"n","type":"int"},{"name":"edges","type":"int[][]"},{"name":"start","type":"int"},{"name":"end","type":"int"}]', 0, NULL);
-INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES('moyiluo-20261021-15', 'func', 'resetPanel(n: int, m: int, states: int[], links: int[][]) -> int[]', 'resetPanel', 'int[]', '[{"name":"n","type":"int"},{"name":"m","type":"int"},{"name":"states","type":"int[]"},{"name":"links","type":"int[][]"}]', 0, NULL);
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-brackets', 'func', 'isValid(s: string) -> boolean', 'isValid', 'boolean', '[{"name":"s","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-inorder', 'func', 'inorderTraversal(root: tree) -> list<int>', 'inorderTraversal', 'list<int>', '[{"name":"root","type":"tree"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-insert-position', 'func', 'searchInsert(nums: int[], target: int) -> int', 'searchInsert', 'int', '[{"name":"nums","type":"int[]"},{"name":"target","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-majority', 'func', 'majorityElement(nums: int[]) -> int', 'majorityElement', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-merge-lists', 'func', 'mergeTwoLists(list1: node, list2: node) -> node', 'mergeTwoLists', 'node', '[{"name":"list1","type":"node"},{"name":"list2","type":"node"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-mirror-tree', 'func', 'invertTree(root: tree) -> tree', 'invertTree', 'tree', '[{"name":"root","type":"tree"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-move-zeroes', 'func', 'moveZeroes(nums: int[]) -> void', 'moveZeroes', 'void', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-reverse-list', 'func', 'reverseList(head: node) -> node', 'reverseList', 'node', '[{"name":"head","type":"node"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-single-trade', 'func', 'maxProfit(prices: int[]) -> int', 'maxProfit', 'int', '[{"name":"prices","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-stairs', 'func', 'climbStairs(n: int) -> int', 'climbStairs', 'int', '[{"name":"n","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-triangle', 'func', 'generate(numRows: int) -> list<list<int>>', 'generate', 'list<list<int>>', '[{"name":"numRows","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-two-sum', 'func', 'twoSum(nums: int[], target: int) -> int[]', 'twoSum', 'int[]', '[{"name":"nums","type":"int[]"},{"name":"target","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('beginner:algorithm-unique-reading', 'func', 'singleNumber(nums: int[]) -> int', 'singleNumber', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163230092', 'func', 'countBombField(isChainExplosion: int[][]) -> int', 'countBombField', 'int', '[{"name":"isChainExplosion","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163231187', 'func', 'sortArr(nums: int[]) -> int[]', 'sortArr', 'int[]', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163238577', 'func', 'digitConvert(num: string, sourceDigits: string, targetDigits: string) -> string', 'digitConvert', 'string', '[{"name":"num","type":"string"},{"name":"sourceDigits","type":"string"},{"name":"targetDigits","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163321672', 'func', 'collision(n: int, energy: int[]) -> int[]', 'collision', 'int[]', '[{"name":"n","type":"int"},{"name":"energy","type":"int[]"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163321674', 'func', 'getRealTimeMaxValue(data: int[][], interval: int) -> int[]', 'getRealTimeMaxValue', 'int[]', '[{"name":"data","type":"int[][]"},{"name":"interval","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163321677', 'func', 'calculateWaitTime(R: int, W: int, directs: string[], arrivalTime: int[]) -> int[]', 'calculateWaitTime', 'int[]', '[{"name":"R","type":"int"},{"name":"W","type":"int"},{"name":"directs","type":"string[]"},{"name":"arrivalTime","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163437751', 'func', 'minimumSkillSegments(k: int, m: int, w: int, cooldowns: int[]) -> int', 'minimumSkillSegments', 'int', '[{"name":"k","type":"int"},{"name":"m","type":"int"},{"name":"w","type":"int"},{"name":"cooldowns","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163439035', 'func', 'calculateRange(capacity: double, efficiency: double, type: int) -> long', 'calculateRange', 'long', '[{"name":"capacity","type":"double"},{"name":"efficiency","type":"double"},{"name":"type","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163445063', 'func', 'maximumSemanticVersion(versions: string[]) -> string', 'maximumSemanticVersion', 'string', '[{"name":"versions","type":"string[]"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163527171', 'func', 'longestNonContinuous(nums: int[]) -> int', 'longestNonContinuous', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163531094', 'func', 'mergeStations(n: int, stations: string) -> string', 'mergeStations', 'string', '[{"name":"n","type":"int"},{"name":"stations","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163534155', 'func', 'allocateSubnets(cidr: string, n: int, requirements: int[]) -> string[]', 'allocateSubnets', 'string[]', '[{"name":"cidr","type":"string"},{"name":"n","type":"int"},{"name":"requirements","type":"int[]"}]', 2, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163624727', 'func', 'bestChargingStart(priceRecords: int, hours: int, prices: int[]) -> int', 'bestChargingStart', 'int', '[{"name":"priceRecords","type":"int"},{"name":"hours","type":"int"},{"name":"prices","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163624850', 'func', 'lightStripTransform(colors: string, steps: int) -> string', 'lightStripTransform', 'string', '[{"name":"colors","type":"string"},{"name":"steps","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163625351', 'func', 'maximumMushroomValue(count: int, total: int, values: long[], decays: long[]) -> long', 'maximumMushroomValue', 'long', '[{"name":"count","type":"int"},{"name":"total","type":"int"},{"name":"values","type":"long[]"},{"name":"decays","type":"long[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163713292', 'func', 'maximumInferenceBatch(requests: int[][]) -> int', 'maximumInferenceBatch', 'int', '[{"name":"requests","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163716492', 'func', 'minimizeMaximumAllocation(nums: int[], k: int) -> int', 'minimizeMaximumAllocation', 'int', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163718277', 'func', 'kthLevelValues(n: int, values: int[], edges: int[][], k: int) -> int[]', 'kthLevelValues', 'int[]', '[{"name":"n","type":"int"},{"name":"values","type":"int[]"},{"name":"edges","type":"int[][]"},{"name":"k","type":"int"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163831069', 'acm', NULL, NULL, NULL, '[]', 0, '签名包含暂不支持的 Java 类型', 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163831634', 'func', 'minimumRemovedModes(maxPower: int, modes: int[][]) -> int', 'minimumRemovedModes', 'int', '[{"name":"maxPower","type":"int"},{"name":"modes","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163832489', 'func', 'calculate_charging_time(batteryCapacity: int, maxCurrent: int, initialSOC: int, targetSOC: int) -> double', 'calculate_charging_time', 'double', '[{"name":"batteryCapacity","type":"int"},{"name":"maxCurrent","type":"int"},{"name":"initialSOC","type":"int"},{"name":"targetSOC","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163902364', 'func', 'countLowPowerPeriods(power: int[], target: long, maxHour: int) -> long', 'countLowPowerPeriods', 'long', '[{"name":"power","type":"int[]"},{"name":"target","type":"long"},{"name":"maxHour","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163902547', 'func', 'reverseBinaryDigits(num: string) -> string', 'reverseBinaryDigits', 'string', '[{"name":"num","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:163902695', 'acm', NULL, NULL, NULL, '[]', 0, '签名包含暂不支持的 Java 类型', 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164011718', 'func', 'sprintSteps(tiles: int[]) -> int', 'sprintSteps', 'int', '[{"name":"tiles","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164011725', 'func', 'shortestPurchaseRange(n: int, limit: int, prices: int[]) -> int', 'shortestPurchaseRange', 'int', '[{"name":"n","type":"int"},{"name":"limit","type":"int"},{"name":"prices","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164011737', 'func', 'countDryRegions(waterLevel: int, rows: int, cols: int, heights: int[][]) -> int', 'countDryRegions', 'int', '[{"name":"waterLevel","type":"int"},{"name":"rows","type":"int"},{"name":"cols","type":"int"},{"name":"heights","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164119849', 'func', 'queryWarehousePrices(n: int, m: int, prices: int[], queries: int[]) -> int[]', 'queryWarehousePrices', 'int[]', '[{"name":"n","type":"int"},{"name":"m","type":"int"},{"name":"prices","type":"int[]"},{"name":"queries","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164123883', 'func', 'palindromeDeletionIndices(s: string) -> int[]', 'palindromeDeletionIndices', 'int[]', '[{"name":"s","type":"string"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164124256', 'func', 'summarizePerformance(n: int, left: int[], right: int[], base: int[]) -> int[]', 'summarizePerformance', 'int[]', '[{"name":"n","type":"int"},{"name":"left","type":"int[]"},{"name":"right","type":"int[]"},{"name":"base","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164314589', 'func', 'longestLuckySubstrings(digits: string) -> string[]', 'longestLuckySubstrings', 'string[]', '[{"name":"digits","type":"string"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164314780', 'func', 'mergeTerritories(originalLand: int[][]) -> int[][]', 'mergeTerritories', 'int[][]', '[{"name":"originalLand","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164314887', 'func', 'minimumInspectionDistance(n: int, towers: int[][]) -> int', 'minimumInspectionDistance', 'int', '[{"name":"n","type":"int"},{"name":"towers","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164438540', 'func', 'minimumStorageMoves(n: int, goods: int[]) -> int', 'minimumStorageMoves', 'int', '[{"name":"n","type":"int"},{"name":"goods","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164438717', 'func', 'maxMountainScore(n: int, scores: int[]) -> int', 'maxMountainScore', 'int', '[{"name":"n","type":"int"},{"name":"scores","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164438995', 'func', 'parseSensorPacket(packet: long) -> long', 'parseSensorPacket', 'long', '[{"name":"packet","type":"long"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164765237', 'func', 'getResult(n: int) -> int', 'getResult', 'int', '[{"name":"n","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164765346', 'func', 'dfsTraversal(n: int, m: int, graph: int[][]) -> int[]', 'dfsTraversal', 'int[]', '[{"name":"n","type":"int"},{"name":"m","type":"int"},{"name":"graph","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:164765514', 'func', 'assignTasks(newTasks: int, budget: int, addCost: int, returnCost: int) -> int[]', 'assignTasks', 'int[]', '[{"name":"newTasks","type":"int"},{"name":"budget","type":"int"},{"name":"addCost","type":"int"},{"name":"returnCost","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:165457342', 'func', 'manageAppDesktop(capacity: int, operations: string[]) -> int[]', 'manageAppDesktop', 'int[]', '[{"name":"capacity","type":"int"},{"name":"operations","type":"string[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:165472699', 'func', 'reachableRouterCount(n: int, edges: int[][], target: int) -> int', 'reachableRouterCount', 'int', '[{"name":"n","type":"int"},{"name":"edges","type":"int[][]"},{"name":"target","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:165485071', 'func', 'countRestrictedReorders(n: int, k: int, values: int[]) -> long', 'countRestrictedReorders', 'long', '[{"name":"n","type":"int"},{"name":"k","type":"int"},{"name":"values","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:165755605', 'func', 'spiralFeatureCoordinates(matrix: int[][]) -> int[][]', 'spiralFeatureCoordinates', 'int[][]', '[{"name":"matrix","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:165852594', 'func', 'minimumStationRadius(positions: int[], minOverlap: int, m: int) -> int', 'minimumStationRadius', 'int', '[{"name":"positions","type":"int[]"},{"name":"minOverlap","type":"int"},{"name":"m","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:165991075', 'func', 'countSmoothNumbers(n: long, nums: string[]) -> int', 'countSmoothNumbers', 'int', '[{"name":"n","type":"long"},{"name":"nums","type":"string[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166485818', 'func', 'groupSignedSums(n: int, values: string[]) -> long[]', 'groupSignedSums', 'long[]', '[{"name":"n","type":"int"},{"name":"values","type":"string[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166486813', 'func', 'frequentUrlPrefixes(urls: string[]) -> string[]', 'frequentUrlPrefixes', 'string[]', '[{"name":"urls","type":"string[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166488211', 'func', 'increasingDifferencePermutations(n: int, k: int) -> int[][]', 'increasingDifferencePermutations', 'int[][]', '[{"name":"n","type":"int"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166578861', 'func', 'medalCompletionTime(medals: string[], k: int) -> string', 'medalCompletionTime', 'string', '[{"name":"medals","type":"string[]"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166585868', 'func', 'shortestTreasurePath(n: int, edges: int[][], start: int, target: int) -> int', 'shortestTreasurePath', 'int', '[{"name":"n","type":"int"},{"name":"edges","type":"int[][]"},{"name":"start","type":"int"},{"name":"target","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166591730', 'func', 'maximumPhotographyProfit(times: int[], deadlines: int[], profits: int[]) -> long', 'maximumPhotographyProfit', 'long', '[{"name":"times","type":"int[]"},{"name":"deadlines","type":"int[]"},{"name":"profits","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166756714', 'func', 'maxMinNuts(grid: int[][]) -> int', 'maxMinNuts', 'int', '[{"name":"grid","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166757107', 'func', 'balanceTaskQueues(a: int[], b: int[]) -> int[]', 'balanceTaskQueues', 'int[]', '[{"name":"a","type":"int[]"},{"name":"b","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('csdn:166757453', 'func', 'bestMaintenanceWindow(n: int, windowSize: int, scores: int[]) -> long[]', 'bestMaintenanceWindow', 'long[]', '[{"name":"n","type":"int"},{"name":"windowSize","type":"int"},{"name":"scores","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:3sum', 'func', 'threeSum(nums: int[]) -> list<list<int>>', 'threeSum', 'list<list<int>>', '[{"name":"nums","type":"int[]"}]', 1, NULL, 'unordered_all');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:add-two-numbers', 'func', 'addTwoNumbers(l1: node, l2: node) -> node', 'addTwoNumbers', 'node', '[{"name":"l1","type":"node"},{"name":"l2","type":"node"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:binary-tree-level-order-traversal', 'func', 'levelOrder(root: tree) -> list<list<int>>', 'levelOrder', 'list<list<int>>', '[{"name":"root","type":"tree"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:binary-tree-maximum-path-sum', 'func', 'maxPathSum(root: tree) -> int', 'maxPathSum', 'int', '[{"name":"root","type":"tree"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:binary-tree-right-side-view', 'func', 'rightSideView(root: tree) -> list<int>', 'rightSideView', 'list<int>', '[{"name":"root","type":"tree"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:coin-change', 'func', 'coinChange(coins: int[], amount: int) -> int', 'coinChange', 'int', '[{"name":"coins","type":"int[]"},{"name":"amount","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:combination-sum', 'func', 'combinationSum(candidates: int[], target: int) -> list<list<int>>', 'combinationSum', 'list<list<int>>', '[{"name":"candidates","type":"int[]"},{"name":"target","type":"int"}]', 1, NULL, 'unordered_all');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 'func', 'buildTree(preorder: int[], inorder: int[]) -> tree', 'buildTree', 'tree', '[{"name":"preorder","type":"int[]"},{"name":"inorder","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:container-with-most-water', 'func', 'maxArea(height: int[]) -> int', 'maxArea', 'int', '[{"name":"height","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:convert-sorted-array-to-binary-search-tree', 'func', 'sortedArrayToBST(nums: int[]) -> tree', 'sortedArrayToBST', 'tree', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:copy-list-with-random-pointer', 'acm', NULL, NULL, NULL, '[]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:course-schedule', 'func', 'canFinish(numCourses: int, prerequisites: int[][]) -> boolean', 'canFinish', 'boolean', '[{"name":"numCourses","type":"int"},{"name":"prerequisites","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:daily-temperatures', 'func', 'dailyTemperatures(temperatures: int[]) -> int[]', 'dailyTemperatures', 'int[]', '[{"name":"temperatures","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:decode-string', 'func', 'decodeString(s: string) -> string', 'decodeString', 'string', '[{"name":"s","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:diameter-of-binary-tree', 'func', 'diameterOfBinaryTree(root: tree) -> int', 'diameterOfBinaryTree', 'int', '[{"name":"root","type":"tree"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:edit-distance', 'func', 'minDistance(word1: string, word2: string) -> int', 'minDistance', 'int', '[{"name":"word1","type":"string"},{"name":"word2","type":"string"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:find-all-anagrams-in-a-string', 'func', 'findAnagrams(s: string, p: string) -> list<int>', 'findAnagrams', 'list<int>', '[{"name":"s","type":"string"},{"name":"p","type":"string"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:find-first-and-last-position-of-element-in-sorted-array', 'func', 'searchRange(nums: int[], target: int) -> int[]', 'searchRange', 'int[]', '[{"name":"nums","type":"int[]"},{"name":"target","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:find-median-from-data-stream', 'acm', NULL, NULL, NULL, '[]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:find-minimum-in-rotated-sorted-array', 'func', 'findMin(nums: int[]) -> int', 'findMin', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:find-the-duplicate-number', 'func', 'findDuplicate(nums: int[]) -> int', 'findDuplicate', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:first-missing-positive', 'func', 'firstMissingPositive(nums: int[]) -> int', 'firstMissingPositive', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:flatten-binary-tree-to-linked-list', 'func', 'flatten(root: tree) -> void', 'flatten', 'void', '[{"name":"root","type":"tree"}]', 1, NULL, 'ignore_null');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:generate-parentheses', 'func', 'generateParenthesis(n: int) -> list<string>', 'generateParenthesis', 'list<string>', '[{"name":"n","type":"int"}]', 0, NULL, 'unordered_rows');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:group-anagrams', 'func', 'groupAnagrams(strs: string[]) -> list<list<string>>', 'groupAnagrams', 'list<list<string>>', '[{"name":"strs","type":"string[]"}]', 0, NULL, 'unordered_all');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:house-robber', 'func', 'rob(nums: int[]) -> int', 'rob', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:implement-trie-prefix-tree', 'acm', NULL, NULL, NULL, '[]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:intersection-of-two-linked-lists', 'acm', NULL, NULL, NULL, '[]', 0, '示例 1：参数 2 个，但输入有 3 行，无法自动映射', 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:jump-game', 'func', 'canJump(nums: int[]) -> boolean', 'canJump', 'boolean', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:jump-game-ii', 'func', 'jump(nums: int[]) -> int', 'jump', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:kth-largest-element-in-an-array', 'func', 'findKthLargest(nums: int[], k: int) -> int', 'findKthLargest', 'int', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:kth-smallest-element-in-a-bst', 'func', 'kthSmallest(root: tree, k: int) -> int', 'kthSmallest', 'int', '[{"name":"root","type":"tree"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:largest-rectangle-in-histogram', 'func', 'largestRectangleArea(heights: int[]) -> int', 'largestRectangleArea', 'int', '[{"name":"heights","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:letter-combinations-of-a-phone-number', 'func', 'letterCombinations(digits: string) -> list<string>', 'letterCombinations', 'list<string>', '[{"name":"digits","type":"string"}]', 1, NULL, 'unordered_rows');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:linked-list-cycle', 'func', 'hasCycle(head: node) -> boolean', 'hasCycle', 'boolean', '[{"name":"head","type":"node"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:linked-list-cycle-ii', 'func', 'detectCycle(head: node) -> node', 'detectCycle', 'node', '[{"name":"head","type":"node"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:longest-common-subsequence', 'func', 'longestCommonSubsequence(text1: string, text2: string) -> int', 'longestCommonSubsequence', 'int', '[{"name":"text1","type":"string"},{"name":"text2","type":"string"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:longest-consecutive-sequence', 'func', 'longestConsecutive(nums: int[]) -> int', 'longestConsecutive', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:longest-increasing-subsequence', 'func', 'lengthOfLIS(nums: int[]) -> int', 'lengthOfLIS', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:longest-palindromic-substring', 'func', 'longestPalindrome(s: string) -> string', 'longestPalindrome', 'string', '[{"name":"s","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:longest-substring-without-repeating-characters', 'func', 'lengthOfLongestSubstring(s: string) -> int', 'lengthOfLongestSubstring', 'int', '[{"name":"s","type":"string"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:longest-valid-parentheses', 'func', 'longestValidParentheses(s: string) -> int', 'longestValidParentheses', 'int', '[{"name":"s","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:lowest-common-ancestor-of-a-binary-tree', 'acm', NULL, NULL, NULL, '[]', 0, '示例 1：参数 3 个，但输入有 2 行，无法自动映射', 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:lru-cache', 'acm', NULL, NULL, NULL, '[]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:maximum-depth-of-binary-tree', 'func', 'maxDepth(root: tree) -> int', 'maxDepth', 'int', '[{"name":"root","type":"tree"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:maximum-product-subarray', 'func', 'maxProduct(nums: int[]) -> int', 'maxProduct', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:maximum-subarray', 'func', 'maxSubArray(nums: int[]) -> int', 'maxSubArray', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:median-of-two-sorted-arrays', 'func', 'findMedianSortedArrays(nums1: int[], nums2: int[]) -> double', 'findMedianSortedArrays', 'double', '[{"name":"nums1","type":"int[]"},{"name":"nums2","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:merge-intervals', 'func', 'merge(intervals: int[][]) -> int[][]', 'merge', 'int[][]', '[{"name":"intervals","type":"int[][]"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:merge-k-sorted-lists', 'acm', NULL, NULL, NULL, '[]', 1, '示例 1：不支持的数组类型：node[]', 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:min-stack', 'acm', NULL, NULL, NULL, '[]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:minimum-path-sum', 'func', 'minPathSum(grid: int[][]) -> int', 'minPathSum', 'int', '[{"name":"grid","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:minimum-window-substring', 'func', 'minWindow(s: string, t: string) -> string', 'minWindow', 'string', '[{"name":"s","type":"string"},{"name":"t","type":"string"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:n-queens', 'acm', NULL, NULL, NULL, '[]', 1, 'N 皇后示例输出为棋盘列坐标，暂不支持函数模式', 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:next-permutation', 'func', 'nextPermutation(nums: int[]) -> void', 'nextPermutation', 'void', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:number-of-islands', 'func', 'numIslands(grid: char[][]) -> int', 'numIslands', 'int', '[{"name":"grid","type":"char[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:palindrome-linked-list', 'func', 'isPalindrome(head: node) -> boolean', 'isPalindrome', 'boolean', '[{"name":"head","type":"node"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:palindrome-partitioning', 'func', 'partition(s: string) -> list<list<string>>', 'partition', 'list<list<string>>', '[{"name":"s","type":"string"}]', 1, NULL, 'unordered_rows');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:partition-equal-subset-sum', 'func', 'canPartition(nums: int[]) -> boolean', 'canPartition', 'boolean', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:partition-labels', 'func', 'partitionLabels(s: string) -> list<int>', 'partitionLabels', 'list<int>', '[{"name":"s","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:path-sum-iii', 'func', 'pathSum(root: tree, targetSum: int) -> int', 'pathSum', 'int', '[{"name":"root","type":"tree"},{"name":"targetSum","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:perfect-squares', 'func', 'numSquares(n: int) -> int', 'numSquares', 'int', '[{"name":"n","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:permutations', 'func', 'permute(nums: int[]) -> list<list<int>>', 'permute', 'list<list<int>>', '[{"name":"nums","type":"int[]"}]', 1, NULL, 'unordered_rows');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:product-of-array-except-self', 'func', 'productExceptSelf(nums: int[]) -> int[]', 'productExceptSelf', 'int[]', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:remove-nth-node-from-end-of-list', 'func', 'removeNthFromEnd(head: node, n: int) -> node', 'removeNthFromEnd', 'node', '[{"name":"head","type":"node"},{"name":"n","type":"int"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:reverse-nodes-in-k-group', 'func', 'reverseKGroup(head: node, k: int) -> node', 'reverseKGroup', 'node', '[{"name":"head","type":"node"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:rotate-array', 'func', 'rotate(nums: int[], k: int) -> void', 'rotate', 'void', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:rotate-image', 'func', 'rotate(matrix: int[][]) -> void', 'rotate', 'void', '[{"name":"matrix","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:rotting-oranges', 'func', 'orangesRotting(grid: int[][]) -> int', 'orangesRotting', 'int', '[{"name":"grid","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:search-a-2d-matrix', 'func', 'searchMatrix(matrix: int[][], target: int) -> boolean', 'searchMatrix', 'boolean', '[{"name":"matrix","type":"int[][]"},{"name":"target","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:search-a-2d-matrix-ii', 'func', 'searchMatrix(matrix: int[][], target: int) -> boolean', 'searchMatrix', 'boolean', '[{"name":"matrix","type":"int[][]"},{"name":"target","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:search-in-rotated-sorted-array', 'func', 'search(nums: int[], target: int) -> int', 'search', 'int', '[{"name":"nums","type":"int[]"},{"name":"target","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:set-matrix-zeroes', 'func', 'setZeroes(matrix: int[][]) -> void', 'setZeroes', 'void', '[{"name":"matrix","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:sliding-window-maximum', 'func', 'maxSlidingWindow(nums: int[], k: int) -> int[]', 'maxSlidingWindow', 'int[]', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:sort-colors', 'func', 'sortColors(nums: int[]) -> void', 'sortColors', 'void', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:sort-list', 'func', 'sortList(head: node) -> node', 'sortList', 'node', '[{"name":"head","type":"node"}]', 1, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:spiral-matrix', 'func', 'spiralOrder(matrix: int[][]) -> list<int>', 'spiralOrder', 'list<int>', '[{"name":"matrix","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:subarray-sum-equals-k', 'func', 'subarraySum(nums: int[], k: int) -> int', 'subarraySum', 'int', '[{"name":"nums","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:subsets', 'func', 'subsets(nums: int[]) -> list<list<int>>', 'subsets', 'list<list<int>>', '[{"name":"nums","type":"int[]"}]', 1, NULL, 'unordered_all');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:swap-nodes-in-pairs', 'func', 'swapPairs(head: node) -> node', 'swapPairs', 'node', '[{"name":"head","type":"node"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:symmetric-tree', 'func', 'isSymmetric(root: tree) -> boolean', 'isSymmetric', 'boolean', '[{"name":"root","type":"tree"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:top-k-frequent-elements', 'acm', NULL, NULL, NULL, '[]', 1, '前 K 个高频元素存在并列答案，示例只给一种顺序，暂按标准输入/输出判题', 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:trapping-rain-water', 'func', 'trap(height: int[]) -> int', 'trap', 'int', '[{"name":"height","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:unique-paths', 'func', 'uniquePaths(m: int, n: int) -> int', 'uniquePaths', 'int', '[{"name":"m","type":"int"},{"name":"n","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:validate-binary-search-tree', 'func', 'isValidBST(root: tree) -> boolean', 'isValidBST', 'boolean', '[{"name":"root","type":"tree"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:word-break', 'func', 'wordBreak(s: string, wordDict: list<string>) -> boolean', 'wordBreak', 'boolean', '[{"name":"s","type":"string"},{"name":"wordDict","type":"list<string>"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hot100:word-search', 'func', 'exist(board: char[][], word: string) -> boolean', 'exist', 'boolean', '[{"name":"board","type":"char[][]"},{"name":"word","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-01', 'func', 'normalizeStudentIds(ids: string[]) -> string[]', 'normalizeStudentIds', 'string[]', '[{"name":"ids","type":"string[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-02', 'func', 'kthLargestProfit(a: int[], k: int) -> long', 'kthLargestProfit', 'long', '[{"name":"a","type":"int[]"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-03', 'func', 'planRescueRoute(n: int, alpha: int, beta: int, spanLimit: int, nodes: int[][]) -> int[]', 'planRescueRoute', 'int[]', '[{"name":"n","type":"int"},{"name":"alpha","type":"int"},{"name":"beta","type":"int"},{"name":"spanLimit","type":"int"},{"name":"nodes","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-04', 'func', 'countClosedRoutes(locations: int[]) -> int', 'countClosedRoutes', 'int', '[{"name":"locations","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-05', 'func', 'evaluateRiverFlow(flow: int[], expr: string) -> long', 'evaluateRiverFlow', 'long', '[{"name":"flow","type":"int[]"},{"name":"expr","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-06', 'func', 'bestFocusAverage(contrastMatrix: int[][], maxArea: int) -> string', 'bestFocusAverage', 'string', '[{"name":"contrastMatrix","type":"int[][]"},{"name":"maxArea","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-07', 'func', 'minLoadDifferenceIndex(nums: int[]) -> int', 'minLoadDifferenceIndex', 'int', '[{"name":"nums","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-08', 'func', 'peakHttpRequests(input: string) -> int', 'peakHttpRequests', 'int', '[{"name":"input","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261115-09', 'func', 'shortestDeliveryTime(orders: int[][], capacity: int) -> int', 'shortestDeliveryTime', 'int', '[{"name":"orders","type":"int[][]"},{"name":"capacity","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-01', 'func', 'mergePipes(pipes: int[][]) -> int[][]', 'mergePipes', 'int[][]', '[{"name":"pipes","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-02', 'func', 'slowestCallAverages(n: int, q: int, calls: int[][], queries: int[][]) -> int[]', 'slowestCallAverages', 'int[]', '[{"name":"n","type":"int"},{"name":"q","type":"int"},{"name":"calls","type":"int[][]"},{"name":"queries","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-03', 'func', 'shortestMiningSegment(n: int, d: int, m: long, depths: int[], ores: int[]) -> int', 'shortestMiningSegment', 'int', '[{"name":"n","type":"int"},{"name":"d","type":"int"},{"name":"m","type":"long"},{"name":"depths","type":"int[]"},{"name":"ores","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-04', 'func', 'nearestVectors(N: int[], M: int[][]) -> int[]', 'nearestVectors', 'int[]', '[{"name":"N","type":"int[]"},{"name":"M","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-05', 'func', 'dispatchCargoCounts(goods: int[][], maxCap: int, maxVol: int) -> int[]', 'dispatchCargoCounts', 'int[]', '[{"name":"goods","type":"int[][]"},{"name":"maxCap","type":"int"},{"name":"maxVol","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-06', 'func', 'minimumPipelineTime(times: int[][], dependencies: int[][]) -> long', 'minimumPipelineTime', 'long', '[{"name":"times","type":"int[][]"},{"name":"dependencies","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-07', 'func', 'rankTokenUsage(records: int[][], k: int) -> int[]', 'rankTokenUsage', 'int[]', '[{"name":"records","type":"int[][]"},{"name":"k","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-08', 'func', 'firstAnomalousCommit(commits: int[], performanceScores: int[], w: int, threshold: int) -> int', 'firstAnomalousCommit', 'int', '[{"name":"commits","type":"int[]"},{"name":"performanceScores","type":"int[]"},{"name":"w","type":"int"},{"name":"threshold","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('hwod-20261125-09', 'func', 'largestUniformRectangle(matrix: int[][]) -> int', 'largestUniformRectangle', 'int', '[{"name":"matrix","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-01', 'func', 'findPanelSpace(board: int[][]) -> int[]', 'findPanelSpace', 'int[]', '[{"name":"board","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-02', 'func', 'countInspectionBatches(records: int[], minKinds: int, maxKinds: int, repeatLimit: int) -> long', 'countInspectionBatches', 'long', '[{"name":"records","type":"int[]"},{"name":"minKinds","type":"int"},{"name":"maxKinds","type":"int"},{"name":"repeatLimit","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-03', 'func', 'countSquareFrames(marks: int[][]) -> long', 'countSquareFrames', 'long', '[{"name":"marks","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-04', 'func', 'totalProcessingFee(baseAmount: int, steps: string[][]) -> long', 'totalProcessingFee', 'long', '[{"name":"baseAmount","type":"int"},{"name":"steps","type":"string[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-05', 'func', 'maxPoweredCamps(sources: int[], camps: int[]) -> int', 'maxPoweredCamps', 'int', '[{"name":"sources","type":"int[]"},{"name":"camps","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-06', 'func', 'shortestMissing(n: int, labels: int[], q: int, targets: int[]) -> int[]', 'shortestMissing', 'int[]', '[{"name":"n","type":"int"},{"name":"labels","type":"int[]"},{"name":"q","type":"int"},{"name":"targets","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-07', 'func', 'arrangeCabinets(records: int[][]) -> int[]', 'arrangeCabinets', 'int[]', '[{"name":"records","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-08', 'func', 'countSteadySegments(n: int, limit: int, readings: int[]) -> long', 'countSteadySegments', 'long', '[{"name":"n","type":"int"},{"name":"limit","type":"int"},{"name":"readings","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-09', 'func', 'visibleNotices(data: int[][]) -> int[]', 'visibleNotices', 'int[]', '[{"name":"data","type":"int[][]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-10', 'func', 'reorderLetters(text: string) -> string', 'reorderLetters', 'string', '[{"name":"text","type":"string"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-11', 'func', 'firstStart(loads: int[], costs: int[], capacity: int) -> int', 'firstStart', 'int', '[{"name":"loads","type":"int[]"},{"name":"costs","type":"int[]"},{"name":"capacity","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-12', 'func', 'zeroBrackets(values: int[], modulus: int) -> int', 'zeroBrackets', 'int', '[{"name":"values","type":"int[]"},{"name":"modulus","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-13', 'func', 'finishTime(priorities: int[]) -> int', 'finishTime', 'int', '[{"name":"priorities","type":"int[]"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-14', 'func', 'countRoutes(n: int, edges: int[][], start: int, end: int) -> long', 'countRoutes', 'long', '[{"name":"n","type":"int"},{"name":"edges","type":"int[][]"},{"name":"start","type":"int"},{"name":"end","type":"int"}]', 0, NULL, 'exact');
+INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES('moyiluo-20261021-15', 'func', 'resetPanel(n: int, m: int, states: int[], links: int[][]) -> int[]', 'resetPanel', 'int[]', '[{"name":"n","type":"int"},{"name":"m","type":"int"},{"name":"states","type":"int[]"},{"name":"links","type":"int[][]"}]', 0, NULL, 'exact');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-brackets', 1, '{[()]}[]', '["{[()]}[]"]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-brackets', 2, '{{[()]}}', '["{{[()]}}"]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-brackets', 3, '[{]}', '["[{]}"]', 'false', 'NO');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-inorder', 1, '7 2 12 # 5 9 14
-', NULL, '2 5 7 9 12 14', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-inorder', 2, '4 # 8 6
-', NULL, '4 6 8', NULL);
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-inorder', 1, '7 2 12 # 5 9 14', '[[7,2,12,null,5,9,14]]', '[2,5,7,9,12,14]', '2 5 7 9 12 14');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-inorder', 2, '4 # 8 6', '[[4,null,8,6]]', '[4,6,8]', '4 6 8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-insert-position', 1, '4 0
 -9 -2 8 13', '[[-9,-2,8,13],0]', '2', '2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-insert-position', 2, '3 13
@@ -9607,22 +9605,16 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 8', '[[8]]', '8', '8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-merge-lists', 1, '3 3
 -5 1 12
--5 4 9
-', NULL, '-5 -5 1 4 9 12', NULL);
+-5 4 9', '[[-5,1,12],[-5,4,9]]', '[-5,-5,1,4,9,12]', '-5 -5 1 4 9 12');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-merge-lists', 2, '0 2
 
-6 10
-', NULL, '6 10', NULL);
+6 10', '[[],[6,10]]', '[6,10]', '6 10');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-merge-lists', 3, '3 2
 2 2 5
-2 4
-', NULL, '2 2 2 4 5', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-mirror-tree', 1, '9 3 6 # 4 8
-', NULL, '9 6 3 # 8 4', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-mirror-tree', 2, '2 # 5 4
-', NULL, '2 5 # # 4', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-mirror-tree', 3, '#
-', NULL, '#', NULL);
+2 4', '[[2,2,5],[2,4]]', '[2,2,2,4,5]', '2 2 2 4 5');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-mirror-tree', 1, '9 3 6 # 4 8', '[[9,3,6,null,4,8]]', '[9,6,3,null,8,4]', '9 6 3 # 8 4');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-mirror-tree', 2, '2 # 5 4', '[[2,null,5,4]]', '[2,5,null,null,4]', '2 5 # # 4');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-mirror-tree', 3, '#', '[[]]', '[]', '#');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-move-zeroes', 1, '5
 0 -4 2 0 -4', '[[0,-4,2,0,-4]]', '[-4,2,-4,0,0]', '-4 2 -4 0 0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-move-zeroes', 2, '6
@@ -9630,11 +9622,9 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-move-zeroes', 3, '2
 0 0', '[[0,0]]', '[0,0]', '0 0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-reverse-list', 1, '4
-8 6 14 -2
-', NULL, '-2 14 6 8', NULL);
+8 6 14 -2', '[[8,6,14,-2]]', '[-2,14,6,8]', '-2 14 6 8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-reverse-list', 2, '3
-9 9 4
-', NULL, '4 9 9', NULL);
+9 9 4', '[[9,9,4]]', '[4,9,9]', '4 9 9');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-single-trade', 1, '5
 13 4 15 6 19', '[[13,4,15,6,19]]', '15', '15');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-single-trade', 2, '4
@@ -9644,19 +9634,16 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-stairs', 1, '1', '[1]', '1', '1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-stairs', 2, '5', '[5]', '8', '8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-stairs', 3, '8', '[8]', '34', '34');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-triangle', 1, '1
-', NULL, '1', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-triangle', 2, '3
-', NULL, '1
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-triangle', 1, '1', '[1]', '[[1]]', '1');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-triangle', 2, '3', '[3]', '[[1],[1,1],[1,2,1]]', '1
 1 1
-1 2 1', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-triangle', 3, '6
-', NULL, '1
+1 2 1');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-triangle', 3, '6', '[6]', '[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1],[1,5,10,10,5,1]]', '1
 1 1
 1 2 1
 1 3 3 1
 1 4 6 4 1
-1 5 10 10 5 1', NULL);
+1 5 10 10 5 1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-two-sum', 1, '4 2
 8 -3 11 5', '[[8,-3,11,5],2]', '[1,3]', '1 3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('beginner:algorithm-two-sum', 2, '3 12
@@ -10022,46 +10009,34 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:166757453', 5, '3 3
 -2 2 -3', '[3,3,[-2,2,-3]]', '[0,-3]', '0,-3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:3sum', 1, '6
--4 -2 0 2 2 4
-', NULL, '-4 0 4
+-4 -2 0 2 2 4', '[[-4,-2,0,2,2,4]]', '[[-4,0,4],[-4,2,2],[-2,0,2]]', '-4 0 4
 -4 2 2
--2 0 2', NULL);
+-2 0 2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:3sum', 2, '4
-0 0 0 0
-', NULL, '0 0 0', NULL);
+0 0 0 0', '[[0,0,0,0]]', '[[0,0,0]]', '0 0 0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:add-two-numbers', 1, '2
 8 9
 1
-7
-', NULL, '5 0 1', NULL);
+7', '[[8,9],[7]]', '[5,0,1]', '5 0 1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:add-two-numbers', 2, '2
 3 4
 2
-5 2
-', NULL, '8 6', NULL);
+5 2', '[[3,4],[5,2]]', '[8,6]', '8 6');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:add-two-numbers', 3, '1
 0
 1
-0
-', NULL, '0', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-level-order-traversal', 1, '8 3 7 # 2
-', NULL, '8
+0', '[[0],[0]]', '[0]', '0');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-level-order-traversal', 1, '8 3 7 # 2', '[[8,3,7,null,2]]', '[[8],[3,7],[2]]', '8
 3 7
-2', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-level-order-traversal', 2, '4 # 1 # 9
-', NULL, '4
+2');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-level-order-traversal', 2, '4 # 1 # 9', '[[4,null,1,null,9]]', '[[4],[1],[9]]', '4
 1
-9', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-maximum-path-sum', 1, '-8 6 10 # # 2 5
-', NULL, '17', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-maximum-path-sum', 2, '-6 -1 -4
-', NULL, '-1', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-maximum-path-sum', 3, '5 2 7
-', NULL, '14', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-right-side-view', 1, '8 2 5 # 6
-', NULL, '8 5 6', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-right-side-view', 2, '7 # 9
-', NULL, '7 9', NULL);
+9');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-maximum-path-sum', 1, '-8 6 10 # # 2 5', '[[-8,6,10,null,null,2,5]]', '17', '17');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-maximum-path-sum', 2, '-6 -1 -4', '[[-6,-1,-4]]', '-1', '-1');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-maximum-path-sum', 3, '5 2 7', '[[5,2,7]]', '14', '14');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-right-side-view', 1, '8 2 5 # 6', '[[8,2,5,null,6]]', '[8,5,6]', '8 5 6');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:binary-tree-right-side-view', 2, '7 # 9', '[[7,null,9]]', '[7,9]', '7 9');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:coin-change', 1, '3 10
 1 4 7', '[[1,4,7],10]', '4', '4');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:coin-change', 2, '2 5
@@ -10069,26 +10044,21 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:coin-change', 3, '1 0
 3', '[[3],0]', '0', '0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:combination-sum', 1, '3 8
-2 4 5
-', NULL, '2 2 2 2
+2 4 5', '[[2,4,5],8]', '[[2,2,2,2],[2,2,4],[4,4]]', '2 2 2 2
 2 2 4
-4 4', NULL);
+4 4');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:combination-sum', 2, '2 0
-4 7
-', NULL, '[]', NULL);
+4 7', '[[4,7],0]', '[]', '[]');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 1, '4
 8 2 6 12
 4
-2 6 8 12
-', NULL, '8 2 12 # 6', NULL);
+2 6 8 12', '[[8,2,6,12],[2,6,8,12]]', '[8,2,12,null,6]', '8 2 12 # 6');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 2, '0
-0
-', NULL, '#', NULL);
+0', '[[0],[0]]', '[]', '#');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 3, '3
 4 3 2
 3
-2 3 4
-', NULL, '4 3 # 2', NULL);
+2 3 4', '[[4,3,2],[2,3,4]]', '[4,3,null,2]', '4 3 # 2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:container-with-most-water', 1, '4
 5 1 3 4', '[[5,1,3,4]]', '12', '12');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:container-with-most-water', 2, '3
@@ -10096,13 +10066,10 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:container-with-most-water', 3, '3
 2 6 5', '[[2,6,5]]', '5', '5');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:convert-sorted-array-to-binary-search-tree', 1, '4
--3 1 7 9
-', NULL, '1 -3 7 # # # 9', NULL);
+-3 1 7 9', '[[-3,1,7,9]]', '[1,-3,7,null,null,null,9]', '1 -3 7 # # # 9');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:convert-sorted-array-to-binary-search-tree', 2, '3
-1 2 3
-', NULL, '2 1 3', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:convert-sorted-array-to-binary-search-tree', 3, '0
-', NULL, '#', NULL);
+1 2 3', '[[1,2,3]]', '[2,1,3]', '2 1 3');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:convert-sorted-array-to-binary-search-tree', 3, '0', '[[]]', '[]', '#');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:copy-list-with-random-pointer', 1, '2
 8 1
 2 0
@@ -10131,22 +10098,17 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:decode-string', 1, '2[ab3[c]]z', '["2[ab3[c]]z"]', 'abcccabcccz', 'abcccabcccz');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:decode-string', 2, 'x3[a]2[bc]', '["x3[a]2[bc]"]', 'xaaabcbc', 'xaaabcbc');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:decode-string', 3, '12[b]', '["12[b]"]', 'bbbbbbbbbbbb', 'bbbbbbbbbbbb');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:diameter-of-binary-tree', 1, '6 2 7 1 5 # 8
-', NULL, '4', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:diameter-of-binary-tree', 2, '2 7 # 3
-', NULL, '2', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:diameter-of-binary-tree', 3, '6
-', NULL, '0', NULL);
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:diameter-of-binary-tree', 1, '6 2 7 1 5 # 8', '[[6,2,7,1,5,null,8]]', '4', '4');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:diameter-of-binary-tree', 2, '2 7 # 3', '[[2,7,null,3]]', '2', '2');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:diameter-of-binary-tree', 3, '6', '[[6]]', '0', '0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:edit-distance', 1, 'trace
 track', '["trace","track"]', '1', '1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:edit-distance', 2, 'spare
 spark', '["spare","spark"]', '1', '1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:find-all-anagrams-in-a-string', 1, 'bacacab
-abc
-', NULL, '0 4', NULL);
+abc', '["bacacab","abc"]', '[0,4]', '0 4');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:find-all-anagrams-in-a-string', 2, 'aaaaa
-aa
-', NULL, '0 1 2 3', NULL);
+aa', '["aaaaa","aa"]', '[0,1,2,3]', '0 1 2 3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:find-first-and-last-position-of-element-in-sorted-array', 1, '5 3
 0 3 3 3 6', '[[0,3,3,3,6],3]', '[1,3]', '1 3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:find-first-and-last-position-of-element-in-sorted-array', 2, '2 4
@@ -10184,33 +10146,25 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 1 2 3', '[[1,2,3]]', '4', '4');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:first-missing-positive', 3, '3
 2 2 2', '[[2,2,2]]', '1', '1');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:flatten-binary-tree-to-linked-list', 1, '9 3 8 2 4 # 6
-', NULL, '9 3 2 4 8 6', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:flatten-binary-tree-to-linked-list', 2, '6 # 9
-', NULL, '6 9', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:generate-parentheses', 1, '1
-', NULL, '()', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:generate-parentheses', 2, '2
-', NULL, '(()) ()()', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:generate-parentheses', 3, '0
-', NULL, '""', NULL);
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:flatten-binary-tree-to-linked-list', 1, '9 3 8 2 4 # 6', '[[9,3,8,2,4,null,6]]', '[9,3,2,4,8,6]', '9 3 2 4 8 6');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:flatten-binary-tree-to-linked-list', 2, '6 # 9', '[[6,null,9]]', '[6,9]', '6 9');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:generate-parentheses', 1, '1', '[1]', '["()"]', '()');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:generate-parentheses', 2, '2', '[2]', '["(()) ()()"]', '(()) ()()');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:generate-parentheses', 3, '0', '[0]', '["\"\""]', '""');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:group-anagrams', 1, '4
-art rat post tar
-', NULL, 'art rat tar
-post', NULL);
+art rat post tar', '[["art","rat","post","tar"]]', '[["art","rat","tar"],["post"]]', 'art rat tar
+post');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:group-anagrams', 2, '3
-"" a ""
-', NULL, '"" ""
-a', NULL);
+"" a ""', '[["","a",""]]', '[["",""],["a"]]', '"" ""
+a');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:group-anagrams', 3, '3
-aa ab ba
-', NULL, 'aa
-ab ba', NULL);
+aa ab ba', '[["aa","ab","ba"]]', '[["aa"],["ab","ba"]]', 'aa
+ab ba');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:house-robber', 1, '5
 4 1 7 4 9', '[[4,1,7,4,9]]', '20', '20');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:house-robber', 2, '3
 6 14 6', '[[6,14,6]]', '14', '14');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:house-robber', 3, '0', '[[0]]', '0', '0');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:house-robber', 3, '0', '[[]]', '0', '0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:implement-trie-prefix-tree', 1, '5
 insert beam
 contains be
@@ -10254,42 +10208,31 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:kth-largest-element-in-an-array', 3, '1 1
 1', '[[1],1]', '1', '1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:kth-smallest-element-in-a-bst', 1, '3
-7 2 9 1 4
-', NULL, '4', NULL);
+7 2 9 1 4', '[[7,2,9,1,4],3]', '4', '4');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:kth-smallest-element-in-a-bst', 2, '3
-4 # 9 # 11
-', NULL, '11', NULL);
+4 # 9 # 11', '[[4,null,9,null,11],3]', '11', '11');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:kth-smallest-element-in-a-bst', 3, '1
-8
-', NULL, '8', NULL);
+8', '[[8],1]', '8', '8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:largest-rectangle-in-histogram', 1, '5
 4 1 3 3 2', '[[4,1,3,3,2]]', '6', '6');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:largest-rectangle-in-histogram', 2, '2
 5 5', '[[5,5]]', '10', '10');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:largest-rectangle-in-histogram', 3, '4
 0 3 0 2', '[[0,3,0,2]]', '3', '3');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:letter-combinations-of-a-phone-number', 1, '32
-', NULL, 'da db dc ea eb ec fa fb fc', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:letter-combinations-of-a-phone-number', 2, '9
-', NULL, 'w x y z', NULL);
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:letter-combinations-of-a-phone-number', 1, '32', '["32"]', '["da db dc ea eb ec fa fb fc"]', 'da db dc ea eb ec fa fb fc');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:letter-combinations-of-a-phone-number', 2, '9', '["9"]', '["w x y z"]', 'w x y z');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:linked-list-cycle', 1, '4 1
-3 5 8 5
-', NULL, 'YES', NULL);
+3 5 8 5', '[[4,1,3,5,8,5]]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:linked-list-cycle', 2, '2 -1
-5 5
-', NULL, 'NO', NULL);
+5 5', '[[2,-1,5,5]]', 'false', 'NO');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:linked-list-cycle', 3, '1 0
-7
-', NULL, 'YES', NULL);
+7', '[[1,0,7]]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:linked-list-cycle-ii', 1, '4 2
-4 7 4 8
-', NULL, '2', NULL);
+4 7 4 8', '[[4,2,4,7,4,8]]', '[2]', '2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:linked-list-cycle-ii', 2, '2 0
-9 1
-', NULL, '0', NULL);
+9 1', '[[2,0,9,1]]', '[0]', '0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:linked-list-cycle-ii', 3, '2 -1
-8 8
-', NULL, '-1', NULL);
+8 8', '[[2,-1,8,8]]', '[-1]', '-1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:longest-common-subsequence', 1, 'axbycz
 aybz', '["axbycz","aybz"]', '3', '3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:longest-common-subsequence', 2, 'badge
@@ -10304,7 +10247,7 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 6 1 5 2 4 8', '[[6,1,5,2,4,8]]', '4', '4');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:longest-increasing-subsequence', 2, '3
 3 3 3', '[[3,3,3]]', '1', '1');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:longest-increasing-subsequence', 3, '0', '[[0]]', '0', '0');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:longest-increasing-subsequence', 3, '0', '[[]]', '0', '0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:longest-palindromic-substring', 1, 'qabbaqxx', '["qabbaqxx"]', 'qabbaq', 'qabbaq');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:longest-palindromic-substring', 2, 'abaqcdc', '["abaqcdc"]', 'aba', 'aba');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:longest-palindromic-substring', 3, 'rf', '["rf"]', 'r', 'r');
@@ -10336,12 +10279,9 @@ put x 3
 put x 4
 get x
 ', NULL, '-1 4', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:maximum-depth-of-binary-tree', 1, '9 4 # 2
-', NULL, '3', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:maximum-depth-of-binary-tree', 2, '#
-', NULL, '0', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:maximum-depth-of-binary-tree', 3, '8 1 4
-', NULL, '2', NULL);
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:maximum-depth-of-binary-tree', 1, '9 4 # 2', '[[9,4,null,2]]', '3', '3');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:maximum-depth-of-binary-tree', 2, '#', '[[]]', '0', '0');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:maximum-depth-of-binary-tree', 3, '8 1 4', '[[8,1,4]]', '2', '2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:maximum-product-subarray', 1, '5
 -3 2 -4 0 5', '[[-3,2,-4,0,5]]', '24', '24');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:maximum-product-subarray', 2, '3
@@ -10426,61 +10366,43 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:number-of-islands', 1, '3 3
 1 0 1
 1 0 0
-0 1 1
-', NULL, '3', NULL);
+0 1 1', '[[["1","0","1"],["1","0","0"],["0","1","1"]]]', '3', '3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:number-of-islands', 2, '2 2
 1 1
-1 1
-', NULL, '1', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:number-of-islands', 3, '0 0
-', NULL, '0', NULL);
+1 1', '[[["1","1"],["1","1"]]]', '1', '1');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:number-of-islands', 3, '0 0', '[[["0","0"]]]', '0', '0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:palindrome-linked-list', 1, '5
-8 1 7 1 8
-', NULL, 'YES', NULL);
+8 1 7 1 8', '[[8,1,7,1,8]]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:palindrome-linked-list', 2, '4
-3 1 1 4
-', NULL, 'NO', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:palindrome-linked-list', 3, '0
-', NULL, 'YES', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:palindrome-partitioning', 1, 'aab
-', NULL, 'a a b
-aa b', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:palindrome-partitioning', 2, 'aba
-', NULL, 'a b a
-aba', NULL);
+3 1 1 4', '[[3,1,1,4]]', 'false', 'NO');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:palindrome-linked-list', 3, '0', '[[0]]', 'true', 'YES');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:palindrome-partitioning', 1, 'aab', '["aab"]', '[["a","a","b"],["aa","b"]]', 'a a b
+aa b');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:palindrome-partitioning', 2, 'aba', '["aba"]', '[["a","b","a"],["aba"]]', 'a b a
+aba');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-equal-subset-sum', 1, '4
 2 3 7 8', '[[2,3,7,8]]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-equal-subset-sum', 2, '4
 1 2 6 9', '[[1,2,6,9]]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-equal-subset-sum', 3, '3
 2 4 8', '[[2,4,8]]', 'false', 'NO');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-labels', 1, 'accabdefe
-', NULL, '4 1 1 3', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-labels', 2, 'xyz
-', NULL, '1 1 1', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-labels', 3, 'pqrrqpp
-', NULL, '7', NULL);
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-labels', 1, 'accabdefe', '["accabdefe"]', '[4,1,1,3]', '4 1 1 3');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-labels', 2, 'xyz', '["xyz"]', '[1,1,1]', '1 1 1');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:partition-labels', 3, 'pqrrqpp', '["pqrrqpp"]', '[7]', '7');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:path-sum-iii', 1, '3
-2 1 3 2 -1
-', NULL, '3', NULL);
+2 1 3 2 -1', '[[2,1,3,2,-1],3]', '3', '3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:path-sum-iii', 2, '0
-0 0 0
-', NULL, '5', NULL);
+0 0 0', '[[0,0,0],0]', '5', '5');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:path-sum-iii', 3, '0
-#
-', NULL, '0', NULL);
+#', '[[],0]', '0', '0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:perfect-squares', 1, '18', '[18]', '2', '2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:perfect-squares', 2, '7', '[7]', '4', '4');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:perfect-squares', 3, '49', '[49]', '1', '1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:permutations', 1, '2
-7 2
-', NULL, '2 7
-7 2', NULL);
+7 2', '[[7,2]]', '[[2,7],[7,2]]', '2 7
+7 2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:permutations', 2, '1
-9
-', NULL, '9', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:permutations', 3, '0
-', NULL, '[]', NULL);
+9', '[[9]]', '[[9]]', '9');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:product-of-array-except-self', 1, '4
 2 4 -1 3', '[[2,4,-1,3]]', '[-12,-6,24,-8]', '-12 -6 24 -8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:product-of-array-except-self', 2, '3
@@ -10488,20 +10410,15 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:product-of-array-except-self', 3, '3
 0 2 0', '[[0,2,0]]', '[0,0,0]', '0 0 0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:remove-nth-node-from-end-of-list', 1, '4 3
-7 2 9 4
-', NULL, '7 9 4', NULL);
+7 2 9 4', '[[7,2,9,4],3]', '[7,9,4]', '7 9 4');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:remove-nth-node-from-end-of-list', 2, '3 3
-5 2 8
-', NULL, '2 8', NULL);
+5 2 8', '[[5,2,8],3]', '[2,8]', '2 8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:reverse-nodes-in-k-group', 1, '5 3
-2 5 6 9 1
-', NULL, '6 5 2 9 1', NULL);
+2 5 6 9 1', '[[2,5,6,9,1],3]', '[6,5,2,9,1]', '6 5 2 9 1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:reverse-nodes-in-k-group', 2, '4 2
-8 5 3 9
-', NULL, '5 8 9 3', NULL);
+8 5 3 9', '[[8,5,3,9],2]', '[5,8,9,3]', '5 8 9 3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:reverse-nodes-in-k-group', 3, '2 1
-4 1
-', NULL, '4 1', NULL);
+4 1', '[[4,1],1]', '[4,1]', '4 1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:rotate-array', 1, '5 2
 3 4 8 9 2', '[[3,4,8,9,2],2]', '[9,2,3,4,8]', '9 2 3 4 8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:rotate-array', 2, '3 7
@@ -10574,23 +10491,18 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:sort-colors', 3, '1
 1', '[[1]]', '[1]', '1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:sort-list', 1, '4
-3 -2 3 0
-', NULL, '-2 0 3 3', NULL);
+3 -2 3 0', '[[3,-2,3,0]]', '[-2,0,3,3]', '-2 0 3 3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:sort-list', 2, '3
-8 4 2
-', NULL, '2 4 8', NULL);
+8 4 2', '[[8,4,2]]', '[2,4,8]', '2 4 8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:spiral-matrix', 1, '2 3
 4 8 1
-7 9 2
-', NULL, '4 8 1 2 9 7', NULL);
+7 9 2', '[[[4,8,1],[7,9,2]]]', '[4,8,1,2,9,7]', '4 8 1 2 9 7');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:spiral-matrix', 2, '3 1
 6
 2
-0
-', NULL, '6 2 0', NULL);
+0', '[[[6],[2],[0]]]', '[6,2,0]', '6 2 0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:spiral-matrix', 3, '1 2
-9 2
-', NULL, '9 2', NULL);
+9 2', '[[[9],[2]]]', '[9,2]', '9 2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:subarray-sum-equals-k', 1, '3 3
 3 -3 3', '[[3,-3,3],3]', '3', '3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:subarray-sum-equals-k', 2, '3 0
@@ -10598,36 +10510,28 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:subarray-sum-equals-k', 3, '2 1
 2 4', '[[2,4],1]', '0', '0');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:subsets', 1, '2
-4 2
-', NULL, '[]
+4 2', '[[4,2]]', '[[],[2],[4],[2,4]]', '[]
 2
 4
-2 4', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:subsets', 2, '0
-', NULL, '[]', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:subsets', 3, '1
-1
-', NULL, '[]
-1', NULL);
+2 4');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:subsets', 2, '1
+1', '[[1]]', '[[],[1]]', '[]
+1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:swap-nodes-in-pairs', 1, '5
-3 5 1 4 8
-', NULL, '5 3 4 1 8', NULL);
+3 5 1 4 8', '[[3,5,1,4,8]]', '[5,3,4,1,8]', '5 3 4 1 8');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:swap-nodes-in-pairs', 2, '2
-2 7
-', NULL, '7 2', NULL);
+2 7', '[[2,7]]', '[7,2]', '7 2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:swap-nodes-in-pairs', 3, '1
-6
-', NULL, '6', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:symmetric-tree', 1, '7 4 4 # 8 8
-', NULL, 'YES', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:symmetric-tree', 2, '7 4 4 # 8 # 8
-', NULL, 'NO', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:symmetric-tree', 3, '#
-', NULL, 'YES', NULL);
+6', '[[6]]', '[6]', '6');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:symmetric-tree', 1, '7 4 4 # 8 8', '[[7,4,4,null,8,8]]', 'true', 'YES');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:symmetric-tree', 2, '7 4 4 # 8 # 8', '[[7,4,4,null,8,null,8]]', 'false', 'NO');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:symmetric-tree', 3, '#', '[[]]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:top-k-frequent-elements', 1, '7 2
-4 6 4 2 6 6 2', '[[4,6,4,2,6,6,2],2]', '[6,2]', '6 2');
+4 6 4 2 6 6 2
+', NULL, '6 2', NULL);
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:top-k-frequent-elements', 2, '4 1
-7 -1 7 -1', '[[7,-1,7,-1],1]', '[-1]', '-1');
+7 -1 7 -1
+', NULL, '-1', NULL);
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:trapping-rain-water', 1, '5
 5 2 3 1 4', '[[5,2,3,1,4]]', '6', '6');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:trapping-rain-water', 2, '3
@@ -10637,38 +10541,28 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:unique-paths', 1, '3 4', '[3,4]', '10', '10');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:unique-paths', 2, '1 9', '[1,9]', '1', '1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:unique-paths', 3, '2 5', '[2,5]', '5', '5');
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:validate-binary-search-tree', 1, '9 4 12 1 8 10
-', NULL, 'YES', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:validate-binary-search-tree', 2, '9 4 12 # 11
-', NULL, 'NO', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:validate-binary-search-tree', 3, '7 7
-', NULL, 'NO', NULL);
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:validate-binary-search-tree', 1, '9 4 12 1 8 10', '[[9,4,12,1,8,10]]', 'true', 'YES');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:validate-binary-search-tree', 2, '9 4 12 # 11', '[[9,4,12,null,11]]', 'false', 'NO');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:validate-binary-search-tree', 3, '7 7', '[[7,7]]', 'false', 'NO');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:word-break', 1, 'redblueblue
 2
-red blue
-', NULL, 'YES', NULL);
+red blue', '["redblueblue",["red","blue"]]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:word-break', 2, 'abcdef
 3
-ab bcd def
-', NULL, 'NO', NULL);
-INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:word-break', 3, '
-1
-a
-', NULL, 'YES', NULL);
+ab bcd def', '["abcdef",["ab","bcd","def"]]', 'false', 'NO');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:word-break', 3, '1
+a', '["a",["a"]]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:word-search', 1, '2 3
 abfe
 abc
-dfe
-', NULL, 'YES', NULL);
+dfe', '[[["a","b","c"],["d","f","e"]],"abfe"]', 'true', 'YES');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:word-search', 2, '1 3
 ababa
-aba
-', NULL, 'NO', NULL);
+aba', '[[["a","b","a"]],"ababa"]', 'false', 'NO');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hot100:word-search', 3, '2 2
 qcb
 qa
-bc
-', NULL, 'NO', NULL);
+bc', '[[["q","a"],["b","c"]],"qcb"]', 'false', 'NO');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261115-01', 1, '{
   "ids": [
     "a123",

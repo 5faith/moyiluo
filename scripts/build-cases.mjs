@@ -213,13 +213,42 @@ function parseRows(text, type) {
   return rows;
 }
 
+function parseChars(text) {
+  const s = String(text).trim().replace(/^\[/, '').replace(/\]$/, '');
+  if (!s) return [];
+  const toks = s.includes(' ') || s.includes(',') ? s.split(/[\s,]+/) : Array.from(s);
+  return toks.filter(Boolean);
+}
+
+function parseCharRows(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  return lines.map(parseChars);
+}
+
+function parseTree(text) {
+  const toks = text.split(/\s+/).map(t => t.trim()).filter(Boolean);
+  const arr = toks.map(t => (t === '#' || t === 'null') ? null : Number(t));
+  while (arr.length && arr[arr.length - 1] === null) arr.pop();
+  return arr;
+}
+
+function parseNode(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  let body = lines.join(' ');
+  if (lines.length >= 2 && INT_RE.test(lines[0]) && splitNumbers(lines.slice(1).join(' ')).length === Number(lines[0])) {
+    body = lines.slice(1).join(' ');
+  }
+  return splitNumbers(body).map(t => Number(t));
+}
+
 function parseArray(type, text) {
   if (type === 'string[]') {
     const t = text.trim();
+    const unquote = x => (x.length >= 2 && x.startsWith('"') && x.endsWith('"')) ? x.slice(1, -1) : x;
     if (!t || t === '[]') return [];
-    if (t.includes(',')) return t.split(',').map(x => x.trim());
-    if (t.includes('\n')) return t.split('\n').map(x => x.trim()).filter(Boolean);
-    return t.split(/\s+/).filter(Boolean);
+    if (t.includes(',')) return t.split(',').map(x => unquote(x.trim()));
+    if (t.includes('\n')) return t.split('\n').map(x => unquote(x.trim())).filter(Boolean);
+    return t.split(/\s+/).filter(Boolean).map(unquote);
   }
   if (type === 'int[]') return parseIntArray(text, 'int');
   if (type === 'long[]') return parseIntArray(text, 'long');
@@ -232,6 +261,20 @@ function parseArray(type, text) {
   }
   if (type === 'int[][]') return parseRows(text, 'int[][]');
   if (type === 'string[][]') return parseRows(text, 'string[][]');
+  if (type === 'char[]') return parseChars(text);
+  if (type === 'char[][]') return parseCharRows(text);
+  if (type === 'list<int>') return parseIntArray(text, 'int');
+  if (type === 'list<long>') return parseIntArray(text, 'long');
+  if (type === 'list<double>') {
+    return splitNumbers(text).map(t => {
+      const n = Number(t);
+      if (!Number.isFinite(n)) throw new Error('double 非法：' + t);
+      return n;
+    });
+  }
+  if (type === 'list<string>') return parseArray('string[]', text);
+  if (type === 'list<list<int>>') return parseRows(text, 'int[][]');
+  if (type === 'list<list<string>>') return parseRows(text, 'string[][]');
   throw new Error('不支持的数组类型：' + type);
 }
 
@@ -258,6 +301,13 @@ function parseValue(type, text) {
     if (t === 'false') return false;
     throw new Error('boolean 非法');
   }
+  if (type === 'char') {
+    const chars = parseChars(t);
+    if (chars.length !== 1) throw new Error('char 非法');
+    return chars[0];
+  }
+  if (type === 'tree') return parseTree(t);
+  if (type === 'node') return parseNode(t);
   return parseArray(type, text);
 }
 
@@ -268,6 +318,33 @@ function stripFirstLine(lines) {
 function parseSingleParam(type, text) {
   let lines = text.split('\n').map(l => l.trim()).filter(Boolean);
   if (type === 'string') return lines.join('\n');
+  if (type === 'tree') return parseTree(lines.join(' '));
+  if (type === 'node') return parseNode(text);
+  if (type === 'char[]') return parseChars(lines.join(''));
+  if ((type === 'int[]' || type === 'long[]' || type === 'double[]' || type === 'list<int>' || type === 'list<long>' || type === 'list<double>') && lines.length === 1 && lines[0] === '0') {
+    return [];
+  }
+  if (type === 'char[][]') {
+    if (lines.length >= 2) {
+      const head = lines[0].split(/[\s,]+/).filter(Boolean);
+      if (head.length === 2 && head.every(x => INT_RE.test(x))) {
+        const n = Number(head[0]);
+        const m = Number(head[1]);
+        const rest = stripFirstLine(lines);
+        const rows = rest.map(parseChars);
+        if (rest.length === n && rows.every(r => r.length === m)) lines = rest;
+      }
+    }
+    return parseCharRows(lines.join('\n'));
+  }
+  if (type === 'string[]' || type === 'list<string>') {
+    if (lines.length >= 2 && INT_RE.test(lines[0])) {
+      const n = Number(lines[0]);
+      const rest = lines.slice(1);
+      if (rest.join(' ').split(/\s+/).filter(Boolean).length === n) lines = rest;
+    }
+    return parseArray(type, lines.join('\n'));
+  }
   if (type === 'int[][]' || type === 'string[][]') {
     if (lines.length >= 2) {
       const head = lines[0].split(/[\s,]+/).filter(Boolean);
@@ -284,7 +361,7 @@ function parseSingleParam(type, text) {
     }
     return parseRows(lines.join('\n'), type);
   }
-  if (type === 'int[]' || type === 'long[]' || type === 'double[]') {
+  if (type === 'int[]' || type === 'long[]' || type === 'double[]' || type === 'list<int>' || type === 'list<long>' || type === 'list<double>') {
     if (lines.length >= 2 && INT_RE.test(lines[0])) {
       const n = Number(lines[0]);
       const rest = lines.slice(1);
@@ -358,8 +435,46 @@ function parseArgs(q, sig, rawInput) {
   }
 
   // [字符串, 字符串数组]：s、n、词典行
-  if (types.length === 2 && types[0] === 'string' && types[1] === 'string[]' && lines.length === 3) {
-    return [lines[0], parseArray('string[]', lines[2])];
+  if (types.length === 2 && types[0] === 'string' && (types[1] === 'string[]' || types[1] === 'list<string>') && lines.length === 3) {
+    return [lines[0], parseArray(types[1], lines[2])];
+  }
+
+  // [树, 整数]：首行 k，第二行层序
+  if (types.length === 2 && types[0] === 'tree' && types[1] === 'int' && lines.length === 2) {
+    return [parseTree(lines[1]), Number(lines[0])];
+  }
+
+  // [链表, 整数]：首行 n k，第二行 n 个数
+  if (types.length === 2 && types[0] === 'node' && types[1] === 'int' && lines.length === 2) {
+    const head = splitNumbers(lines[0]);
+    if (head.length === 2) return [parseNode(lines[1]), Number(head[1])];
+  }
+
+  // [链表, 链表]：两段 "n + 一行"
+  if (types.length === 2 && types[0] === 'node' && types[1] === 'node') {
+    if (lines.length === 3) {
+      const head = splitNumbers(lines[0]);
+      if (head.length === 2) {
+        const [n1, n2] = head.map(Number);
+        if (n1 === 0) return [[], parseNode(lines[2])];
+        if (n2 === 0) return [parseNode(lines[1]), []];
+        if (splitNumbers(lines[1]).length === n1 && splitNumbers(lines[2]).length === n2) {
+          return [parseNode(lines[1]), parseNode(lines[2])];
+        }
+      }
+    }
+    if (lines.length === 4) {
+      const n1 = Number(lines[0]);
+      const n2 = Number(lines[2]);
+      if (splitNumbers(lines[1]).length === n1 && splitNumbers(lines[3]).length === n2) {
+        return [parseNode(lines[1]), parseNode(lines[3])];
+      }
+    }
+    if (lines.length === 2) {
+      const head = splitNumbers(lines[0]);
+      if (head.length === 2 && Number(head[0]) === 0) return [[], parseNode(lines[1])];
+      if (head.length === 2 && Number(head[1]) === 0) return [parseNode(lines[1]), []];
+    }
   }
 
   if (lines.length === sig.params.length) {
@@ -393,6 +508,34 @@ function parseExpected(ret, raw) {
   if (ret === 'double') {
     const n = Number(t.replace(/\s+/g, ''));
     return Number.isFinite(n) ? String(n) : null;
+  }
+  if (ret === 'char') return t.length === 1 ? t : null;
+  if (ret === 'tree') {
+    const toks = t.split(/\s+/).filter(Boolean);
+    const arr = toks.map(x => (x === '#' || x === 'null') ? null : (INT_RE.test(x) ? Number(x) : null));
+    while (arr.length && arr[arr.length - 1] === null) arr.pop();
+    return '[' + arr.map(x => x === null ? 'null' : x).join(',') + ']';
+  }
+  if (ret === 'node') return parseExpected('int[]', t);
+  if (ret === 'list<int>' || ret === 'list<long>') return parseExpected(ret === 'list<long>' ? 'long[]' : 'int[]', t);
+  if (ret === 'list<string>') return parseExpected('string[]', t);
+  if (ret === 'list<list<int>>') {
+    if (t.startsWith('[')) {
+      try {
+        const arr = parseJson(t);
+        if (Array.isArray(arr)) return JSON.stringify(arr.map(row => row.map(v => Number(numberText(v)))));
+      } catch {}
+    }
+    const rows = t.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+      const s = l.replace(/^\[/, '').replace(/\]$/, '');
+      return s ? s.split(/[\s,]+/).filter(Boolean).map(Number) : [];
+    });
+    return JSON.stringify(rows);
+  }
+  if (ret === 'list<list<string>>') {
+    const unquote = x => (x.length >= 2 && x.startsWith('"') && x.endsWith('"')) ? x.slice(1, -1) : x;
+    const rows = t.split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split(/[\s,]+/).filter(Boolean).map(unquote));
+    return rows.length ? JSON.stringify(rows) : null;
   }
 
   if (ret === 'int[]' || ret === 'long[]') {
@@ -540,8 +683,43 @@ const ADAPTERS = {
     const lines = nonEmpty(raw);
     const [water, rows, cols] = splitNumbers(lines[0]).map(Number);
     return [water, rows, cols, parseRows(lines.slice(1).join('\n'), 'int[][]')];
+  },
+  // 首行 m n，第二行单词，其后 m 行字符网格
+  '单词搜索': raw => {
+    const lines = nonEmpty(raw);
+    const m = Number(splitNumbers(lines[0])[0]);
+    return [parseCharRows(lines.slice(2, 2 + m).join('\n')), lines[1]];
+  },
+  // 单词拆分：部分示例只有 "词数 + 单词"，此时把单词同时作为 s 与词典
+  '单词拆分': raw => {
+    const lines = nonEmpty(raw);
+    if (lines.length === 2 && INT_RE.test(lines[0])) return [lines[1], [lines[1]]];
+    return null;
   }
 };
+
+// 输出顺序不固定的题目：只比较内容，不比较顺序
+const COMPARE = {
+  'hot100:3sum': 'unordered_all',
+  'hot100:subsets': 'unordered_all',
+  'hot100:combination-sum': 'unordered_all',
+  'hot100:group-anagrams': 'unordered_all',
+  'hot100:permutations': 'unordered_rows',
+  'hot100:generate-parentheses': 'unordered_rows',
+  'hot100:letter-combinations-of-a-phone-number': 'unordered_rows',
+  'hot100:palindrome-partitioning': 'unordered_rows',
+  'hot100:top-k-frequent-elements': 'unordered_rows',
+  'hot100:flatten-binary-tree-to-linked-list': 'ignore_null'
+};
+
+// 示例输出与 LeetCode 返回值结构差异过大，暂不转函数模式
+const SKIP_FUNC = {
+  'hot100:n-queens': 'N 皇后示例输出为棋盘列坐标，暂不支持函数模式',
+  'hot100:top-k-frequent-elements': '前 K 个高频元素存在并列答案，示例只给一种顺序，暂按标准输入/输出判题'
+};
+
+// 这些题的空输入示例语义与 LeetCode 不一致（示例给空数组，标准答案为包含空集），跳过
+const SKIP_EMPTY_INPUT = new Set(['hot100:permutations', 'hot100:subsets']);
 
 /* ---------- 构建 ---------- */
 
@@ -555,6 +733,7 @@ for (const c of DATA.collections) {
       const usable = [];
       for (const e of examples) {
         if (!String(e.expectedOutput || '').trim() || !String(e.input || '').trim()) { stats.skippedExamples++; continue; }
+        if (SKIP_EMPTY_INPUT.has(q.id) && e.input.trim() === '0') { stats.skippedExamples++; continue; }
         usable.push(e);
       }
       const acmCases = usable.map(e => ({ input: e.input, expected: String(e.expectedOutput).replace(/\r/g, '').trim() }));
@@ -565,6 +744,7 @@ for (const c of DATA.collections) {
       let reason = q.starterCode && !sig ? '无法从 starterCode 解析出受支持的方法签名' : '';
 
       if (sig && !typeOk) reason = '签名包含暂不支持的 Java 类型';
+      if (SKIP_FUNC[q.id]) { typeOk = false; reason = SKIP_FUNC[q.id]; }
       if (typeOk) {
         if (!usable.length) {
           reason = '没有带期望输出的示例';
@@ -576,7 +756,8 @@ for (const c of DATA.collections) {
             const e = usable[i];
             try {
               const adapter = ADAPTERS[q.title];
-              const args = adapter ? adapter(e.input) : parseArgs(q, sig, e.input);
+              const adapted = adapter ? adapter(e.input) : null;
+              const args = adapted || parseArgs(q, sig, e.input);
               if (args.length !== sig.params.length) {
                 throw new Error(`解析出 ${args.length} 个参数，与签名 ${sig.params.length} 个不一致`);
               }
@@ -590,7 +771,7 @@ for (const c of DATA.collections) {
           if (!cases.length) {
             reason = skippedReasons[0] || '示例无法转换成函数参数';
           } else {
-            entry = { mode: 'func', signature: formatSignature(sig), name: sig.name, params: sig.params, ret: sig.ret, cases, skipped: examples.length - cases.length };
+            entry = { mode: 'func', signature: formatSignature(sig), name: sig.name, params: sig.params, ret: sig.ret, compare: COMPARE[q.id] || 'exact', cases, skipped: examples.length - cases.length };
             if (VERBOSE && skippedReasons.length) {
               stats.skipDetails.push({ title: q.title, id: q.id, reasons: skippedReasons });
             }
@@ -612,13 +793,13 @@ for (const c of DATA.collections) {
   }
 }
 
-const insProblem = db.prepare('INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES(?, ?, ?, ?, ?, ?, ?, ?)');
+const insProblem = db.prepare('INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason, compare) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)');
 const insCase = db.prepare('INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES(?, ?, ?, ?, ?, ?)');
 db.exec('BEGIN');
 try {
   db.exec('DELETE FROM testcases; DELETE FROM problems;');
   for (const [qid, p] of Object.entries(pack.problems)) {
-    insProblem.run(qid, p.mode, p.signature || null, p.name || null, p.ret || null, JSON.stringify(p.params || []), p.skipped || 0, p.reason || null);
+    insProblem.run(qid, p.mode, p.signature || null, p.name || null, p.ret || null, JSON.stringify(p.params || []), p.skipped || 0, p.reason || null, p.compare || 'exact');
     (p.cases || []).forEach((c, i) => {
       insCase.run(qid, i + 1, c.input ?? null, Array.isArray(c.args) ? JSON.stringify(c.args) : null, c.expected ?? null, c.expectedText ?? null);
     });
