@@ -390,6 +390,7 @@ function renderDetail(){
       </div>
     </div>`).join('');
 
+  const javaSig = javaSignatureOf(q);
   view.innerHTML = `
     <div class="detail-top">
       <button class="back" id="back">← 返回列表</button>
@@ -417,7 +418,7 @@ function renderDetail(){
         ${q.sourceUrl ? `<div class="card"><h2>题目来源</h2><div class="rich"><p><a href="${esc(q.sourceUrl)}" target="_blank" rel="noreferrer">${esc(q.sourceUrl)}</a></p></div></div>` : ''}
       </div>
       <aside class="detail-side">
-        ${methodTextOf(q) ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(methodTextOf(q))}</code></div></div>` : ''}
+        ${javaSig ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(javaSig)}</code></div></div>` : ''}
         ${judgeCardHtml(q)}
       </aside>
     </div>
@@ -536,6 +537,14 @@ function judgeModeOf(q){
   if (!method) return 'acm';
   const sig = parseMethodSig(method);
   return sig && javaTypeName(sig.ret) && sig.params.every(p => javaTypeName(p.type)) ? 'func' : 'acm';
+}
+
+function javaSignatureOf(q){
+  if (judgeModeOf(q) !== 'func') return '';
+  const sig = parseMethodSig(methodTextOf(q));
+  if (!sig) return '';
+  const params = sig.params.map(p => `${javaTypeName(p.type)} ${p.name}`).join(', ');
+  return `public ${javaTypeName(sig.ret)} ${sig.name}(${params})`;
 }
 
 function javaTemplate(q, mode){
