@@ -29,7 +29,7 @@ const stmtQuestion = db.prepare('SELECT * FROM questions WHERE id = ?');
 const stmtExamples = db.prepare('SELECT * FROM examples WHERE question_id = ? ORDER BY sort');
 const stmtProblem = db.prepare('SELECT * FROM problems WHERE question_id = ?');
 const stmtCases = db.prepare('SELECT * FROM testcases WHERE question_id = ? ORDER BY idx');
-const stmtSolutions = db.prepare('SELECT approach_key, approach_title, approach_desc, lang, code, verified FROM solutions WHERE question_id = ? ORDER BY approach_key, id');
+const stmtSolutions = db.prepare('SELECT approach_key, approach_title, approach_desc, lang, code, verified FROM solutions WHERE question_id = ? ORDER BY id');
 const stmtAllCollections = db.prepare('SELECT * FROM collections ORDER BY sort');
 const stmtAllGroups = db.prepare('SELECT * FROM groups ORDER BY collection_id, sort');
 const stmtAllQuestions = db.prepare('SELECT * FROM questions ORDER BY collection_id, group_id, sort');

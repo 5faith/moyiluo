@@ -42,6 +42,7 @@ const DATA = {
           id: q.id,
           title: q.title,
           method: q.method || '',
+          input: q.input || '',
           starterCode: q.starter_code || '',
           tags: JSON.parse(q.tags || '[]'),
           examples: exByQ.get(q.id) || []
@@ -56,6 +57,15 @@ function signatureOf(q) {
   if (q.method) return parseMethodString(q.method);
   if (q.starterCode) return parseJavaStarter(q.starterCode);
   return null;
+}
+
+// 题目说明的参数名优先：让函数签名与题目描述、示例中的叫法保持一致
+function docParamNames(q, sig) {
+  if (!sig) return null;
+  const names = [...String(q.input || '').matchAll(/^[•\-*]\s*([A-Za-z_$][\w$]*)\s*[：:]/gm)].map(m => m[1]);
+  if (names.length !== sig.params.length) return null;
+  if (new Set(names).size !== names.length) return null;
+  return names;
 }
 
 /* ---------- 极简 JSON 解析（保留数字原始文本，避免 long 精度丢失） ---------- */
@@ -355,7 +365,8 @@ function parseSingleParam(type, text) {
         const stringRow = type === 'string[][]';
         try {
           const rows = rest.map(l => splitRow(l, stringRow));
-          if (rest.length === n && rows.every(r => r.length === m)) lines = rest;
+          // 首行给了 "m n" 时行结构已经确定，直接返回，避免单行矩阵又被按空格拆成多行
+          if (rest.length === n && rows.every(r => r.length === m)) return rows;
         } catch {}
       }
     }
@@ -376,6 +387,14 @@ function parseSingleParam(type, text) {
 
 function parseArgs(q, sig, rawInput) {
   const text = rawInput.replace(/\r/g, '').replace(/^\uFEFF/, '');
+  // 单个字符串参数：题库示例常写成 { "参数名": "值" } 的 JSON 对象，直接取出该字段
+  if (sig.params.length === 1 && sig.params[0].type === 'string' && text.trim().startsWith('{')) {
+    try {
+      const obj = parseJson(text);
+      const v = obj && typeof obj === 'object' && !Array.isArray(obj) ? obj[sig.params[0].name] : undefined;
+      if (v && v.t === 'str') return [v.raw];
+    } catch {}
+  }
   const jsonLike = text.trim().startsWith('{') && !(sig.params.length === 1 && sig.params[0].type === 'string');
   if (jsonLike) {
     const obj = parseJson(text);
@@ -387,6 +406,13 @@ function parseArgs(q, sig, rawInput) {
   }
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
   if (lines.length === 0) throw new Error('输入为空');
+
+  // [字符串, 字符串]：首行可能为空字符串（如 "" 与 "grid"）
+  if (sig.params.length === 2 && sig.params.every(p => p.type === 'string')) {
+    const raw = text.split('\n').map(l => l.trim());
+    while (raw.length && raw[raw.length - 1] === '') raw.pop();
+    if (raw.length === 2) return [raw[0], raw[1]];
+  }
   if (sig.params.length === 1) return [parseSingleParam(sig.params[0].type, text)];
 
   const types = sig.params.map(p => p.type);
@@ -406,7 +432,7 @@ function parseArgs(q, sig, rawInput) {
   // [矩阵, 单个整数]：首行 "m n target"
   if (types.length === 2 && types[0] === 'int[][]' && types[1] === 'int') {
     const head = splitNumbers(lines[0]);
-    if (head.length === 3) {
+    if (head.length === 3 && head.every(x => INT_RE.test(x))) {
       const [m, , target] = head.map(Number);
       const rest = lines.slice(1);
       if (rest.length === m) return [parseRows(rest.join('\n'), 'int[][]'), target];
@@ -416,6 +442,8 @@ function parseArgs(q, sig, rawInput) {
   // [数组, 数组]：两段 "n + 一行"，允许第一段为空
   if (types.length === 2 && isArr(types[0]) && isArr(types[1])) {
     const n1 = Number(lines[0]);
+    // 首行是长度、次行是同为 0 的长度行（两侧都是空数组，值行被 trim 掉）
+    if (lines.length === 2 && lines[0] === '0' && lines[1] === '0') return [[], []];
     if (lines.length === 4 && splitNumbers(lines[1]).length === n1 && Number(lines[2]) === splitNumbers(lines[3]).length) {
       return [parseArray(types[0], lines[1]), parseArray(types[1], lines[3])];
     }
@@ -434,9 +462,10 @@ function parseArgs(q, sig, rawInput) {
     }
   }
 
-  // [字符串, 字符串数组]：s、n、词典行
-  if (types.length === 2 && types[0] === 'string' && (types[1] === 'string[]' || types[1] === 'list<string>') && lines.length === 3) {
-    return [lines[0], parseArray(types[1], lines[2])];
+  // [字符串, 字符串数组]：s、n、词典行（s 可能为空行，故用保留空行的 rawLines）
+  if (types.length === 2 && types[0] === 'string' && (types[1] === 'string[]' || types[1] === 'list<string>')) {
+    const rl = rawLines(text);
+    if (rl.length === 3) return [rl[0], parseArray(types[1], rl[2])];
   }
 
   // [树, 整数]：首行 k，第二行层序
@@ -492,7 +521,7 @@ function parseArgs(q, sig, rawInput) {
 
 /* ---------- 期望输出规范化 ---------- */
 
-function parseExpected(ret, raw) {
+function parseExpected(ret, raw, opts = {}) {
   const t = raw.replace(/\r/g, '').replace(/^\uFEFF/, '').trim();
   if (!t) return null;
 
@@ -530,8 +559,10 @@ function parseExpected(ret, raw) {
     return JSON.stringify(rows);
   }
   if (ret === 'list<int>' || ret === 'list<long>') return parseExpected(ret === 'list<long>' ? 'long[]' : 'int[]', t);
-  if (ret === 'list<string>') return parseExpected('string[]', t);
+  if (ret === 'list<string>') return parseExpected('string[]', t, opts);
   if (ret === 'list<list<int>>') {
+    // 题库「自测输出展示」里 "[]" 表示唯一的空组合（返回值为 [[]]），与空列表区分不了，按约定转成 [[]]
+    if (t === '[]') return '[[]]';
     if (t.startsWith('[')) {
       try {
         const arr = parseJson(t);
@@ -578,12 +609,19 @@ function parseExpected(ret, raw) {
     if (pairs.length) {
       return '[' + pairs.map(m => `[${Number(m[1])},${Number(m[2])}]`).join(',') + ']';
     }
-    const rows = parseRows(t, 'int[][]');
+    // 一行里可能只放一行数据（"-3 4"），也可能是空格分隔的多行（"1,6 8,15"）
+    const rowTexts = l => {
+      const s = l.trim();
+      if (!s) return [];
+      return s.includes(',') && /\s/.test(s) ? s.split(/\s+/).filter(Boolean) : [s];
+    };
+    const rows = t.split('\n').map(x => x.trim()).filter(Boolean).flatMap(x => rowTexts(x).map(y => splitRow(y, false)));
     if (!rows.length) return null;
     return '[' + rows.map(r => '[' + r.join(',') + ']').join(',') + ']';
   }
 
   if (ret === 'string[]') {
+    const unquote = x => (x.length >= 2 && x.startsWith('"') && x.endsWith('"')) ? x.slice(1, -1) : x;
     let items = null;
     if (t.startsWith('[')) {
       try {
@@ -594,9 +632,11 @@ function parseExpected(ret, raw) {
     if (!items) {
       if (t.includes(',')) items = t.split(',').map(x => x.trim());
       else if (t.includes('\n')) items = t.split('\n').map(x => x.trim()).filter(Boolean);
+      // 有的题展示成单行空格分隔的多个结果，有的题结果本身就含空格（如 "/api 4"），只能逐题声明
+      else if (opts.splitTokens) items = t.split(/\s+/).filter(Boolean);
       else items = [t];
     }
-    return '[' + items.map(x => JSON.stringify(x)).join(',') + ']';
+    return '[' + items.map(x => JSON.stringify(unquote(x))).join(',') + ']';
   }
 
   if (ret === 'string[][]') {
@@ -619,7 +659,21 @@ const rawLines = raw => {
   return arr;
 };
 
+// 带环链表题的实例化参数：[节点值数组, 入环下标]
+function cycleArgs(raw) {
+  const lines = nonEmpty(raw);
+  const [n, entry] = splitNumbers(lines[0]).map(Number);
+  const values = splitNumbers(lines[1] || '').slice(0, n).map(Number);
+  return [[values, entry]];
+}
+
+// 这两个题的参数需要成环，用 cycle 类型代替普通 node；入环题的期望答案按入环下标判
+const CYCLE_IDS = new Set(['hot100:linked-list-cycle', 'hot100:linked-list-cycle-ii']);
+
 const ADAPTERS = {
+  // 环形链表类：首行 n entry，第二行 n 个节点值；判题器按 cycle 类型把尾节点接回 entry 下标
+  '环形链表': cycleArgs,
+  '环形链表 II': cycleArgs,
   // 首行 n windowSize，其余行为 scores
   '数据中心最佳维护窗口（变长）': raw => {
     const lines = nonEmpty(raw);
@@ -804,6 +858,9 @@ const DESIGN_SPECS = {
   }
 };
 
+// 这些题的字符串数组答案会展示成单行空格分隔的多个元素
+const SPLIT_TOKEN_EXPECTED = new Set(['hot100:letter-combinations-of-a-phone-number', 'hot100:generate-parentheses']);
+
 // 输出顺序不固定的题目：只比较内容，不比较顺序
 const COMPARE = {
   'hot100:3sum': 'unordered_all',
@@ -875,6 +932,10 @@ for (const c of DATA.collections) {
         if (q.id === 'csdn:163831069') {
           sig = { name: 'calculateChannelMask', params: [{ name: 'maskStrA', type: 'string' }, { name: 'maskStrB', type: 'string' }], ret: 'ulong[]' };
         }
+        // 判环题需要带环的链表，参数类型换成 cycle（[节点值数组, 入环下标]）
+        if (CYCLE_IDS.has(q.id)) sig = { ...sig, params: [{ name: 'head', type: 'cycle' }] };
+        const docNames = docParamNames(q, sig);
+        if (docNames) sig = { ...sig, params: sig.params.map((p, i) => ({ ...p, name: docNames[i] })) };
         typeOk = !!sig && SUPPORTED_TYPES.has(sig.ret) && sig.params.every(p => SUPPORTED_TYPES.has(p.type));
         reason = q.starterCode && !sig ? '无法从 starterCode 解析出受支持的方法签名' : '';
         if (sig && !typeOk) reason = '签名包含暂不支持的 Java 类型';
@@ -887,7 +948,7 @@ for (const c of DATA.collections) {
         } else {
           const cases = [];
           const skippedReasons = [];
-          const compareType = sig.ret === 'void' ? (sig.params[0]?.type || 'string') : sig.ret;
+          const compareType = CYCLE_IDS.has(q.id) && sig.ret === 'node' ? 'int' : (sig.ret === 'void' ? (sig.params[0]?.type || 'string') : sig.ret);
           for (let i = 0; i < usable.length; i++) {
             const e = usable[i];
             try {
@@ -901,7 +962,7 @@ for (const c of DATA.collections) {
               if (!isJoin && args.length !== sig.params.length) {
                 throw new Error(`解析出 ${args.length} 个参数，与签名 ${sig.params.length} 个不一致`);
               }
-              const expected = parseExpected(compareType, e.expectedOutput);
+              const expected = parseExpected(compareType, e.expectedOutput, { splitTokens: SPLIT_TOKEN_EXPECTED.has(q.id) });
               if (expected == null) throw new Error(`期望输出无法解析：${JSON.stringify(String(e.expectedOutput).slice(0, 40))}`);
               cases.push({ index: i + 1, input: e.input.replace(/\r/g, '').trim(), args, expected, expectedText: String(e.expectedOutput).replace(/\r/g, '').trim() });
             } catch (err) {

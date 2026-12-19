@@ -104,7 +104,9 @@ main{min-width:0;display:flex;flex-direction:column}
 .badge.hard{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
 
 /* detail */
-.detail-top{position:sticky;top:var(--topbar-h,60px);z-index:4;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);padding:10px 0 12px;margin:-4px 0 12px;border-bottom:1px solid var(--line)}
+.detail-top{position:fixed;top:var(--topbar-h,60px);left:288px;right:0;z-index:4;display:flex;align-items:center;background:var(--bg);padding:10px 26px 12px;margin:0;border-bottom:1px solid var(--line)}
+.detail-top .inner{width:100%;max-width:1680px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.detail-top-pad{height:56px}
 .detail-top .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:10px}
 .detail-top .back:hover{color:var(--brand);border-color:var(--brand)}
 .detail-top .spacer{flex:1}
@@ -114,7 +116,7 @@ main{min-width:0;display:flex;flex-direction:column}
 .detail-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
 .detail-main{min-width:0}
 .detail-main .rich p,.detail-main .rich li{max-width:860px}
-.detail-side{min-width:0;max-width:720px;position:sticky;top:16px}
+.detail-side{min-width:0;max-width:720px;position:sticky;top:calc(var(--topbar-h,60px) + var(--detail-nav-h,56px) + 12px)}
 @media (max-width:1200px){
   .detail-layout{grid-template-columns:1fr}
   .detail-side{min-width:0;max-width:none;position:static}
@@ -154,6 +156,20 @@ main{min-width:0;display:flex;flex-direction:column}
 html[data-theme="dark"] .review{background:var(--panel-2)}
 .review .rich code{background:rgba(255,255,255,.08)}
 .sig{font-size:13px;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:9px;padding:10px 13px;overflow:auto;white-space:pre-wrap}
+.sol{border:1px solid var(--line-soft);border-radius:12px;margin-top:10px;overflow:hidden;background:var(--panel)}
+.sol summary{display:flex;align-items:center;gap:9px;padding:10px 14px;background:var(--panel-2);cursor:pointer;font-size:13.5px;color:var(--text);list-style:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸";font-size:11px;color:var(--text-3);transition:.15s}
+.sol[open] summary::before{transform:rotate(90deg)}
+.sol summary b{font-weight:600}
+.sol summary .tag{font-size:11px;color:var(--brand);background:var(--brand-soft);border-radius:20px;padding:1px 8px}
+.sol-body{padding:12px 14px}
+.sol-body p{margin:0 0 10px;font-size:13px;color:var(--text-2);line-height:1.7}
+.sol-code{position:relative}
+.sol-code pre{margin:0;padding:12px 14px;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:9px;overflow:auto;font-size:12.5px;line-height:1.6;white-space:pre}
+.sol-code .copy{position:absolute;top:8px;right:8px;font-size:11.5px;color:var(--text-3);border:1px solid var(--line);border-radius:7px;padding:2px 8px;background:var(--panel)}
+.sol-code .copy:hover{color:var(--brand);border-color:var(--brand)}
+.sols-empty{padding:14px 2px;color:var(--text-3);font-size:13px}
 .jhint{margin:10px 0 0;font-size:12px;color:var(--text-3)}
 .empty{padding:40px;text-align:center;color:var(--text-3);font-size:14px}
 .hide{display:none !important}
@@ -190,6 +206,7 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
   .groups{max-height:220px}
   .content{padding:16px 14px 50px}
   .topbar{padding:12px 14px}
+  .detail-top{left:0;padding:10px 14px 12px}
   .card{padding:18px 16px}
   .qtitle{font-size:21px}
 }
@@ -358,6 +375,42 @@ function openDetail(id){
   window.scrollTo({ top: 0 });
 }
 
+function solutionsHtml(list){
+  if (!list.length) return '<div class="sols-empty">该题暂未收录参考解法。</div>';
+  return list.map((s, i) => `
+    <details class="sol">
+      <summary><b>解法 ${i + 1} · ${esc(s.approach_title || '参考解法')}</b><span class="tag">Java</span></summary>
+      <div class="sol-body">
+        ${s.approach_desc ? `<p>${esc(s.approach_desc)}</p>` : ''}
+        <div class="sol-code"><pre><code>${esc(s.code || '')}</code></pre><button class="copy" type="button">复制代码</button></div>
+      </div>
+    </details>`).join('');
+}
+
+function loadSolutions(qid){
+  const box = $('#solutionsBox');
+  if (!box) return;
+  fetch(`${API_BASE}/api/solutions?questionId=${encodeURIComponent(qid)}`)
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+    .then(data => {
+      if (!state.detail || state.detail.q.id !== qid) return;
+      const list = (data.solutions || []).filter(s => s.lang === 'java');
+      box.innerHTML = solutionsHtml(list);
+      box.querySelectorAll('.sol-code .copy').forEach(btn => {
+        btn.onclick = () => {
+          const code = btn.closest('.sol-code').querySelector('pre').textContent;
+          navigator.clipboard && navigator.clipboard.writeText(code);
+          btn.textContent = '已复制';
+          setTimeout(() => { btn.textContent = '复制代码'; }, 1200);
+        };
+      });
+    })
+    .catch(err => {
+      if (!state.detail || state.detail.q.id !== qid) return;
+      box.innerHTML = `<div class="sols-empty">解法加载失败：${esc(err.message)}</div>`;
+    });
+}
+
 function renderDetail(){
   const view = $('#detailView');
   const f = state.detail;
@@ -393,11 +446,14 @@ function renderDetail(){
   const javaSig = javaSignatureOf(q);
   view.innerHTML = `
     <div class="detail-top">
-      <button class="back" id="back">← 返回列表</button>
-      <span class="spacer"></span>
-      <button class="navbtn" id="prev" ${idx <= 0 ? 'disabled' : ''}>上一题</button>
-      <button class="navbtn" id="next" ${idx < 0 || idx >= flat.length - 1 ? 'disabled' : ''}>下一题</button>
+      <div class="inner">
+        <button class="back" id="back">← 返回列表</button>
+        <span class="spacer"></span>
+        <button class="navbtn" id="prev" ${idx <= 0 ? 'disabled' : ''}>上一题</button>
+        <button class="navbtn" id="next" ${idx < 0 || idx >= flat.length - 1 ? 'disabled' : ''}>下一题</button>
+      </div>
     </div>
+    <div class="detail-top-pad" id="detailTopPad" aria-hidden="true"></div>
     <div class="detail-layout">
       <div class="detail-main">
         <div class="card">
@@ -415,6 +471,7 @@ function renderDetail(){
            <button class="review-toggle" id="rt">展开题解 ▾</button>
            <div class="review hide" id="rv"><div class="rich">${rich(q.review)}</div></div>
          </div>` : ''}
+        <div class="card"><h2>参考解法 · Java</h2><div id="solutionsBox"><div class="sols-empty">正在加载解法…</div></div></div>
         ${q.sourceUrl ? `<div class="card"><h2>题目来源</h2><div class="rich"><p><a href="${esc(q.sourceUrl)}" target="_blank" rel="noreferrer">${esc(q.sourceUrl)}</a></p></div></div>` : ''}
       </div>
       <aside class="detail-side">
@@ -424,6 +481,8 @@ function renderDetail(){
     </div>
   `;
   view.classList.remove('hide');
+  syncDetailNav();
+  loadSolutions(q.id);
 
   $('#back').onclick = () => { state.detail = null; render(); };
   $('#prev').onclick = () => idx > 0 && openDetail(flat[idx - 1].q.id);
@@ -498,6 +557,7 @@ function parseMethodSig(method){
 function javaTypeName(t){
   if (!t) return null;
   if (t === 'string') return 'String';
+  if (t === 'void') return 'void';
   if (t === 'boolean') return 'boolean';
   if (t === 'int' || t === 'long' || t === 'double') return t;
   if (t === 'char') return 'char';
@@ -764,8 +824,17 @@ async function boot(){
 }
 const topbarEl = document.querySelector('.topbar');
 const syncTopbarHeight = () => document.documentElement.style.setProperty('--topbar-h', topbarEl.offsetHeight + 'px');
+const syncDetailNav = () => {
+  const bar = document.querySelector('.detail-top');
+  const pad = document.getElementById('detailTopPad');
+  if (!bar || !pad) return;
+  const h = bar.offsetHeight;
+  pad.style.height = h + 'px';
+  document.documentElement.style.setProperty('--detail-nav-h', h + 'px');
+};
 syncTopbarHeight();
 addEventListener('resize', syncTopbarHeight);
+addEventListener('resize', syncDetailNav);
 boot();
 </script>
 </body>
