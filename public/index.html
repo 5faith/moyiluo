@@ -64,6 +64,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
 .group .ct{font-size:11.5px;color:var(--text-3);white-space:nowrap}
 .group.on .ct{color:rgba(255,255,255,.85)}
 .side-foot{padding:12px 18px 16px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--text-3);line-height:1.7}
+.menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text-2)}
+.menu-btn:hover{color:var(--brand);border-color:var(--brand)}
+.scrim{display:none;position:fixed;inset:0;z-index:20;background:rgba(8,15,20,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+body.drawer-open .scrim{opacity:1;pointer-events:auto}
+body.drawer-open{overflow:hidden}
 
 /* ---------- main ---------- */
 main{min-width:0;display:flex;flex-direction:column}
@@ -202,28 +207,64 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
 
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
-  .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
-  .groups{max-height:220px}
-  .content{padding:16px 14px 50px}
-  .topbar{padding:12px 14px}
-  .detail-top{left:0;padding:10px 14px 12px}
-  .card{padding:18px 16px}
-  .qtitle{font-size:21px}
+  .sidebar{
+    position:fixed; inset:0 auto 0 0; width:min(84vw,320px); height:100vh; z-index:30;
+    border-right:1px solid var(--line); border-bottom:0;
+    transform:translateX(-102%); transition:transform .22s ease;
+  }
+  .sidebar.open{transform:none; box-shadow:0 12px 40px rgba(8,15,20,.28)}
+  .scrim{display:block}
+  .menu-btn{display:inline-flex}
+  .groups{max-height:none}
+  .content{padding:16px 14px calc(56px + env(safe-area-inset-bottom))}
+  .topbar{padding:10px 14px; gap:10px}
+  .search{max-width:none; min-width:0}
+  .search input{font-size:16px; padding:9px 12px 9px 36px}
+  .ghost{padding:8px 11px; flex:none}
+  .detail-top{left:0; padding:8px 14px 10px}
+  .detail-top .inner{gap:8px; flex-wrap:nowrap}
+  .detail-top .back,.detail-top .navbtn{padding:6px 10px; font-size:12.5px; white-space:nowrap}
+  .card{padding:16px 14px; border-radius:12px; margin-bottom:12px}
+  .qtitle{font-size:20px}
+  .list-head h1{font-size:19px}
+  .row{padding:12px 14px; gap:10px}
+  .row .sub{font-size:12px}
+  .ex-body{padding:10px 12px}
+  .ex-body pre{font-size:12px}
+  .sol-code pre{font-size:12px}
+  .sol-code .copy{position:static;display:block;width:max-content;margin:0 0 8px auto}
+  .editor .ln,.editor textarea{font-size:16px; line-height:1.5}
+  .editor textarea{min-height:220px; padding:10px 12px}
+  .jcase pre{max-height:200px}
+  .rich a{overflow-wrap:anywhere}
+  .detail-main .rich p,.detail-main .rich li{max-width:none}
+  .detail-side{position:static}
+}
+@media (max-width:420px){
+  .content{padding:12px 10px calc(52px + env(safe-area-inset-bottom))}
+  .card{padding:14px 12px}
+  .qtitle{font-size:19px}
+  .detail-top .back,.detail-top .navbtn{padding:6px 8px; font-size:12px}
+  .meta .chip{font-size:11.5px; padding:2px 8px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="brand"><b>CAMP</b><span>Node + SQLite</span></div>
     <div class="side-head">题型分类</div>
     <div class="tabs" id="tabs"></div>
     <div class="groups" id="groups"></div>
     <div class="side-foot" id="foot"></div>
   </aside>
+  <div class="scrim" id="scrim"></div>
 
   <main>
     <div class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开题型分类" aria-expanded="false" aria-controls="sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
       <div class="search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="搜索题目 / 考点 / 关键词（按 / 聚焦）" autocomplete="off">
@@ -240,6 +281,8 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
 <script>
 
 const state = { collection: 'applied', group: null, detail: null, query: '' };
+let OFFLINE = false;
+let SOLUTIONS = {};
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -285,6 +328,17 @@ function buildColl(){
   });
 }
 
+/* ---------- 移动端抽屉 ---------- */
+const sidebarEl = document.querySelector('.sidebar');
+function setDrawer(open){
+  sidebarEl.classList.toggle('open', open);
+  document.body.classList.toggle('drawer-open', open);
+  $('#menuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+$('#menuBtn').onclick = () => setDrawer(!sidebarEl.classList.contains('open'));
+$('#scrim').onclick = () => setDrawer(false);
+addEventListener('resize', () => { if (innerWidth > 860) setDrawer(false); });
+
 /* ---------- sidebar ---------- */
 function renderTabs(){
   $('#tabs').innerHTML = DATA.collections.map(c =>
@@ -294,6 +348,7 @@ function renderTabs(){
     state.collection = b.dataset.c;
     state.group = COLL[state.collection].groups[0].id;
     state.detail = null; state.query = ''; $('#q').value = '';
+    setDrawer(false);
     render();
   });
 }
@@ -307,7 +362,9 @@ function renderGroups(){
        <span class="ct">${g.questions.length} 题</span>
      </button>`).join('');
   $('#groups').querySelectorAll('.group').forEach(b => b.onclick = () => {
-    state.group = b.dataset.g; state.detail = null; render();
+    state.group = b.dataset.g; state.detail = null;
+    setDrawer(false);
+    render();
   });
 }
 
@@ -362,6 +419,7 @@ function currentGroup(){
 }
 
 function openDetail(id){
+  setDrawer(false);
   const c = COLL[state.collection];
   let found = null;
   c.groups.forEach(g => g.questions.forEach(q => { if (q.id === id) found = { q, g }; }));
@@ -387,23 +445,30 @@ function solutionsHtml(list){
     </details>`).join('');
 }
 
+function paintSolutions(box, list){
+  box.innerHTML = solutionsHtml(list);
+  box.querySelectorAll('.sol-code .copy').forEach(btn => {
+    btn.onclick = () => {
+      const code = btn.closest('.sol-code').querySelector('pre').textContent;
+      navigator.clipboard && navigator.clipboard.writeText(code);
+      btn.textContent = '已复制';
+      setTimeout(() => { btn.textContent = '复制代码'; }, 1200);
+    };
+  });
+}
+
 function loadSolutions(qid){
   const box = $('#solutionsBox');
   if (!box) return;
+  if (OFFLINE){
+    paintSolutions(box, SOLUTIONS[qid] || []);
+    return;
+  }
   fetch(`${API_BASE}/api/solutions?questionId=${encodeURIComponent(qid)}`)
     .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
     .then(data => {
       if (!state.detail || state.detail.q.id !== qid) return;
-      const list = (data.solutions || []).filter(s => s.lang === 'java');
-      box.innerHTML = solutionsHtml(list);
-      box.querySelectorAll('.sol-code .copy').forEach(btn => {
-        btn.onclick = () => {
-          const code = btn.closest('.sol-code').querySelector('pre').textContent;
-          navigator.clipboard && navigator.clipboard.writeText(code);
-          btn.textContent = '已复制';
-          setTimeout(() => { btn.textContent = '复制代码'; }, 1200);
-        };
-      });
+      paintSolutions(box, (data.solutions || []).filter(s => s.lang === 'java'));
     })
     .catch(err => {
       if (!state.detail || state.detail.q.id !== qid) return;
@@ -476,7 +541,7 @@ function renderDetail(){
       </div>
       <aside class="detail-side">
         ${javaSig ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(javaSig)}</code></div></div>` : ''}
-        ${judgeCardHtml(q)}
+        ${OFFLINE ? '' : judgeCardHtml(q)}
       </aside>
     </div>
   `;
@@ -801,6 +866,7 @@ $('#q').oninput = e => {
 document.addEventListener('keydown', e => {
   const t = e.target;
   if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT')) return;
+  if (e.key === 'Escape' && sidebarEl.classList.contains('open')){ setDrawer(false); return; }
   if (e.key === '/' && document.activeElement !== $('#q')){ e.preventDefault(); $('#q').focus(); }
   if (e.key === 'Escape' && state.detail){ state.detail = null; render(); }
   if (e.key === 'ArrowLeft' && state.detail){ const p = $('#prev'); if (p && !p.disabled) p.click(); }
@@ -808,6 +874,18 @@ document.addEventListener('keydown', e => {
 });
 
 async function boot(){
+  const embedded = window.__CAMP_DATA__;
+  if (embedded){
+    OFFLINE = true;
+    DATA = embedded.data;
+    JUDGE_MODES = {};
+    JUDGE_SIGS = embedded.signatures || {};
+    SOLUTIONS = embedded.solutions || {};
+    buildColl();
+    state.group = COLL.applied.groups[0].id;
+    render();
+    return;
+  }
   try {
     const res = await fetch(API_BASE + '/api/library');
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -823,6 +901,9 @@ async function boot(){
   }
 }
 const topbarEl = document.querySelector('.topbar');
+const syncPlaceholder = () => {
+  $('#q').placeholder = innerWidth <= 860 ? '搜索题目 / 考点' : '搜索题目 / 考点 / 关键词（按 / 聚焦）';
+};
 const syncTopbarHeight = () => document.documentElement.style.setProperty('--topbar-h', topbarEl.offsetHeight + 'px');
 const syncDetailNav = () => {
   const bar = document.querySelector('.detail-top');
@@ -835,6 +916,8 @@ const syncDetailNav = () => {
 syncTopbarHeight();
 addEventListener('resize', syncTopbarHeight);
 addEventListener('resize', syncDetailNav);
+syncPlaceholder();
+addEventListener('resize', syncPlaceholder);
 boot();
 </script>
 </body>
