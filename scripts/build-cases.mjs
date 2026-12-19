@@ -1,15 +1,54 @@
-// 生成 testcases.json：把题目示例转成可判题的用例（函数模式 / ACM 模式）
-import fs from 'node:fs/promises';
+// 生成判题用例：读取 SQLite 题库，把示例转成函数模式 / ACM 用例并写回数据库
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED_TYPES } from '../lib/harness.mjs';
 import { parseMethodString, parseJavaStarter, formatSignature } from '../lib/signature.mjs';
+import { openDatabase } from '../db/init.mjs';
+import { writeSeed } from '../db/dump.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VERBOSE = process.argv.includes('--verbose');
-
-const DATA = JSON.parse(await fs.readFile(path.join(ROOT, 'moyiluo-187.json'), 'utf8'));
 const INT_RE = /^-?\d+$/;
+
+/* ---------- 从数据库读取题库 ---------- */
+
+const db = openDatabase();
+const exRows = db.prepare('SELECT * FROM examples ORDER BY question_id, sort').all();
+const exByQ = new Map();
+for (const e of exRows) {
+  if (!exByQ.has(e.question_id)) exByQ.set(e.question_id, []);
+  exByQ.get(e.question_id).push({
+    input: e.input ?? '',
+    expectedOutput: e.expected_output ?? '',
+    explanation: e.explanation ?? ''
+  });
+}
+const qRows = db.prepare('SELECT * FROM questions ORDER BY collection_id, group_id, sort').all();
+const gRows = db.prepare('SELECT * FROM groups ORDER BY collection_id, sort').all();
+const cRows = db.prepare('SELECT * FROM collections ORDER BY sort').all();
+
+const DATA = {
+  collections: cRows.map(c => ({
+    id: c.id,
+    title: c.title,
+    subtitle: c.subtitle || '',
+    groups: gRows.filter(g => g.collection_id === c.id).map(g => ({
+      id: g.id,
+      title: g.title,
+      desc: g.description || '',
+      questions: qRows
+        .filter(q => q.collection_id === c.id && q.group_id === g.id)
+        .map(q => ({
+          id: q.id,
+          title: q.title,
+          method: q.method || '',
+          starterCode: q.starter_code || '',
+          tags: JSON.parse(q.tags || '[]'),
+          examples: exByQ.get(q.id) || []
+        }))
+    }))
+  }))
+};
 
 /* ---------- 函数签名（method 优先，其次 starterCode） ---------- */
 
@@ -260,7 +299,8 @@ function parseSingleParam(type, text) {
 
 function parseArgs(q, sig, rawInput) {
   const text = rawInput.replace(/\r/g, '').replace(/^\uFEFF/, '');
-  if (text.trim().startsWith('{')) {
+  const jsonLike = text.trim().startsWith('{') && !(sig.params.length === 1 && sig.params[0].type === 'string');
+  if (jsonLike) {
     const obj = parseJson(text);
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('输入不是对象');
     return sig.params.map(p => {
@@ -271,6 +311,57 @@ function parseArgs(q, sig, rawInput) {
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
   if (lines.length === 0) throw new Error('输入为空');
   if (sig.params.length === 1) return [parseSingleParam(sig.params[0].type, text)];
+
+  const types = sig.params.map(p => p.type);
+  const isArr = t => t.endsWith('[]');
+
+  // [数组, 单个整数]：首行 "n k"，下一行 n 个数
+  if (types.length === 2 && isArr(types[0]) && types[1] === 'int' && lines.length === 2) {
+    const head = splitNumbers(lines[0]);
+    if (head.length === 2 && INT_RE.test(head[0])) {
+      const n = Number(head[0]);
+      if (splitNumbers(lines[1]).length === n) {
+        return [parseArray(types[0], lines[1]), Number(head[1])];
+      }
+    }
+  }
+
+  // [矩阵, 单个整数]：首行 "m n target"
+  if (types.length === 2 && types[0] === 'int[][]' && types[1] === 'int') {
+    const head = splitNumbers(lines[0]);
+    if (head.length === 3) {
+      const [m, , target] = head.map(Number);
+      const rest = lines.slice(1);
+      if (rest.length === m) return [parseRows(rest.join('\n'), 'int[][]'), target];
+    }
+  }
+
+  // [数组, 数组]：两段 "n + 一行"，允许第一段为空
+  if (types.length === 2 && isArr(types[0]) && isArr(types[1])) {
+    const n1 = Number(lines[0]);
+    if (lines.length === 4 && splitNumbers(lines[1]).length === n1 && Number(lines[2]) === splitNumbers(lines[3]).length) {
+      return [parseArray(types[0], lines[1]), parseArray(types[1], lines[3])];
+    }
+    if (lines.length === 3 && n1 === 0) {
+      return [[], parseArray(types[1], lines[2])];
+    }
+  }
+
+  // [整数, 矩阵]：首行 "n m"，其后 m 行
+  if (types.length === 2 && types[0] === 'int' && types[1] === 'int[][]') {
+    const head = splitNumbers(lines[0]);
+    if (head.length === 2) {
+      const [n, m] = head.map(Number);
+      const rest = lines.slice(1);
+      if (rest.length === m) return [n, parseRows(rest.join('\n'), 'int[][]')];
+    }
+  }
+
+  // [字符串, 字符串数组]：s、n、词典行
+  if (types.length === 2 && types[0] === 'string' && types[1] === 'string[]' && lines.length === 3) {
+    return [lines[0], parseArray('string[]', lines[2])];
+  }
+
   if (lines.length === sig.params.length) {
     return sig.params.map((p, i) => parseValue(p.type, lines[i]));
   }
@@ -293,6 +384,8 @@ function parseExpected(ret, raw) {
   if (ret === 'string') return t;
   if (ret === 'boolean') {
     if (t === 'true' || t === 'false') return t;
+    if (t === 'YES' || t === 'yes') return 'true';
+    if (t === 'NO' || t === 'no') return 'false';
     return null;
   }
   if (ret === 'int') return INT_RE.test(t) ? String(Number(t)) : null;
@@ -453,7 +546,7 @@ const ADAPTERS = {
 /* ---------- 构建 ---------- */
 
 const pack = { generatedAt: new Date().toISOString(), total: DATA.collections.reduce((n, c) => n + c.groups.reduce((m, g) => m + g.questions.length, 0), 0), problems: {} };
-const stats = { func: 0, acm: 0, downgraded: [], skippedExamples: 0, funcSamples: [] };
+const stats = { func: 0, acm: 0, downgraded: [], skippedExamples: 0, funcSamples: [], skipDetails: [] };
 
 for (const c of DATA.collections) {
   for (const g of c.groups) {
@@ -461,7 +554,7 @@ for (const c of DATA.collections) {
       const examples = (q.examples || []).filter(e => e && typeof e.input === 'string');
       const usable = [];
       for (const e of examples) {
-        if (!String(e.expectedOutput || '').trim()) { stats.skippedExamples++; continue; }
+        if (!String(e.expectedOutput || '').trim() || !String(e.input || '').trim()) { stats.skippedExamples++; continue; }
         usable.push(e);
       }
       const acmCases = usable.map(e => ({ input: e.input, expected: String(e.expectedOutput).replace(/\r/g, '').trim() }));
@@ -476,22 +569,31 @@ for (const c of DATA.collections) {
         if (!usable.length) {
           reason = '没有带期望输出的示例';
         } else {
-          try {
-            const cases = [];
-            for (let i = 0; i < usable.length; i++) {
-              const e = usable[i];
+          const cases = [];
+          const skippedReasons = [];
+          const compareType = sig.ret === 'void' ? (sig.params[0]?.type || 'string') : sig.ret;
+          for (let i = 0; i < usable.length; i++) {
+            const e = usable[i];
+            try {
               const adapter = ADAPTERS[q.title];
               const args = adapter ? adapter(e.input) : parseArgs(q, sig, e.input);
               if (args.length !== sig.params.length) {
-                throw new Error(`示例 ${i + 1} 解析出 ${args.length} 个参数，与签名 ${sig.params.length} 个不一致`);
+                throw new Error(`解析出 ${args.length} 个参数，与签名 ${sig.params.length} 个不一致`);
               }
-              const expected = parseExpected(sig.ret, e.expectedOutput);
-              if (expected == null) throw new Error(`示例 ${i + 1} 期望输出无法解析：${JSON.stringify(String(e.expectedOutput).slice(0, 40))}`);
+              const expected = parseExpected(compareType, e.expectedOutput);
+              if (expected == null) throw new Error(`期望输出无法解析：${JSON.stringify(String(e.expectedOutput).slice(0, 40))}`);
               cases.push({ index: i + 1, input: e.input.replace(/\r/g, '').trim(), args, expected, expectedText: String(e.expectedOutput).replace(/\r/g, '').trim() });
+            } catch (err) {
+              skippedReasons.push(`示例 ${i + 1}：${err.message}`);
             }
-            entry = { mode: 'func', signature: formatSignature(sig), name: sig.name, params: sig.params, ret: sig.ret, cases, skipped: examples.length - usable.length };
-          } catch (err) {
-            reason = err.message;
+          }
+          if (!cases.length) {
+            reason = skippedReasons[0] || '示例无法转换成函数参数';
+          } else {
+            entry = { mode: 'func', signature: formatSignature(sig), name: sig.name, params: sig.params, ret: sig.ret, cases, skipped: examples.length - cases.length };
+            if (VERBOSE && skippedReasons.length) {
+              stats.skipDetails.push({ title: q.title, id: q.id, reasons: skippedReasons });
+            }
           }
         }
       }
@@ -510,9 +612,28 @@ for (const c of DATA.collections) {
   }
 }
 
-await fs.writeFile(path.join(ROOT, 'testcases.json'), JSON.stringify(pack, null, 1), 'utf8');
+const insProblem = db.prepare('INSERT INTO problems(question_id, mode, signature, name, ret, params, skipped, reason) VALUES(?, ?, ?, ?, ?, ?, ?, ?)');
+const insCase = db.prepare('INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES(?, ?, ?, ?, ?, ?)');
+db.exec('BEGIN');
+try {
+  db.exec('DELETE FROM testcases; DELETE FROM problems;');
+  for (const [qid, p] of Object.entries(pack.problems)) {
+    insProblem.run(qid, p.mode, p.signature || null, p.name || null, p.ret || null, JSON.stringify(p.params || []), p.skipped || 0, p.reason || null);
+    (p.cases || []).forEach((c, i) => {
+      insCase.run(qid, i + 1, c.input ?? null, Array.isArray(c.args) ? JSON.stringify(c.args) : null, c.expected ?? null, c.expectedText ?? null);
+    });
+  }
+  db.exec('COMMIT');
+} catch (err) {
+  db.exec('ROLLBACK');
+  throw err;
+}
 
-console.log(`已生成 testcases.json：共 ${pack.total} 题`);
+const seedBytes = writeSeed(db, path.join(ROOT, 'db', 'seed.sql'));
+const caseCount = db.prepare('SELECT COUNT(*) AS n FROM testcases').get().n;
+db.close();
+
+console.log(`已更新数据库并导出 db/seed.sql（${(seedBytes / 1024 / 1024).toFixed(2)} MB，${caseCount} 个用例）`);
 console.log(`  函数模式 ${stats.func} 题 · ACM 模式 ${stats.acm} 题（其中签名降级 ${stats.downgraded.length} 题）`);
 console.log(`  跳过无期望输出的示例 ${stats.skippedExamples} 个`);
 if (stats.downgraded.length) {
@@ -525,5 +646,9 @@ if (VERBOSE) {
     console.log(`  ${s.title} | ${s.name}(${s.params.map(p => p.type + ' ' + p.name).join(', ')})`);
     console.log(`    args=${JSON.stringify(s.firstArgs)}`);
     console.log(`    expected=${s.firstExpected}`);
+  }
+  if (stats.skipDetails.length) {
+    console.log('\n部分示例被跳过：');
+    for (const s of stats.skipDetails) console.log(`  - ${s.title}：${s.reasons.join('；')}`);
   }
 }

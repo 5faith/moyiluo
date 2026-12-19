@@ -111,6 +111,12 @@ main{min-width:0;display:flex;flex-direction:column}
 .detail-top .navbtn{font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:10px}
 .detail-top .navbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
 .detail-top .navbtn:disabled{opacity:.4;cursor:not-allowed}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,470px);gap:18px;align-items:start}
+.detail-main{min-width:0}
+.detail-side{min-width:0}
+@media (max-width:1080px){
+  .detail-layout{grid-template-columns:1fr}
+}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:16px}
 .card h2{margin:0 0 14px;font-size:15px;letter-spacing:.04em;color:var(--brand);display:flex;align-items:center;gap:8px}
 .card h2::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--brand)}
@@ -383,24 +389,30 @@ function renderDetail(){
       <button class="navbtn" id="prev" ${idx <= 0 ? 'disabled' : ''}>上一题</button>
       <button class="navbtn" id="next" ${idx < 0 || idx >= list.length - 1 ? 'disabled' : ''}>下一题</button>
     </div>
-    <div class="card">
-      <h1 class="qtitle">${esc(q.title)}</h1>
-      <div class="meta">${chips.join('')}</div>
-      <div style="margin-top:14px" class="rich">${rich(q.description)}</div>
-      ${figs}
+    <div class="detail-layout">
+      <div class="detail-main">
+        <div class="card">
+          <h1 class="qtitle">${esc(q.title)}</h1>
+          <div class="meta">${chips.join('')}</div>
+          <div style="margin-top:14px" class="rich">${rich(q.description)}</div>
+          ${figs}
+        </div>
+        ${q.input || q.output ? `<div class="card"><h2>输入 / 输出</h2>
+          ${q.input ? `<div class="rich">${rich(q.input)}</div>` : ''}
+          ${q.output ? `<div class="rich" style="margin-top:12px">${rich(q.output)}</div>` : ''}
+        </div>` : ''}
+        ${examples ? `<div class="card"><h2>示例</h2>${examples}</div>` : ''}
+        ${q.review ? `<div class="card"><h2>题解思路</h2>
+           <button class="review-toggle" id="rt">展开题解 ▾</button>
+           <div class="review hide" id="rv"><div class="rich">${rich(q.review)}</div></div>
+         </div>` : ''}
+        ${q.sourceUrl ? `<div class="card"><h2>题目来源</h2><div class="rich"><p><a href="${esc(q.sourceUrl)}" target="_blank" rel="noreferrer">${esc(q.sourceUrl)}</a></p></div></div>` : ''}
+      </div>
+      <aside class="detail-side">
+        ${methodTextOf(q) ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(methodTextOf(q))}</code></div></div>` : ''}
+        ${judgeCardHtml(q)}
+      </aside>
     </div>
-    ${q.input || q.output ? `<div class="card"><h2>输入 / 输出</h2>
-      ${q.input ? `<div class="rich">${rich(q.input)}</div>` : ''}
-      ${q.output ? `<div class="rich" style="margin-top:12px">${rich(q.output)}</div>` : ''}
-    </div>` : ''}
-    ${examples ? `<div class="card"><h2>示例</h2>${examples}</div>` : ''}
-    ${judgeCardHtml(q)}
-    ${methodTextOf(q) ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(methodTextOf(q))}</code></div></div>` : ''}
-    ${q.review ? `<div class="card"><h2>题解思路</h2>
-       <button class="review-toggle" id="rt">展开题解 ▾</button>
-       <div class="review hide" id="rv"><div class="rich">${rich(q.review)}</div></div>
-     </div>` : ''}
-    ${q.sourceUrl ? `<div class="card"><h2>题目来源</h2><div class="rich"><p><a href="${esc(q.sourceUrl)}" target="_blank" rel="noreferrer">${esc(q.sourceUrl)}</a></p></div></div>` : ''}
   `;
   view.classList.remove('hide');
 

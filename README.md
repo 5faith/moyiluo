@@ -62,7 +62,7 @@ npm start
 ### 4. 开始刷题
 
 1. 左侧选择「应用题」或「原理题」，再选择题组与题目
-2. 阅读题目描述、示例与图解，底部「在线判题」卡片会显示当前判题模式
+2. 阅读题目描述、示例与图解，右侧「在线判题」卡片会显示当前判题模式
 3. 在编辑器中编写 Java 代码：
    - 函数模式：保留 `public class Solution`，只实现题目方法
    - 标准输入/输出模式：在 `public class Main` 的 `main` 中读写标准输入输出
@@ -156,12 +156,13 @@ npm run db:init
 | --- | --- |
 | `npm start` | 启动服务，缺少数据库时自动建库 |
 | `npm run db:init` | 从 `db/seed.sql` 重建数据库 |
-| `npm run db:sql` | 爬虫 JSON 导出为 `db/seed.sql` |
-| `npm run db:rebuild` | 生成用例 → 导出 SQL → 重建数据库 |
-| `npm run cases` | 重新生成判题用例 |
+| `npm run db:sql` | 把当前数据库导出为 `db/seed.sql` |
+| `npm run signatures` | 从 LeetCode 中文站抓取原理题 Java 方法签名 |
+| `npm run cases` | 由题库示例重新生成判题用例，并导出 `db/seed.sql` |
+| `npm run db:rebuild` | 同 `npm run cases` |
 | `npm run verify` | 校验函数模式调用壳 |
 
-重新爬取后，把新的 `moyiluo-187.json` 放到项目根目录，执行 `npm run db:rebuild`，完成后可删除 JSON 与 `testcases.json` 中间产物。
+原理题的方法签名来自 LeetCode 中文站，共 52 道已转为函数模式；树、链表、设计类以及返回 `List` 的题目暂按标准输入/输出判题。
 
 ## HTTP 接口
 
