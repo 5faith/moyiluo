@@ -118,6 +118,21 @@ main{min-width:0;display:flex;flex-direction:column}
 .detail-top .navbtn{font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:10px}
 .detail-top .navbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
 .detail-top .navbtn:disabled{opacity:.4;cursor:not-allowed}
+.detail-top .module-wrap{position:relative;min-width:0}
+.detail-top .module-btn{display:inline-flex;align-items:center;gap:6px;max-width:min(52vw,440px)}
+.detail-top .module-btn .m-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--brand);font-weight:600}
+.detail-top .module-menu{
+  position:absolute;top:calc(100% + 8px);left:0;z-index:6;min-width:280px;max-width:min(76vw,480px);
+  max-height:min(62vh,440px);overflow:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow);padding:6px;
+}
+.menu-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;text-align:left;color:var(--text-2);font-size:13.5px}
+.menu-item:hover{background:var(--panel-2);color:var(--text)}
+.menu-item.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.menu-item .no{width:20px;flex:none;font-size:11.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.menu-item.on .no{color:var(--brand)}
+.menu-item .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-item .sc{flex:none;font-size:11px;color:var(--text-3)}
 .detail-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
 .detail-main{min-width:0}
 .detail-main .rich p,.detail-main .rich li{max-width:860px}
@@ -222,8 +237,11 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
   .search input{font-size:16px; padding:9px 12px 9px 36px}
   .ghost{padding:8px 11px; flex:none}
   .detail-top{left:0; padding:8px 14px 10px}
-  .detail-top .inner{gap:8px; flex-wrap:nowrap}
+  .detail-top .inner{gap:8px; flex-wrap:wrap}
   .detail-top .back,.detail-top .navbtn{padding:6px 10px; font-size:12.5px; white-space:nowrap}
+  .detail-top .module-wrap{order:5;width:100%}
+  .detail-top .module-btn{width:100%;max-width:none;justify-content:flex-start}
+  .detail-top .module-menu{position:fixed;left:12px;right:12px;top:calc(var(--topbar-h,60px) + var(--detail-nav-h,100px));max-width:none;max-height:54vh}
   .card{padding:16px 14px; border-radius:12px; margin-bottom:12px}
   .qtitle{font-size:20px}
   .list-head h1{font-size:19px}
@@ -283,6 +301,33 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
 const state = { collection: 'applied', group: null, detail: null, query: '' };
 let OFFLINE = false;
 let SOLUTIONS = {};
+
+/* ---------- 记住上次浏览的题目 ---------- */
+const LAST_KEY = 'camp-last';
+function saveLast(){
+  try {
+    localStorage.setItem(LAST_KEY, JSON.stringify({
+      collection: state.collection,
+      group: state.group,
+      question: state.detail ? state.detail.q.id : null
+    }));
+  } catch (e) {}
+}
+
+function restoreLast(){
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch (e) { last = null; }
+  if (!last || !COLL[last.collection]) return false;
+  state.collection = last.collection;
+  const groups = COLL[state.collection].groups;
+  state.group = groups.some(g => g.id === last.group) ? last.group : groups[0].id;
+  if (!last.question) return false;
+  let exists = false;
+  DATA.collections.forEach(c => c.groups.forEach(g => g.questions.forEach(q => { if (q.id === last.question) exists = true; })));
+  if (!exists) return false;
+  openDetail(last.question);
+  return true;
+}
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -350,6 +395,7 @@ function renderTabs(){
     state.detail = null; state.query = ''; $('#q').value = '';
     setDrawer(false);
     render();
+    saveLast();
   });
 }
 
@@ -365,6 +411,7 @@ function renderGroups(){
     state.group = b.dataset.g; state.detail = null;
     setDrawer(false);
     render();
+    saveLast();
   });
 }
 
@@ -430,6 +477,7 @@ function openDetail(id){
   }
   state.detail = found;
   render();
+  saveLast();
   window.scrollTo({ top: 0 });
 }
 
@@ -543,6 +591,19 @@ function renderDetail(){
     <div class="detail-top">
       <div class="inner">
         <button class="back" id="back">← 返回列表</button>
+        <div class="module-wrap">
+          <button class="navbtn module-btn" id="moduleBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span>本模块：</span><span class="m-name">${esc(g.title)}</span><span>（${g.questions.length}）▾</span>
+          </button>
+          <div class="module-menu hide" id="moduleMenu" role="listbox" aria-label="本模块题目">
+            ${g.questions.map((qq, i) => `
+              <button class="menu-item ${qq.id === q.id ? 'on' : ''}" type="button" role="option" aria-selected="${qq.id === q.id}" data-q="${esc(qq.id)}">
+                <span class="no">${String(i + 1).padStart(2, '0')}</span>
+                <span class="tt">${esc(qq.title)}</span>
+                ${qq.score ? `<span class="sc">${qq.score} 分</span>` : ''}
+              </button>`).join('')}
+          </div>
+        </div>
         <span class="spacer"></span>
         <button class="navbtn" id="prev" ${idx <= 0 ? 'disabled' : ''}>上一题</button>
         <button class="navbtn" id="next" ${idx < 0 || idx >= flat.length - 1 ? 'disabled' : ''}>下一题</button>
@@ -579,9 +640,23 @@ function renderDetail(){
   syncDetailNav();
   loadSolutions(q.id);
 
-  $('#back').onclick = () => { state.detail = null; render(); };
+  $('#back').onclick = () => { state.detail = null; render(); saveLast(); };
   $('#prev').onclick = () => idx > 0 && openDetail(flat[idx - 1].q.id);
   $('#next').onclick = () => idx < flat.length - 1 && openDetail(flat[idx + 1].q.id);
+
+  // 本模块题目下拉
+  const moduleBtn = $('#moduleBtn');
+  const moduleMenu = $('#moduleMenu');
+  moduleBtn.onclick = e => {
+    e.stopPropagation();
+    const willOpen = moduleMenu.classList.contains('hide');
+    moduleMenu.classList.toggle('hide', !willOpen);
+    moduleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  };
+  moduleMenu.querySelectorAll('.menu-item').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    openDetail(b.dataset.q);
+  });
   const rt = $('#rt');
   if (rt) rt.onclick = () => {
     const rv = $('#rv');
@@ -907,9 +982,26 @@ document.addEventListener('keydown', e => {
   if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT')) return;
   if (e.key === 'Escape' && sidebarEl.classList.contains('open')){ setDrawer(false); return; }
   if (e.key === '/' && document.activeElement !== $('#q')){ e.preventDefault(); $('#q').focus(); }
-  if (e.key === 'Escape' && state.detail){ state.detail = null; render(); }
+  const openMenu = document.getElementById('moduleMenu');
+  if (e.key === 'Escape' && openMenu && !openMenu.classList.contains('hide')){
+    openMenu.classList.add('hide');
+    const mb = document.getElementById('moduleBtn');
+    if (mb) mb.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  if (e.key === 'Escape' && state.detail){ state.detail = null; render(); saveLast(); }
   if (e.key === 'ArrowLeft' && state.detail){ const p = $('#prev'); if (p && !p.disabled) p.click(); }
   if (e.key === 'ArrowRight' && state.detail){ const n = $('#next'); if (n && !n.disabled) n.click(); }
+});
+
+// 点击空白处收起「本模块」下拉
+document.addEventListener('click', e => {
+  const menu = document.getElementById('moduleMenu');
+  const btn = document.getElementById('moduleBtn');
+  if (!menu || !btn || menu.classList.contains('hide')) return;
+  if (e.target.closest('.module-wrap')) return;
+  menu.classList.add('hide');
+  btn.setAttribute('aria-expanded', 'false');
 });
 
 async function boot(){
@@ -921,8 +1013,7 @@ async function boot(){
     JUDGE_SIGS = embedded.signatures || {};
     SOLUTIONS = embedded.solutions || {};
     buildColl();
-    state.group = COLL.applied.groups[0].id;
-    render();
+    if (!restoreLast()) { state.group = COLL.applied.groups[0].id; render(); }
     return;
   }
   try {
@@ -933,8 +1024,7 @@ async function boot(){
     JUDGE_MODES = lib.modes || {};
     JUDGE_SIGS = lib.signatures || {};
     buildColl();
-    state.group = COLL.applied.groups[0].id;
-    render();
+    if (!restoreLast()) { state.group = COLL.applied.groups[0].id; render(); }
   } catch (err) {
     $('#listView').innerHTML = `<div class="empty">题库加载失败：${esc(err.message)}<br>请通过 <code>node server.mjs</code> 启动服务后访问 http://127.0.0.1:8787/</div>`;
   }
