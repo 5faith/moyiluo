@@ -146,8 +146,35 @@ main{min-width:0;display:flex;flex-direction:column}
 html[data-theme="dark"] .review{background:var(--panel-2)}
 .review .rich code{background:rgba(255,255,255,.08)}
 .sig{font-size:13px;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:9px;padding:10px 13px;overflow:auto;white-space:pre-wrap}
+.jhint{margin:10px 0 0;font-size:12px;color:var(--text-3)}
 .empty{padding:40px;text-align:center;color:var(--text-3);font-size:14px}
 .hide{display:none !important}
+
+/* ---------- judge ---------- */
+.jbar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.jbar .jmode{font-size:12px;color:var(--text-3);letter-spacing:.02em}
+.jbar .jspacer{flex:1}
+.jbtn{font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:10px}
+.jbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
+.jbtn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.jbtn.primary:hover:not(:disabled){color:#fff;filter:brightness(1.06)}
+.jbtn:disabled{opacity:.55;cursor:not-allowed}
+.editor{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg-soft)}
+.editor .ln{padding:12px 10px;text-align:right;color:var(--text-3);background:var(--panel-2);border-right:1px solid var(--line-soft);user-select:none;overflow:hidden;white-space:pre;min-width:46px}
+.editor .ln,.editor textarea{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.editor textarea{flex:1;min-height:280px;padding:12px 14px;border:0;outline:none;resize:vertical;background:transparent;color:var(--text);white-space:pre;overflow:auto;tab-size:4}
+.jstatus{margin-top:10px;padding:8px 12px;border-radius:9px;font-size:13px;background:var(--chip);color:var(--text-2)}
+.jstatus.ok{background:var(--brand-soft);color:var(--brand)}
+.jstatus.bad{background:var(--warn-bg);color:var(--warn)}
+.jcase{border:1px solid var(--line-soft);border-radius:10px;margin-top:10px;overflow:hidden}
+.jcase .h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel-2);font-size:12.5px;color:var(--text-2)}
+.jcase .dot{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex:none}
+.jcase.ok .dot{background:#16a34a}
+.jcase.bad .dot{background:#dc2626}
+.jcase .body{padding:10px 12px}
+.jcase .lbl{font-size:11px;letter-spacing:.06em;color:var(--text-3);margin:8px 0 4px}
+.jcase .lbl:first-child{margin-top:0}
+.jcase pre{margin:0;padding:9px 11px;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:8px;overflow:auto;white-space:pre;font-size:12px;line-height:1.55;max-height:240px}
 
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
@@ -364,7 +391,8 @@ function renderDetail(){
       ${q.output ? `<div class="rich" style="margin-top:12px">${rich(q.output)}</div>` : ''}
     </div>` : ''}
     ${examples ? `<div class="card"><h2>示例</h2>${examples}</div>` : ''}
-    ${q.method ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(q.method)}</code></div></div>` : ''}
+    ${q.method ? '' : judgeCardHtml()}
+    ${q.method ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(q.method)}</code></div><p class="jhint">在线判题（函数模式）将在下一阶段接入</p></div>` : ''}
     ${q.review ? `<div class="card"><h2>题解思路</h2>
        <button class="review-toggle" id="rt">展开题解 ▾</button>
        <div class="review hide" id="rv"><div class="rich">${rich(q.review)}</div></div>
@@ -387,6 +415,154 @@ function renderDetail(){
     b.textContent = '已复制';
     setTimeout(() => b.textContent = '复制输入', 1200);
   });
+  bindJudge(q);
+}
+
+/* ---------- judge ---------- */
+const API_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8787' : '';
+const JAVA_TPL = `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        // TODO: 在这里读取输入、计算并输出结果
+    }
+}
+`;
+const CASE_LABEL = {
+  accepted: '全部通过',
+  passed: '通过',
+  wrong_answer: '答案错误',
+  runtime_error: '运行错误',
+  timeout: '运行超时',
+  output_limit: '输出超限',
+  internal_error: '执行失败',
+  compile_error: '编译失败'
+};
+let judgeBusy = false;
+
+function judgeCardHtml(){
+  return `<div class="card" id="judgeCard">
+    <h2>在线判题 · Java</h2>
+    <div class="jbar">
+      <span class="jmode">标准输入 / 输出</span>
+      <span class="jspacer"></span>
+      <button class="jbtn" id="jReset">重置模板</button>
+      <button class="jbtn" id="jRun">运行示例</button>
+      <button class="jbtn primary" id="jSubmit">提交</button>
+    </div>
+    <div class="editor">
+      <div class="ln" id="jLn" aria-hidden="true"></div>
+      <textarea id="jCode" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Java 代码"></textarea>
+    </div>
+    <div class="jstatus hide" id="jStatus"></div>
+    <div id="jResults"></div>
+  </div>`;
+}
+
+function bindJudge(q){
+  const card = $('#judgeCard');
+  if (!card) return;
+  const codeEl = $('#jCode');
+  const ln = $('#jLn');
+  const statusEl = $('#jStatus');
+  const resultsEl = $('#jResults');
+  const runBtn = $('#jRun');
+  const submitBtn = $('#jSubmit');
+  const resetBtn = $('#jReset');
+  const key = 'camp-code:' + q.id;
+
+  codeEl.value = localStorage.getItem(key) || JAVA_TPL;
+
+  const syncLines = () => {
+    const n = codeEl.value.split('\n').length;
+    if (ln.dataset.n !== String(n)){
+      ln.dataset.n = String(n);
+      ln.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+    }
+    ln.scrollTop = codeEl.scrollTop;
+  };
+  const save = () => {
+    try { localStorage.setItem(key, codeEl.value); } catch {}
+  };
+
+  codeEl.oninput = () => { save(); syncLines(); };
+  codeEl.onscroll = () => { ln.scrollTop = codeEl.scrollTop; };
+  codeEl.onkeydown = e => {
+    if (e.key === 'Tab'){
+      e.preventDefault();
+      codeEl.setRangeText('    ', codeEl.selectionStart, codeEl.selectionEnd, 'end');
+      save();
+      syncLines();
+    }
+  };
+
+  resetBtn.onclick = () => {
+    if (!confirm('恢复初始模板会覆盖当前代码，确定继续？')) return;
+    codeEl.value = JAVA_TPL;
+    save();
+    syncLines();
+  };
+  runBtn.onclick = () => runJudge(q, codeEl.value, statusEl, resultsEl, [runBtn, submitBtn], 'run');
+  submitBtn.onclick = () => runJudge(q, codeEl.value, statusEl, resultsEl, [runBtn, submitBtn], 'submit');
+  syncLines();
+}
+
+function renderJudgeResult(data, statusEl, resultsEl){
+  if (data.status === 'compile_error'){
+    statusEl.className = 'jstatus bad';
+    statusEl.textContent = '编译失败';
+    resultsEl.innerHTML = `<div class="jcase bad">
+      <div class="h"><span class="dot"></span>javac 编译输出</div>
+      <div class="body"><pre>${esc(data.compileError || '')}</pre></div>
+    </div>`;
+    return;
+  }
+  const ok = data.status === 'accepted';
+  statusEl.className = 'jstatus ' + (ok ? 'ok' : 'bad');
+  statusEl.textContent = (CASE_LABEL[data.status] || data.status) +
+    ` · ${data.passed}/${data.total} 用例通过 · 总耗时 ${data.timeMs} ms`;
+  resultsEl.innerHTML = (data.cases || []).map(c => {
+    const passed = c.status === 'passed';
+    return `<div class="jcase ${passed ? 'ok' : 'bad'}">
+      <div class="h"><span class="dot"></span>用例 ${c.index} · ${passed ? '通过' : (c.label || c.status)} · ${c.timeMs} ms</div>
+      ${passed ? '' : `<div class="body">
+        <div class="lbl">输入</div><pre>${esc(c.input)}</pre>
+        <div class="lbl">期望输出</div><pre>${esc(c.expected)}</pre>
+        <div class="lbl">实际输出</div><pre>${esc(c.stdout || '（空）')}</pre>
+        ${c.stderr ? `<div class="lbl">错误输出</div><pre>${esc(c.stderr)}</pre>` : ''}
+      </div>`}
+    </div>`;
+  }).join('');
+}
+
+async function runJudge(q, code, statusEl, resultsEl, buttons, mode){
+  if (judgeBusy) return;
+  judgeBusy = true;
+  buttons.forEach(b => { b.disabled = true; });
+  resultsEl.innerHTML = '';
+  statusEl.className = 'jstatus';
+  statusEl.textContent = mode === 'submit' ? '正在评测…' : '正在运行示例…';
+  statusEl.classList.remove('hide');
+  try {
+    const res = await fetch(API_BASE + '/api/judge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ problemId: q.id, code, mode })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('请求失败（HTTP ' + res.status + '）'));
+    if (!state.detail || state.detail.q.id !== q.id) return;
+    renderJudgeResult(data, statusEl, resultsEl);
+  } catch (err) {
+    if (!state.detail || state.detail.q.id !== q.id) return;
+    statusEl.className = 'jstatus bad';
+    statusEl.innerHTML = esc(err.message) +
+      '<br><span style="font-size:12px">请确认判题服务已启动：在项目目录运行 <code>node server.mjs</code> 后访问 http://127.0.0.1:8787/</span>';
+  } finally {
+    judgeBusy = false;
+    buttons.forEach(b => { b.disabled = false; });
+  }
 }
 
 /* ---------- render ---------- */
@@ -428,6 +604,8 @@ $('#q').oninput = e => {
   }, 120);
 };
 document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT')) return;
   if (e.key === '/' && document.activeElement !== $('#q')){ e.preventDefault(); $('#q').focus(); }
   if (e.key === 'Escape' && state.detail){ state.detail = null; render(); }
   if (e.key === 'ArrowLeft' && state.detail){ const p = $('#prev'); if (p && !p.disabled) p.click(); }
