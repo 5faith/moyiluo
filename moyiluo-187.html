@@ -391,8 +391,8 @@ function renderDetail(){
       ${q.output ? `<div class="rich" style="margin-top:12px">${rich(q.output)}</div>` : ''}
     </div>` : ''}
     ${examples ? `<div class="card"><h2>示例</h2>${examples}</div>` : ''}
-    ${q.method ? '' : judgeCardHtml()}
-    ${q.method ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(q.method)}</code></div><p class="jhint">在线判题（函数模式）将在下一阶段接入</p></div>` : ''}
+    ${judgeCardHtml(q)}
+    ${q.method ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(q.method)}</code></div></div>` : ''}
     ${q.review ? `<div class="card"><h2>题解思路</h2>
        <button class="review-toggle" id="rt">展开题解 ▾</button>
        <div class="review hide" id="rv"><div class="rich">${rich(q.review)}</div></div>
@@ -420,6 +420,7 @@ function renderDetail(){
 
 /* ---------- judge ---------- */
 const API_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8787' : '';
+const JUDGE_MODES = window.JUDGE_MODES || {};
 const JAVA_TPL = `import java.util.*;
 
 public class Main {
@@ -441,16 +442,97 @@ const CASE_LABEL = {
 };
 let judgeBusy = false;
 
-function judgeCardHtml(){
+// 直接以 file:// 打开页面时，从本地服务补齐判题模式
+if (!window.JUDGE_MODES){
+  fetch(API_BASE + '/api/modes').then(r => r.json()).then(m => {
+    Object.assign(JUDGE_MODES, m || {});
+    if (state.detail) renderDetail();
+  }).catch(() => {});
+}
+
+function parseMethodSig(method){
+  const m = /^\s*([A-Za-z_$][\w$]*)\s*\((.*)\)\s*->\s*(.+?)\s*$/.exec(method || '');
+  if (!m) return null;
+  const parts = [];
+  let depth = 0, buf = '';
+  for (const ch of m[2]){
+    if (ch === '[') depth++;
+    if (ch === ']') depth--;
+    if (ch === ',' && depth === 0){ parts.push(buf); buf = ''; }
+    else buf += ch;
+  }
+  if (buf.trim()) parts.push(buf);
+  const params = [];
+  for (const p of parts){
+    const i = p.indexOf(':');
+    if (i < 0) return null;
+    const name = p.slice(0, i).trim();
+    const type = p.slice(i + 1).trim();
+    if (!name || !type) return null;
+    params.push({ name, type });
+  }
+  return { name: m[1], params, ret: m[3].trim() };
+}
+
+function javaTypeName(t){
+  if (!t) return null;
+  if (t === 'string') return 'String';
+  if (t === 'boolean') return 'boolean';
+  if (t === 'int' || t === 'long' || t === 'double') return t;
+  if (t.endsWith('[]')){
+    const inner = javaTypeName(t.slice(0, -2));
+    return inner ? inner + '[]' : null;
+  }
+  return null;
+}
+
+function defaultReturn(t){
+  if (t === 'int') return 'return 0;';
+  if (t === 'long') return 'return 0L;';
+  if (t === 'double') return 'return 0.0;';
+  if (t === 'boolean') return 'return false;';
+  if (t === 'string') return 'return "";';
+  return 'return null;';
+}
+
+function judgeModeOf(q){
+  const known = JUDGE_MODES[q.id];
+  if (known) return known;
+  if (!q.method) return 'acm';
+  const sig = parseMethodSig(q.method);
+  return sig && javaTypeName(sig.ret) && sig.params.every(p => javaTypeName(p.type)) ? 'func' : 'acm';
+}
+
+function javaTemplate(q, mode){
+  if (mode !== 'func') return JAVA_TPL;
+  const sig = parseMethodSig(q.method);
+  if (!sig) return JAVA_TPL;
+  const params = sig.params.map(p => javaTypeName(p.type) + ' ' + p.name).join(', ');
+  return `public class Solution {
+    public ${javaTypeName(sig.ret)} ${sig.name}(${params}) {
+        // TODO: 在这里实现
+        ${defaultReturn(sig.ret)}
+    }
+}
+`;
+}
+
+function judgeCardHtml(q){
+  const mode = judgeModeOf(q);
+  const modeText = mode === 'func' ? '函数模式 · 只需实现 Solution 方法' : '标准输入 / 输出';
+  const hint = mode === 'func'
+    ? '实现下方方法并返回结果即可，无需读取输入或打印输出。'
+    : (q.method ? '该题暂以标准输入 / 输出方式判题，函数签名仅供参考。' : '编写 Main 类，从标准输入读取数据并输出答案。');
   return `<div class="card" id="judgeCard">
     <h2>在线判题 · Java</h2>
     <div class="jbar">
-      <span class="jmode">标准输入 / 输出</span>
+      <span class="jmode">${esc(modeText)}</span>
       <span class="jspacer"></span>
       <button class="jbtn" id="jReset">重置模板</button>
       <button class="jbtn" id="jRun">运行示例</button>
       <button class="jbtn primary" id="jSubmit">提交</button>
     </div>
+    <p class="jhint">${esc(hint)}</p>
     <div class="editor">
       <div class="ln" id="jLn" aria-hidden="true"></div>
       <textarea id="jCode" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Java 代码"></textarea>
@@ -470,9 +552,11 @@ function bindJudge(q){
   const runBtn = $('#jRun');
   const submitBtn = $('#jSubmit');
   const resetBtn = $('#jReset');
-  const key = 'camp-code:' + q.id;
+  const mode = judgeModeOf(q);
+  const tpl = javaTemplate(q, mode);
+  const key = 'camp-code:' + q.id + ':' + mode;
 
-  codeEl.value = localStorage.getItem(key) || JAVA_TPL;
+  codeEl.value = localStorage.getItem(key) || tpl;
 
   const syncLines = () => {
     const n = codeEl.value.split('\n').length;
@@ -499,7 +583,7 @@ function bindJudge(q){
 
   resetBtn.onclick = () => {
     if (!confirm('恢复初始模板会覆盖当前代码，确定继续？')) return;
-    codeEl.value = JAVA_TPL;
+    codeEl.value = tpl;
     save();
     syncLines();
   };
@@ -521,7 +605,8 @@ function renderJudgeResult(data, statusEl, resultsEl){
   const ok = data.status === 'accepted';
   statusEl.className = 'jstatus ' + (ok ? 'ok' : 'bad');
   statusEl.textContent = (CASE_LABEL[data.status] || data.status) +
-    ` · ${data.passed}/${data.total} 用例通过 · 总耗时 ${data.timeMs} ms`;
+    ` · ${data.passed}/${data.total} 用例通过 · 总耗时 ${data.timeMs} ms` +
+    (data.skipped ? ` · 跳过 ${data.skipped} 个无期望输出示例` : '');
   resultsEl.innerHTML = (data.cases || []).map(c => {
     const passed = c.status === 'passed';
     return `<div class="jcase ${passed ? 'ok' : 'bad'}">
