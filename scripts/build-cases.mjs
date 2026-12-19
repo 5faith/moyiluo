@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED_TYPES } from '../lib/harness.mjs';
+import { parseMethodString, parseJavaStarter, formatSignature } from '../lib/signature.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VERBOSE = process.argv.includes('--verbose');
@@ -10,34 +11,12 @@ const VERBOSE = process.argv.includes('--verbose');
 const DATA = JSON.parse(await fs.readFile(path.join(ROOT, 'moyiluo-187.json'), 'utf8'));
 const INT_RE = /^-?\d+$/;
 
-/* ---------- 函数签名 ---------- */
+/* ---------- 函数签名（method 优先，其次 starterCode） ---------- */
 
-function parseSignature(method) {
-  const m = /^\s*([A-Za-z_$][\w$]*)\s*\((.*)\)\s*->\s*(.+?)\s*$/.exec(method || '');
-  if (!m) return null;
-  const [, name, rawParams, ret] = m;
-  const parts = [];
-  let depth = 0;
-  let buf = '';
-  for (const ch of rawParams) {
-    if (ch === '[') depth++;
-    if (ch === ']') depth--;
-    if (ch === ',' && depth === 0) {
-      parts.push(buf);
-      buf = '';
-    } else buf += ch;
-  }
-  if (buf.trim()) parts.push(buf);
-  const params = [];
-  for (const p of parts) {
-    const idx = p.indexOf(':');
-    if (idx < 0) return null;
-    const pname = p.slice(0, idx).trim();
-    const ptype = p.slice(idx + 1).trim();
-    if (!pname || !ptype) return null;
-    params.push({ name: pname, type: ptype });
-  }
-  return { name, params, ret: ret.trim() };
+function signatureOf(q) {
+  if (q.method) return parseMethodString(q.method);
+  if (q.starterCode) return parseJavaStarter(q.starterCode);
+  return null;
 }
 
 /* ---------- 极简 JSON 解析（保留数字原始文本，避免 long 精度丢失） ---------- */
@@ -487,10 +466,10 @@ for (const c of DATA.collections) {
       }
       const acmCases = usable.map(e => ({ input: e.input, expected: String(e.expectedOutput).replace(/\r/g, '').trim() }));
 
-      const sig = q.method ? parseSignature(q.method) : null;
+      const sig = signatureOf(q);
       let typeOk = !!sig && SUPPORTED_TYPES.has(sig.ret) && sig.params.every(p => SUPPORTED_TYPES.has(p.type));
       let entry = null;
-      let reason = '';
+      let reason = q.starterCode && !sig ? '无法从 starterCode 解析出受支持的方法签名' : '';
 
       if (sig && !typeOk) reason = '签名包含暂不支持的 Java 类型';
       if (typeOk) {
@@ -510,7 +489,7 @@ for (const c of DATA.collections) {
               if (expected == null) throw new Error(`示例 ${i + 1} 期望输出无法解析：${JSON.stringify(String(e.expectedOutput).slice(0, 40))}`);
               cases.push({ index: i + 1, input: e.input.replace(/\r/g, '').trim(), args, expected, expectedText: String(e.expectedOutput).replace(/\r/g, '').trim() });
             }
-            entry = { mode: 'func', name: sig.name, params: sig.params, ret: sig.ret, cases, skipped: examples.length - usable.length };
+            entry = { mode: 'func', signature: formatSignature(sig), name: sig.name, params: sig.params, ret: sig.ret, cases, skipped: examples.length - usable.length };
           } catch (err) {
             reason = err.message;
           }

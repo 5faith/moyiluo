@@ -392,7 +392,7 @@ function renderDetail(){
     </div>` : ''}
     ${examples ? `<div class="card"><h2>示例</h2>${examples}</div>` : ''}
     ${judgeCardHtml(q)}
-    ${q.method ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(q.method)}</code></div></div>` : ''}
+    ${methodTextOf(q) ? `<div class="card"><h2>函数签名</h2><div class="sig"><code>${esc(methodTextOf(q))}</code></div></div>` : ''}
     ${q.review ? `<div class="card"><h2>题解思路</h2>
        <button class="review-toggle" id="rt">展开题解 ▾</button>
        <div class="review hide" id="rv"><div class="rich">${rich(q.review)}</div></div>
@@ -421,6 +421,7 @@ function renderDetail(){
 /* ---------- judge ---------- */
 const API_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8787' : '';
 const JUDGE_MODES = window.JUDGE_MODES || {};
+const JUDGE_SIGS = window.JUDGE_SIGS || {};
 const JAVA_TPL = `import java.util.*;
 
 public class Main {
@@ -442,12 +443,20 @@ const CASE_LABEL = {
 };
 let judgeBusy = false;
 
-// 直接以 file:// 打开页面时，从本地服务补齐判题模式
+// 直接以 file:// 打开页面时，从本地服务补齐判题模式与函数签名
 if (!window.JUDGE_MODES){
-  fetch(API_BASE + '/api/modes').then(r => r.json()).then(m => {
-    Object.assign(JUDGE_MODES, m || {});
+  Promise.all([
+    fetch(API_BASE + '/api/modes').then(r => r.json()).catch(() => ({})),
+    fetch(API_BASE + '/api/signatures').then(r => r.json()).catch(() => ({}))
+  ]).then(([modes, sigs]) => {
+    Object.assign(JUDGE_MODES, modes || {});
+    Object.assign(JUDGE_SIGS, sigs || {});
     if (state.detail) renderDetail();
-  }).catch(() => {});
+  });
+}
+
+function methodTextOf(q){
+  return JUDGE_SIGS[q.id] || q.method || '';
 }
 
 function parseMethodSig(method){
@@ -498,14 +507,15 @@ function defaultReturn(t){
 function judgeModeOf(q){
   const known = JUDGE_MODES[q.id];
   if (known) return known;
-  if (!q.method) return 'acm';
-  const sig = parseMethodSig(q.method);
+  const method = methodTextOf(q);
+  if (!method) return 'acm';
+  const sig = parseMethodSig(method);
   return sig && javaTypeName(sig.ret) && sig.params.every(p => javaTypeName(p.type)) ? 'func' : 'acm';
 }
 
 function javaTemplate(q, mode){
   if (mode !== 'func') return JAVA_TPL;
-  const sig = parseMethodSig(q.method);
+  const sig = parseMethodSig(methodTextOf(q));
   if (!sig) return JAVA_TPL;
   const params = sig.params.map(p => javaTypeName(p.type) + ' ' + p.name).join(', ');
   return `public class Solution {
@@ -522,7 +532,7 @@ function judgeCardHtml(q){
   const modeText = mode === 'func' ? '函数模式 · 只需实现 Solution 方法' : '标准输入 / 输出';
   const hint = mode === 'func'
     ? '实现下方方法并返回结果即可，无需读取输入或打印输出。'
-    : (q.method ? '该题暂以标准输入 / 输出方式判题，函数签名仅供参考。' : '编写 Main 类，从标准输入读取数据并输出答案。');
+    : (methodTextOf(q) ? '该题暂以标准输入 / 输出方式判题，函数签名仅供参考。' : '编写 Main 类，从标准输入读取数据并输出答案。');
   return `<div class="card" id="judgeCard">
     <h2>在线判题 · Java</h2>
     <div class="jbar">

@@ -37,14 +37,16 @@ try {
   PACK = JSON.parse(await fs.readFile(path.join(ROOT, 'testcases.json'), 'utf8'));
 } catch {}
 const MODES = {};
-for (const [id, p] of Object.entries(PACK.problems || {})) MODES[id] = p.mode;
+const SIGS = {};
+for (const [id, p] of Object.entries(PACK.problems || {})) {
+  MODES[id] = p.mode;
+  if (p.signature) SIGS[id] = p.signature;
+}
 
-// 把判题模式注入页面，前端据此选择函数模板或 ACM 模板
+// 把判题模式与函数签名注入页面，前端据此选择函数模板或 ACM 模板
 const PAGE_HTML = await fs.readFile(PAGE_FILE, 'utf8');
-const PAGE = Buffer.from(
-  PAGE_HTML.replace('<script>', `<script>window.JUDGE_MODES=${JSON.stringify(MODES)};</script>\n<script>`),
-  'utf8'
-);
+const INJECT = `<script>window.JUDGE_MODES=${JSON.stringify(MODES)};window.JUDGE_SIGS=${JSON.stringify(SIGS)};</script>\n`;
+const PAGE = Buffer.from(PAGE_HTML.replace('<script>', INJECT + '<script>'), 'utf8');
 
 /* ---------- 输出比较 ---------- */
 
@@ -442,6 +444,11 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'GET' && url.pathname === '/api/modes') {
       sendJson(res, 200, MODES);
+      return;
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/signatures') {
+      sendJson(res, 200, SIGS);
       return;
     }
 
