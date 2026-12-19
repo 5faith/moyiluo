@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node server.mjs",
     "db:init": "node scripts/init-db.mjs",
-    "db:rebuild": "node scripts/build-cases.mjs && node scripts/init-db.mjs",
+    "db:sql": "node scripts/json-to-sql.mjs",
+    "db:rebuild": "node scripts/build-cases.mjs && node scripts/json-to-sql.mjs && node scripts/init-db.mjs",
     "cases": "node scripts/build-cases.mjs",
     "verify": "node scripts/verify-harness.mjs"
   }

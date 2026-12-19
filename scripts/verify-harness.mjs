@@ -3,11 +3,18 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { genHarness, javaType } from '../lib/harness.mjs';
+import { openDatabase } from '../db/init.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PACK = JSON.parse(await fs.readFile(path.join(ROOT, 'testcases.json'), 'utf8'));
+const db = openDatabase();
+const stmtCases = db.prepare('SELECT * FROM testcases WHERE question_id = ? ORDER BY idx');
+const problems = db.prepare("SELECT * FROM problems WHERE mode = 'func'").all().map(r => ({
+  id: r.question_id,
+  name: r.name,
+  ret: r.ret,
+  params: JSON.parse(r.params || '[]'),
+  cases: stmtCases.all(r.question_id).map(c => ({ args: c.args ? JSON.parse(c.args) : [] }))
+}));
 
 function defaultReturn(type) {
   if (type === 'int') return '0';
@@ -40,9 +47,9 @@ function run(cmd, args, cwd, timeoutMs) {
   });
 }
 
-const problems = Object.entries(PACK.problems).filter(([, p]) => p.mode === 'func');
 let failed = 0;
-for (const [id, p] of problems) {
+for (const p of problems) {
+  const id = p.id;
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'moyiluo-verify-'));
   try {
     await fs.writeFile(path.join(dir, 'Solution.java'), stubSolution(p), 'utf8');

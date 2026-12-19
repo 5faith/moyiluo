@@ -9,6 +9,7 @@ export const DEFAULT_DB = path.join(ROOT, 'data', 'app.db');
 const DATA_FILE = path.join(ROOT, 'moyiluo-187.json');
 const PACK_FILE = path.join(ROOT, 'testcases.json');
 const SCHEMA_FILE = path.join(ROOT, 'db', 'schema.sql');
+const SEED_FILE = path.join(ROOT, 'db', 'seed.sql');
 
 function readJson(file, fallback = null) {
   try {
@@ -79,10 +80,25 @@ function importRows(db, data, pack) {
 
 export function initDatabase(dbPath = DEFAULT_DB) {
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
-  const data = readJson(DATA_FILE);
-  const pack = readJson(PACK_FILE, { problems: {} });
   const db = new DatabaseSync(dbPath);
   db.exec(fs.readFileSync(SCHEMA_FILE, 'utf8'));
+
+  // 优先从 SQL 种子库导入；没有种子时退回 json
+  if (fs.existsSync(SEED_FILE)) {
+    try {
+      db.exec(fs.readFileSync(SEED_FILE, 'utf8'));
+    } catch (err) {
+      try { db.exec('ROLLBACK'); } catch {}
+      db.close();
+      throw err;
+    }
+    const questionCount = db.prepare('SELECT COUNT(*) AS n FROM questions').get().n;
+    const caseCount = db.prepare('SELECT COUNT(*) AS n FROM testcases').get().n;
+    return { db, questionCount, caseCount };
+  }
+
+  const data = readJson(DATA_FILE);
+  const pack = readJson(PACK_FILE, { problems: {} });
   db.exec('BEGIN');
   try {
     const counts = importRows(db, data, pack);

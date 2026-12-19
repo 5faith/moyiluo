@@ -3,3 +3,7 @@ data/*.db-journal
 data/*.db-wal
 data/*.db-shm
 .screenshots/
+
+# 爬虫中间产物：入库后由 db/seed.sql 固化
+moyiluo-187.json
+testcases.json
