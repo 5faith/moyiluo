@@ -8,8 +8,8 @@ import { openDatabase } from '../db/init.mjs';
 import { writeSeed } from '../db/dump.mjs';
 
 const API = process.env.JUDGE_API || 'http://127.0.0.1:8787/api/judge';
-const REVIEW_SECTIONS = ['问题抽象', '思路一', '思路二', '正确性说明', '复杂度对比', '边界与易错点', '机试建议'];
-const REQUIRED_KEYS = ['optimal', 'exam'];
+const REVIEW_SECTIONS = ['问题抽象', '思路一', '思路二', '思路三', '正确性说明', '复杂度对比', '边界与易错点', '机试建议'];
+const REQUIRED_KEYS = ['optimal', 'exam', 'general'];
 
 function readEntries(files) {
   const entries = [];
@@ -59,7 +59,7 @@ async function verifyEntry(entry, verbose) {
 function checkEntry(entry) {
   const problems = [];
   const solutions = entry.solutions || [];
-  if (solutions.length !== 2) problems.push(`解法必须正好 2 个（最优解 + 机试好记解），当前 ${solutions.length} 个`);
+  if (solutions.length !== 3) problems.push(`解法必须正好 3 个（最优解 + 机试好记解 + 通用解），当前 ${solutions.length} 个`);
   const keys = new Set(solutions.map(s => s.key));
   for (const k of REQUIRED_KEYS) {
     if (!keys.has(k)) problems.push(`缺少解法 ${k}`);
