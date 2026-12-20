@@ -3239,7 +3239,7 @@ public class Solution {
 5. 重复区间、被完全包含的区间要能被正确吞掉，合并时右端点要取 max。
 
 机试建议
-优先写思路二：排序 → 合并 → 每段除法取整，一个模板加一个除法，出错概率最低，注意先处理 l == r 补 1。若想省内存或输入已有序，再换思路一的 reach 指针，但要把 l > reach 与 l ≤ reach 两种情形分开写。无论哪版，先把 span = 2L * R 写成 long。');
+优先写思路二：排序 → 合并 → 每段除法取整，一个模板加一个除法，出错概率最低，注意先处理 l == r 补 1。若想省内存或输入已有序，再换思路一的 reach 指针，但要把 l > reach 与 l ≤ reach 两种情形分开写。无论哪版，都把 span = 2R 用 long 计算（写成 2 * (long) R 或 2L），否则 int 会溢出成负数。');
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('hwod-20261211-11', 'mock', 'paper-02', 2, 'Agent 推理服务器空闲监控', '[]', 100, '基础', '1 秒', '256 MiB', '一星', '集群共有 `n` 台推理服务器与 `m` 个连续时间片（下标 `0` 到 `m - 1`）。二维矩阵 `loads[i][t]` 记录第 `i` 台服务器在时刻 `t` 的并发负载：值为 `0` 表示处于**空闲**状态，任意大于 `0` 的值表示处于**忙碌**状态。
 
 现有 `q` 次查询请求 `queries`，每次询问为 `[t, k]`，要求统计截至时刻 `t`（包含 `t` 本身），从时刻 `t` 往回数已经**连续**保持空闲状态不少于 `k` 个时间片（即从时刻 `t - k + 1` 到时刻 `t` 负载全部为 `0`）的服务器共有多少台（若 `k > t + 1`，显然没有任何服务器满足条件，该次结果为 `0`）。
@@ -18635,7 +18635,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
     }
 }
 ', 1, '2026-12-20 14:09:41');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-inorder', 'optimal', '最优解 · Morris 线索化遍历', '借左子树最右节点的空右指针做临时回程线索，遍历后还原，时间 O(n)、额外空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-inorder', 'optimal', '最优解 · Morris 线索化遍历', '借左子树最右节点的空右指针做临时回程线索，遍历后还原，时间 O(n)、额外空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
         List<Integer> result = new ArrayList<>();
         TreeNode curr = root;
@@ -18659,7 +18661,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return result;
     }
 }', 1, '2026-12-20 14:09:05');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-inorder', 'exam', '机试好记解 · 递归中序', '按左、根、右的定义三行递归，树高仅 100 不必担心爆栈；时间 O(n)、空间 O(h)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-inorder', 'exam', '机试好记解 · 递归中序', '按左、根、右的定义三行递归，树高仅 100 不必担心爆栈；时间 O(n)、空间 O(h)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
         List<Integer> result = new ArrayList<>();
         dfs(root, result);
@@ -18707,7 +18711,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return candidate;
     }
 }', 1, '2026-12-20 14:16:18');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-majority', 'exam', '机试好记解 · 排序取中位', '排序后超过一半的元素必占据下标 n/2，直接返回它，两行代码，时间 O(n log n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-majority', 'exam', '机试好记解 · 排序取中位', '排序后超过一半的元素必占据下标 n/2，直接返回它，两行代码，时间 O(n log n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int majorityElement(int[] nums) {
         Arrays.sort(nums);
         return nums[nums.length / 2];
@@ -18753,7 +18759,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return root;
     }
 }', 1, '2026-12-20 14:09:08');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-mirror-tree', 'exam', '机试好记解 · 队列逐点交换', 'BFS 出队即交换左右孩子并把非空孩子入队，不依赖调用栈，时间 O(n)、空间 O(w)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-mirror-tree', 'exam', '机试好记解 · 队列逐点交换', 'BFS 出队即交换左右孩子并把非空孩子入队，不依赖调用栈，时间 O(n)、空间 O(w)。', 'java', 'import java.util.*;
+
+class Solution {
     public TreeNode invertTree(TreeNode root) {
         if (root == null) return null;
         Deque<TreeNode> queue = new ArrayDeque<>();
@@ -18868,7 +18876,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return memo[k];
     }
 }', 1, '2026-12-20 14:16:01');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-triangle', 'optimal', '最优解 · 逐行递推', '整行先填 1，再按帕斯卡恒等式改写中间元素，已达输出规模下界。时间 O(n^2)，空间 O(n^2)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-triangle', 'optimal', '最优解 · 逐行递推', '整行先填 1，再按帕斯卡恒等式改写中间元素，已达输出规模下界。时间 O(n^2)，空间 O(n^2)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> generate(int n) {
         List<List<Integer>> triangle = new ArrayList<>();
         for (int r = 0; r < n; r++) {
@@ -18885,7 +18895,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return triangle;
     }
 }', 1, '2026-12-20 14:16:02');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-triangle', 'exam', '机试好记解 · 组合数逐项递推', '用 C(r,c+1) = C(r,c) × (r-c) / (c+1) 在同一行内滚动乘除，不依赖上一行。时间 O(n^2)，额外空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-triangle', 'exam', '机试好记解 · 组合数逐项递推', '用 C(r,c+1) = C(r,c) × (r-c) / (c+1) 在同一行内滚动乘除，不依赖上一行。时间 O(n^2)，额外空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> generate(int n) {
         List<List<Integer>> triangle = new ArrayList<>();
         for (int r = 0; r < n; r++) {
@@ -18900,7 +18912,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return triangle;
     }
 }', 1, '2026-12-20 14:16:02');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-two-sum', 'optimal', '最优解 · 哈希表一遍扫描', '边扫边存「值 → 下标」，先查补数再插入当前值，时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-two-sum', 'optimal', '最优解 · 哈希表一遍扫描', '边扫边存「值 → 下标」，先查补数再插入当前值，时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] twoSum(int[] nums, int target) {
         Map<Integer, Integer> seen = new HashMap<>();
         for (int j = 0; j < nums.length; j++) {
@@ -18947,7 +18961,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans;
     }
 }', 1, '2026-12-20 14:16:17');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-unique-reading', 'exam', '机试好记解 · 哈希表计数', '用 HashMap 数每个值出现几次，再找计数为奇数的那个，时间 O(n)，空间 O(n)，最直白不易错。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('beginner:algorithm-unique-reading', 'exam', '机试好记解 · 哈希表计数', '用 HashMap 数每个值出现几次，再找计数为奇数的那个，时间 O(n)，空间 O(n)，最直白不易错。', 'java', 'import java.util.*;
+
+class Solution {
     public int singleNumber(int[] nums) {
         Map<Integer, Integer> counts = new HashMap<>();
         for (int x : nums) {
@@ -19031,7 +19047,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:45:20');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163231187', 'exam', '机试好记解 · 奇偶分组后各自排序', '把偶数、奇数分到两个 n/2 数组各自 Arrays.sort，再按下标 2i、2i+1 交替写回，纯套路不依赖值域；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163231187', 'exam', '机试好记解 · 奇偶分组后各自排序', '把偶数、奇数分到两个 n/2 数组各自 Arrays.sort，再按下标 2i、2i+1 交替写回，纯套路不依赖值域；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] sortArr(int[] nums) {
         int n = nums.length;
         int[] evens = new int[n / 2];
@@ -19134,7 +19152,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return v;
     }
 }', 1, '2026-12-20 13:45:02');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163321674', 'optimal', '最优解 · 时间坐标离散化 + 线段树', '事件时间排序成坐标轴，迭代线段树支持点更新与区间最大值查询，按到达顺序边插边查；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163321674', 'optimal', '最优解 · 时间坐标离散化 + 线段树', '事件时间排序成坐标轴，迭代线段树支持点更新与区间最大值查询，按到达顺序边插边查；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] getRealTimeMaxValue(int[][] data, int interval) {
         int n = data.length;
         long[] times = new long[n];
@@ -19261,7 +19281,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 13:45:03');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163437751', 'optimal', '最优解 · 前后缀贪心 + 枚举爆发段', '用双指针贪心求前缀、后缀只用普通段的最少段数，再滑动枚举长度恰为 w 的爆发段拼接两侧；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163437751', 'optimal', '最优解 · 前后缀贪心 + 枚举爆发段', '用双指针贪心求前缀、后缀只用普通段的最少段数，再滑动枚举长度恰为 w 的爆发段拼接两侧；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int minimumSkillSegments(int k, int m, int w, int[] cooldowns) {
         int n = cooldowns.length;
         int INF = Integer.MAX_VALUE / 2;
@@ -19683,7 +19705,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return sb.toString();
     }
 }', 1, '2026-12-20 13:45:23');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163531094', 'exam', '机试好记解 · TreeSet 去重排序后切段', 'TreeSet 自动去重升序，转成列表后按相邻字母相差 1 切段压缩，不用推 26 的下标运算，好写不易错；时间 O(n log n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163531094', 'exam', '机试好记解 · TreeSet 去重排序后切段', 'TreeSet 自动去重升序，转成列表后按相邻字母相差 1 切段压缩，不用推 26 的下标运算，好写不易错；时间 O(n log n)。', 'java', 'import java.util.*;
+
+class Solution {
     public String mergeStations(int n, String stations) {
         TreeSet<Character> set = new TreeSet<>();
         for (String p : stations.trim().split("\\s+")) {
@@ -19869,7 +19893,9 @@ public class Solution {
     }
 }
 ', 1, '2026-12-20 13:45:45');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163624850', 'optimal', '最优解 · 状态编码加周期跳跃', '16 位整数编码，用首次出现时刻表发现环并按周期取模跳过剩余步数；时间 O(16*min(steps,65536))，空间 O(65536)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163624850', 'optimal', '最优解 · 状态编码加周期跳跃', '16 位整数编码，用首次出现时刻表发现环并按周期取模跳过剩余步数；时间 O(16*min(steps,65536))，空间 O(65536)。', 'java', 'import java.util.*;
+
+class Solution {
     public String lightStripTransform(String colors, int steps) {
         int state = 0;
         for (int i = 0; i < 16; i++) if (colors.charAt(i) == ''G'') state |= 1 << i;
@@ -19919,7 +19945,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return sb.toString();
     }
 }', 1, '2026-12-20 13:45:07');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163625351', 'optimal', '最优解 · 按衰减降序 + 一维 0-1 DP', '交换论证证明最优方案按衰减降序紧挨着加工，再用 dp[j] 表示选 j 份的最大收益倒序转移；时间 O(count log count + count·M)，空间 O(count+M)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163625351', 'optimal', '最优解 · 按衰减降序 + 一维 0-1 DP', '交换论证证明最优方案按衰减降序紧挨着加工，再用 dp[j] 表示选 j 份的最大收益倒序转移；时间 O(count log count + count·M)，空间 O(count+M)。', 'java', 'import java.util.*;
+
+class Solution {
     public long maximumMushroomValue(int count, int total, long[] values, long[] decays) {
         Integer[] order = new Integer[count];
         for (int i = 0; i < count; i++) order[i] = i;
@@ -19945,7 +19973,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best;
     }
 }', 1, '2026-12-20 13:53:32');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163625351', 'exam', '机试好记解 · 枚举子集当场计价', 'count ≤ 15，直接枚举 2^count 个子集，按衰减降序逐份计价并淘汰非正收益与超时项；时间 O(2^count·count)，空间 O(count)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163625351', 'exam', '机试好记解 · 枚举子集当场计价', 'count ≤ 15，直接枚举 2^count 个子集，按衰减降序逐份计价并淘汰非正收益与超时项；时间 O(2^count·count)，空间 O(count)。', 'java', 'import java.util.*;
+
+class Solution {
     public long maximumMushroomValue(int count, int total, long[] values, long[] decays) {
         Integer[] order = new Integer[count];
         for (int i = 0; i < count; i++) order[i] = i;
@@ -19973,7 +20003,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best;
     }
 }', 1, '2026-12-20 13:53:32');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163713292', 'optimal', '最优解 · 按右端点排序贪心', '按 end 升序排序后一趟扫描，start 严格大于上一个已选 end 就选；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163713292', 'optimal', '最优解 · 按右端点排序贪心', '按 end 升序排序后一趟扫描，start 严格大于上一个已选 end 就选；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int maximumInferenceBatch(int[][] requests) {
         int n = requests.length;
         if (n == 0) return 0;
@@ -19996,7 +20028,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return count;
     }
 }', 1, '2026-12-20 13:53:33');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163713292', 'exam', '机试好记解 · 排序后 DP + 二分前驱', 'f[i]=max(f[i-1], f[p]+1)，p 为右端点严格小于当前左端点的最后一个位置，二分求得；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163713292', 'exam', '机试好记解 · 排序后 DP + 二分前驱', 'f[i]=max(f[i-1], f[p]+1)，p 为右端点严格小于当前左端点的最后一个位置，二分求得；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int maximumInferenceBatch(int[][] requests) {
         int n = requests.length;
         if (n == 0) return 0;
@@ -20068,7 +20102,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) prev[n];
     }
 }', 1, '2026-12-20 13:53:09');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163718277', 'optimal', '最优解 · 逐层推进 + 有序集合', '从根开始按层把子节点收成下一层，推进 k 次后用 TreeSet 去重升序；时间 O(n + l log l)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163718277', 'optimal', '最优解 · 逐层推进 + 有序集合', '从根开始按层把子节点收成下一层，推进 k 次后用 TreeSet 去重升序；时间 O(n + l log l)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] kthLevelValues(int n, int[] values, int[][] edges, int k) {
         List<List<Integer>> children = new ArrayList<>();
         for (int i = 0; i < n; i++) children.add(new ArrayList<>());
@@ -20090,7 +20126,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:53:19');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163718277', 'exam', '机试好记解 · 先算深度数组再筛选排序', '一次遍历递推每个节点的深度，筛出 depth == k 的值，排序后相邻去重；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163718277', 'exam', '机试好记解 · 先算深度数组再筛选排序', '一次遍历递推每个节点的深度，筛出 depth == k 的值，排序后相邻去重；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] kthLevelValues(int n, int[] values, int[][] edges, int k) {
         List<List<Integer>> children = new ArrayList<>();
         for (int i = 0; i < n; i++) children.add(new ArrayList<>());
@@ -20185,7 +20223,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return v;
     }
 }', 1, '2026-12-20 13:45:09');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163831634', 'optimal', '最优解 · 端点离散化 + 回溯剪枝', '端点排序去重把时间轴压成不超过 44 个基础段，回溯枚举保留/丢弃并按已保留数剪枝求最大保留数；时间 O(m log m + 2^m·m)，空间 O(m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163831634', 'optimal', '最优解 · 端点离散化 + 回溯剪枝', '端点排序去重把时间轴压成不超过 44 个基础段，回溯枚举保留/丢弃并按已保留数剪枝求最大保留数；时间 O(m log m + 2^m·m)，空间 O(m)。', 'java', 'import java.util.*;
+
+class Solution {
     private int m;
     private int[] li, ri;
     private long[] cost;
@@ -20245,7 +20285,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         dfs(i + 1, chosen);
     }
 }', 1, '2026-12-20 13:53:10');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163831634', 'exam', '机试好记解 · 事件表 + 回溯枚举', '用 TreeMap 事件表记录每条模式的功率增量，保留时加事件再扫前缀和判合法性，免去离散化；时间 O(2^m·m log m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:163831634', 'exam', '机试好记解 · 事件表 + 回溯枚举', '用 TreeMap 事件表记录每条模式的功率增量，保留时加事件再扫前缀和判合法性，免去离散化；时间 O(2^m·m log m)。', 'java', 'import java.util.*;
+
+class Solution {
     private int n;
     private long limit;
     private int[][] items;
@@ -20612,7 +20654,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         if (ra != rb) parent[ra] = rb;
     }
 }', 1, '2026-12-20 13:53:23');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164119849', 'optimal', '最优解 · 离线排序 + 树状数组求第 k 小', '查询按前缀排序后指针单调插入，树状数组倍增定位第 k 小；时间 O((n+m) log n)，空间 O(n+m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164119849', 'optimal', '最优解 · 离线排序 + 树状数组求第 k 小', '查询按前缀排序后指针单调插入，树状数组倍增定位第 k 小；时间 O((n+m) log n)，空间 O(n+m)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] queryWarehousePrices(int n, int m, int[] prices, int[] queries) {
         int[] sorted = prices.clone();
         Arrays.sort(sorted);
@@ -20655,7 +20699,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return lo;
     }
 }', 1, '2026-12-20 13:52:54');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164119849', 'exam', '机试好记解 · 离线排序 + 有序表插入', '同样离线插入，用 ArrayList 二分找位后直接 get(j)，省掉离散化与倍增；时间 O(n²)，空间 O(n+m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164119849', 'exam', '机试好记解 · 离线排序 + 有序表插入', '同样离线插入，用 ArrayList 二分找位后直接 get(j)，省掉离散化与倍增；时间 O(n²)，空间 O(n+m)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] queryWarehousePrices(int n, int m, int[] prices, int[] queries) {
         Integer[] order = new Integer[m];
         for (int i = 0; i < m; i++) order[i] = i;
@@ -20675,7 +20721,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return result;
     }
 }', 1, '2026-12-20 13:52:54');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164123883', 'optimal', '最优解 · 双指针定位失配 + 同字母段扩展', '双指针找到首处失配，分别试删左右两端并检查内部子串回文，再把整段相同字母的下标一起收集；时间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164123883', 'optimal', '最优解 · 双指针定位失配 + 同字母段扩展', '双指针找到首处失配，分别试删左右两端并检查内部子串回文，再把整段相同字母的下标一起收集；时间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] palindromeDeletionIndices(String s) {
         int n = s.length();
         int left = 0, right = n - 1;
@@ -20711,7 +20759,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         for (int i = a; i <= b; i++) res.add(i);
     }
 }', 1, '2026-12-20 13:45:25');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164123883', 'exam', '机试好记解 · 正反串双模哈希逐位判定', '预处理正串与反串的前缀哈希，对每个下标 O(1) 拼哈希判回文，纯模板不依赖回文结构；时间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164123883', 'exam', '机试好记解 · 正反串双模哈希逐位判定', '预处理正串与反串的前缀哈希，对每个下标 O(1) 拼哈希判回文，纯模板不依赖回文结构；时间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     private static final long M1 = 1000000007L;
     private static final long M2 = 1000000009L;
     private static final long B = 131L;
@@ -20752,7 +20802,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return v < 0 ? v + mod : v;
     }
 }', 1, '2026-12-20 13:45:25');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164124256', 'optimal', '最优解 · 叶子入队 + 未完成子计数', '用父指针与未完成子计数，从叶子开始把子树和逐层推给父节点，天然自底向上；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164124256', 'optimal', '最优解 · 叶子入队 + 未完成子计数', '用父指针与未完成子计数，从叶子开始把子树和逐层推给父节点，天然自底向上；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] summarizePerformance(int n, int[] left, int[] right, int[] base) {
         int[] parent = new int[n];
         Arrays.fill(parent, -1);
@@ -20824,7 +20876,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return total;
     }
 }', 1, '2026-12-20 13:53:22');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314589', 'optimal', '最优解 · 单趟扫描 + 动态最优集合', '一次扫描切出极大 6/8 段，边扫边维护最大长度与候选 TreeSet，遇更长段就清空重来；时间 O(L log L)，空间 O(L)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314589', 'optimal', '最优解 · 单趟扫描 + 动态最优集合', '一次扫描切出极大 6/8 段，边扫边维护最大长度与候选 TreeSet，遇更长段就清空重来；时间 O(L log L)，空间 O(L)。', 'java', 'import java.util.*;
+
+class Solution {
     public String[] longestLuckySubstrings(String digits) {
         int n = digits.length();
         int best = 0;
@@ -20866,7 +20920,9 @@ public class Solution {
         return set.toArray(new String[0]);
     }
 }', 1, '2026-12-20 13:45:24');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314780', 'optimal', '最优解 · 排序后线性合并', '按起点排序后一次线性扫描，新起点不超过当前右端就扩张；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314780', 'optimal', '最优解 · 排序后线性合并', '按起点排序后一次线性扫描，新起点不超过当前右端就扩张；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] mergeTerritories(int[][] originalLand) {
         int n = originalLand.length;
         int[][] segs = new int[n][];
@@ -20886,7 +20942,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return merged.toArray(new int[0][]);
     }
 }', 1, '2026-12-20 13:52:53');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314780', 'exam', '机试好记解 · 坐标标记扫描', '坐标不超过 150，标记被覆盖的整数点后顺序还原区间，不用排序和比较器；时间 O(n·C)，空间 O(C)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314780', 'exam', '机试好记解 · 坐标标记扫描', '坐标不超过 150，标记被覆盖的整数点后顺序还原区间，不用排序和比较器；时间 O(n·C)，空间 O(C)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] mergeTerritories(int[][] originalLand) {
         int max = 0;
         for (int[] seg : originalLand) {
@@ -20908,7 +20966,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return merged.toArray(new int[0][]);
     }
 }', 1, '2026-12-20 13:52:53');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314887', 'optimal', '最优解 · 状态压缩 DP（按集合顺推）', 'dp[mask][last] 存已访问集合与终点位置的最短路程，按 mask 递增把未访问塔逐个并入，时间 O(n²·2^n)，空间 O(n·2^n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314887', 'optimal', '最优解 · 状态压缩 DP（按集合顺推）', 'dp[mask][last] 存已访问集合与终点位置的最短路程，按 mask 递增把未访问塔逐个并入，时间 O(n²·2^n)，空间 O(n·2^n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int minimumInspectionDistance(int n, int[][] towers) {
         int[][] dist = new int[n][n];
         for (int i = 0; i < n; i++) {
@@ -20940,7 +21000,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans;
     }
 }', 1, '2026-12-20 13:58:48');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314887', 'exam', '机试好记解 · 状压记忆化搜索', '自顶向下 dfs(mask, last) 求剩余最短路程并缓存，不用操心 mask 的枚举顺序，时间 O(n²·2^n)，空间 O(n·2^n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314887', 'exam', '机试好记解 · 状压记忆化搜索', '自顶向下 dfs(mask, last) 求剩余最短路程并缓存，不用操心 mask 的枚举顺序，时间 O(n²·2^n)，空间 O(n·2^n)。', 'java', 'import java.util.*;
+
+class Solution {
     private int n;
     private int full;
     private int[][] dist;
@@ -21013,7 +21075,9 @@ public class Solution {
         return moves;
     }
 }', 1, '2026-12-20 13:52:52');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164438540', 'exam', '机试好记解 · 双栈直接模拟', '排序拿升序目标后直接用两个 Deque，靠 contains 加栈顶比较定位；时间 O(n²)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164438540', 'exam', '机试好记解 · 双栈直接模拟', '排序拿升序目标后直接用两个 Deque，靠 contains 加栈顶比较定位；时间 O(n²)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int minimumStorageMoves(int n, int[] goods) {
         int[] order = goods.clone();
         Arrays.sort(order);
@@ -21039,7 +21103,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return moves;
     }
 }', 1, '2026-12-20 13:52:52');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164438717', 'optimal', '最优解 · 双状态线性 DP', '按上一步步长把位置拆成 one/two 两个状态，跳 2 关只能从 one 转移；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164438717', 'optimal', '最优解 · 双状态线性 DP', '按上一步步长把位置拆成 one/two 两个状态，跳 2 关只能从 one 转移；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int maxMountainScore(int n, int[] scores) {
         if (n == 1) return scores[0];
         int NEG = Integer.MIN_VALUE / 2;
@@ -21157,7 +21223,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) w[6];
     }
 }', 1, '2026-12-20 13:45:11');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164765237', 'exam', '机试好记解 · 滑动窗口加副本排序', '复制窗口排序后直接取末两位减首两位，写法最直白不易错；时间 O(n*7log7)，空间 O(7)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164765237', 'exam', '机试好记解 · 滑动窗口加副本排序', '复制窗口排序后直接取末两位减首两位，写法最直白不易错；时间 O(n*7log7)，空间 O(7)。', 'java', 'import java.util.*;
+
+class Solution {
     public int getResult(int n) {
         if (n <= 7) return n;
         long[] w = new long[7];
@@ -21173,7 +21241,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) w[6];
     }
 }', 1, '2026-12-20 13:45:11');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164765346', 'optimal', '最优解 · 邻接表 + 显式栈逆序压栈', '邻接表升序排序后把未访问邻点按编号降序压栈，出栈即为 DFS 前序；时间 O(n + m log m)，空间 O(n + m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164765346', 'optimal', '最优解 · 邻接表 + 显式栈逆序压栈', '邻接表升序排序后把未访问邻点按编号降序压栈，出栈即为 DFS 前序；时间 O(n + m log m)，空间 O(n + m)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] dfsTraversal(int n, int m, int[][] graph) {
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i <= n; i++) adj.add(new ArrayList<>());
@@ -21206,7 +21276,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:53:21');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164765346', 'exam', '机试好记解 · 邻接矩阵按编号扫描 + 递归', '用 boolean 矩阵存边，递归时 for v = 1..n 顺序试邻点，天然满足小编号优先；时间 O(n²)，空间 O(n²)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164765346', 'exam', '机试好记解 · 邻接矩阵按编号扫描 + 递归', '用 boolean 矩阵存边，递归时 for v = 1..n 顺序试邻点，天然满足小编号优先；时间 O(n²)，空间 O(n²)。', 'java', 'import java.util.*;
+
+class Solution {
     private boolean[][] mat;
     private boolean[] seen;
     private List<Integer> order;
@@ -21314,7 +21386,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 13:53:34');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165457342', 'optimal', '最优解 · 访问序 LinkedHashMap', '访问序 LinkedHashMap 天然实现 LRU，get/put 即刷新顺序、首键即淘汰项；时间 O(q)，空间 O(capacity)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165457342', 'optimal', '最优解 · 访问序 LinkedHashMap', '访问序 LinkedHashMap 天然实现 LRU，get/put 即刷新顺序、首键即淘汰项；时间 O(q)，空间 O(capacity)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] manageAppDesktop(int capacity, String[] operations) {
         LinkedHashMap<String, Integer> apps = new LinkedHashMap<>(16, 0.75f, true);
         List<Integer> out = new ArrayList<>();
@@ -21354,7 +21428,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:52:57');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165457342', 'exam', '机试好记解 · 顺序表 + 计数表', 'List 手工维护使用顺序、HashMap 存打开次数，每步语义直白；时间 O(q·capacity)，空间 O(capacity)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165457342', 'exam', '机试好记解 · 顺序表 + 计数表', 'List 手工维护使用顺序、HashMap 存打开次数，每步语义直白；时间 O(q·capacity)，空间 O(capacity)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] manageAppDesktop(int capacity, String[] operations) {
         List<String> order = new ArrayList<>();
         Map<String, Integer> counts = new HashMap<>();
@@ -21402,7 +21478,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:52:57');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165472699', 'optimal', '最优解 · 邻接表广度优先遍历', '建无向邻接表后从 target 做一次 BFS，seen 标记保证自环与重复边不重复计数，其他可达节点数即答案；时间 O(n+E)，空间 O(n+E)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165472699', 'optimal', '最优解 · 邻接表广度优先遍历', '建无向邻接表后从 target 做一次 BFS，seen 标记保证自环与重复边不重复计数，其他可达节点数即答案；时间 O(n+E)，空间 O(n+E)。', 'java', 'import java.util.*;
+
+class Solution {
     public int reachableRouterCount(int n, int[][] edges, int target) {
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
@@ -21542,7 +21620,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:53:12');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165755605', 'optimal', '最优解 · 边界收缩螺旋', '用上下左右四条边界逐层收缩模拟螺旋，访问时用抹位法统计二进制 1 的个数并按序收集坐标；时间 O(M·N)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165755605', 'optimal', '最优解 · 边界收缩螺旋', '用上下左右四条边界逐层收缩模拟螺旋，访问时用抹位法统计二进制 1 的个数并按序收集坐标；时间 O(M·N)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] spiralFeatureCoordinates(int[][] matrix) {
         int m = matrix.length, n = matrix[0].length;
         ArrayList<int[]> res = new ArrayList<>();
@@ -21573,7 +21653,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         if (ones % 3 == 0) res.add(new int[]{r, c});
     }
 }', 1, '2026-12-20 13:45:26');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165755605', 'exam', '机试好记解 · 方向数组 + 访问标记模拟', '四方向数组配 seen 标记，每步试探下一格，越界或撞墙就轮转方向，靠能不能走自动转向；时间 O(M·N)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165755605', 'exam', '机试好记解 · 方向数组 + 访问标记模拟', '四方向数组配 seen 标记，每步试探下一格，越界或撞墙就轮转方向，靠能不能走自动转向；时间 O(M·N)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] spiralFeatureCoordinates(int[][] matrix) {
         int m = matrix.length, n = matrix[0].length;
         boolean[][] seen = new boolean[m][n];
@@ -21625,7 +21707,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return 2 * (long) m * k - (long) (m - 1) * minOverlap >= span;
     }
 }', 1, '2026-12-20 13:45:16');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165991075', 'optimal', '最优解 · 逐质数迭代扩张', '维护已生成的光滑数数组，按质数顺序把旧元素反复乘 p 后追加，靠分解唯一天然去重；时间 O(L + m·K)，空间 O(K)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165991075', 'optimal', '最优解 · 逐质数迭代扩张', '维护已生成的光滑数数组，按质数顺序把旧元素反复乘 p 后追加，靠分解唯一天然去重；时间 O(L + m·K)，空间 O(K)。', 'java', 'import java.util.*;
+
+class Solution {
     public int countSmoothNumbers(long n, String[] nums) {
         long[] vals = new long[1 << 20];
         int size = 1;
@@ -21656,7 +21740,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return text.compareTo(bound) > 0;
     }
 }', 1, '2026-12-20 13:53:13');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165991075', 'exam', '机试好记解 · DFS 指数枚举', '递归枚举每个质数的指数、到末尾计数，三行骨架最好默写；时间 O(L + m·K)，空间 O(m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:165991075', 'exam', '机试好记解 · DFS 指数枚举', '递归枚举每个质数的指数、到末尾计数，三行骨架最好默写；时间 O(L + m·K)，空间 O(m)。', 'java', 'import java.util.*;
+
+class Solution {
     private long limit;
     private long[] primes;
     private long count;
@@ -21745,7 +21831,9 @@ public class Solution {
         return ans;
     }
 }', 1, '2026-12-20 13:45:16');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166486813', 'optimal', '最优解 · 按段累积前缀 + 哈希计数', 'split 出路径段后用 StringBuilder 逐层累积前缀并 HashMap 计数，再按次数降序、字典序升序排序输出；时间 O(P·D + P log P)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166486813', 'optimal', '最优解 · 按段累积前缀 + 哈希计数', 'split 出路径段后用 StringBuilder 逐层累积前缀并 HashMap 计数，再按次数降序、字典序升序排序输出；时间 O(P·D + P log P)。', 'java', 'import java.util.*;
+
+class Solution {
     public String[] frequentUrlPrefixes(String[] urls) {
         HashMap<String, Integer> cnt = new HashMap<>();
         for (String u : urls) {
@@ -21771,7 +21859,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return out;
     }
 }', 1, '2026-12-20 13:45:28');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166486813', 'exam', '机试好记解 · 全量排序 + 相邻计数', '所有前缀（含重复）先排字典序，扫相邻连续段得次数，再用稳定排序按次数降序，省掉第二关键字比较器；时间 O(P log P·D)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166486813', 'exam', '机试好记解 · 全量排序 + 相邻计数', '所有前缀（含重复）先排字典序，扫相邻连续段得次数，再用稳定排序按次数降序，省掉第二关键字比较器；时间 O(P log P·D)。', 'java', 'import java.util.*;
+
+class Solution {
     public String[] frequentUrlPrefixes(String[] urls) {
         ArrayList<String> all = new ArrayList<>();
         for (String u : urls) {
@@ -21806,7 +21896,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return out;
     }
 }', 1, '2026-12-20 13:45:28');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166488211', 'optimal', '最优解 · 回溯 + 相邻差剪枝', '逐位放置未使用的数，用「新差必须严格大于旧差」即时剪枝，按值升序枚举天然得到字典序；时间 O(剪枝后节点数×k)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166488211', 'optimal', '最优解 · 回溯 + 相邻差剪枝', '逐位放置未使用的数，用「新差必须严格大于旧差」即时剪枝，按值升序枚举天然得到字典序；时间 O(剪枝后节点数×k)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     private int n, k;
     private boolean[] used;
     private int[] path;
@@ -21844,7 +21936,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 13:53:11');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166488211', 'exam', '机试好记解 · 子集全排列暴力筛选', '位掩码枚举 k 元子集，用 next_permutation 列出全部排列后按条件过滤并排序，不用想剪枝；时间 O(C(n,k)·k!·k)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166488211', 'exam', '机试好记解 · 子集全排列暴力筛选', '位掩码枚举 k 元子集，用 next_permutation 列出全部排列后按条件过滤并排序，不用想剪枝；时间 O(C(n,k)·k!·k)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] increasingDifferencePermutations(int n, int k) {
         java.util.List<int[]> out = new java.util.ArrayList<>();
         for (int mask = 0; mask < (1 << n); mask++) {
@@ -21936,7 +22030,9 @@ public class Solution {
         return s.substring(i);
     }
 }', 1, '2026-12-20 13:45:15');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166585868', 'optimal', '最优解 · BFS 距离数组', '距离数组兼作访问标记，按层扩展，首次取到目标即返回；时间 O(n + m)，空间 O(n + m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166585868', 'optimal', '最优解 · BFS 距离数组', '距离数组兼作访问标记，按层扩展，首次取到目标即返回；时间 O(n + m)，空间 O(n + m)。', 'java', 'import java.util.*;
+
+class Solution {
     public int shortestTreasurePath(int n, int[][] edges, int start, int target) {
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i <= n; i++) adj.add(new ArrayList<>());
@@ -21965,7 +22061,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return -1;
     }
 }', 1, '2026-12-20 13:53:25');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166585868', 'exam', '机试好记解 · 权为 1 的 Dijkstra', '套小根堆 Dijkstra 模板松弛距离，弹出目标时返回其距离；时间 O(m log n)，空间 O(n + m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166585868', 'exam', '机试好记解 · 权为 1 的 Dijkstra', '套小根堆 Dijkstra 模板松弛距离，弹出目标时返回其距离；时间 O(m log n)，空间 O(n + m)。', 'java', 'import java.util.*;
+
+class Solution {
     public int shortestTreasurePath(int n, int[][] edges, int start, int target) {
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i <= n; i++) adj.add(new ArrayList<>());
@@ -21995,7 +22093,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return -1;
     }
 }', 1, '2026-12-20 13:53:25');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166591730', 'optimal', '最优解 · 按截止日排序 + 一维背包', '按截止日升序后以「已用天数」为容量做 0-1 背包，时间 O(N log N + N·D)，空间 O(N + D)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166591730', 'optimal', '最优解 · 按截止日排序 + 一维背包', '按截止日升序后以「已用天数」为容量做 0-1 背包，时间 O(N log N + N·D)，空间 O(N + D)。', 'java', 'import java.util.*;
+
+class Solution {
     public long maximumPhotographyProfit(int[] times, int[] deadlines, int[] profits) {
         int n = times.length;
         int horizon = 0;
@@ -22022,7 +22122,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best;
     }
 }', 1, '2026-12-20 13:58:49');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166591730', 'exam', '机试好记解 · 排序后记忆化搜索', '状态就是 (第几个订单, 已用天数)，选或不选直接递归缓存，时间 O(N·D)，空间 O(N·D)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166591730', 'exam', '机试好记解 · 排序后记忆化搜索', '状态就是 (第几个订单, 已用天数)，选或不选直接递归缓存，时间 O(N·D)，空间 O(N·D)。', 'java', 'import java.util.*;
+
+class Solution {
     private int[] times;
     private int[] deadlines;
     private int[] profits;
@@ -22210,7 +22312,9 @@ public class Solution {
     }
 }
 ', 1, '2026-12-20 13:58:50');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166757107', 'optimal', '最优解 · 差值定值 + 值域下标表', '交换等式化为 a[i]-b[j]=(sumA-sumB)/2，用长度 100 的下标表登记 B，再顺序枚举 A 命中即返回；时间 O(n+m)，空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:166757107', 'optimal', '最优解 · 差值定值 + 值域下标表', '交换等式化为 a[i]-b[j]=(sumA-sumB)/2，用长度 100 的下标表登记 B，再顺序枚举 A 命中即返回；时间 O(n+m)，空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] balanceTaskQueues(int[] a, int[] b) {
         int n = a.length, m = b.length;
         long sa = 0, sb = 0;
@@ -22294,7 +22398,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return new long[]{bestStart, bestStart == -1 ? 0L : best};
     }
 }', 1, '2026-12-20 13:45:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:3sum', 'optimal', '最优解 · 排序 + 对撞双指针', '排序后固定第一个数，后缀区间用对撞双指针找两数之和，靠跳过相邻重复值同时完成去重与字典序；时间 O(n²)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:3sum', 'optimal', '最优解 · 排序 + 对撞双指针', '排序后固定第一个数，后缀区间用对撞双指针找两数之和，靠跳过相邻重复值同时完成去重与字典序；时间 O(n²)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> threeSum(int[] values) {
         List<List<Integer>> res = new ArrayList<>();
         int n = values.length;
@@ -22394,7 +22500,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return node;
     }
 }', 1, '2026-12-20 13:59:26');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:binary-tree-level-order-traversal', 'optimal', '最优解 · 按层 BFS', '每轮固化队列长度，批量消费一整层并把非空孩子入队，时间 O(n)、空间 O(w)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:binary-tree-level-order-traversal', 'optimal', '最优解 · 按层 BFS', '每轮固化队列长度，批量消费一整层并把非空孩子入队，时间 O(n)、空间 O(w)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
         if (root == null) return result;
@@ -22414,7 +22522,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return result;
     }
 }', 1, '2026-12-20 14:09:11');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:binary-tree-level-order-traversal', 'exam', '机试好记解 · DFS 按深度收集', '递归时用深度当结果下标，首次到达该层就扩展列表，先左后右自然有序，不到十行；时间 O(n)、空间 O(h)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:binary-tree-level-order-traversal', 'exam', '机试好记解 · DFS 按深度收集', '递归时用深度当结果下标，首次到达该层就扩展列表，先左后右自然有序，不到十行；时间 O(n)、空间 O(h)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
         dfs(root, 0, result);
@@ -22468,7 +22578,9 @@ public class Solution {
         return node.val + Math.max(0, Math.max(down(node.left), down(node.right)));
     }
 }', 1, '2026-12-20 14:09:21');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:binary-tree-right-side-view', 'optimal', '最优解 · 层序 BFS 取每层末尾', '逐层出队并固化层宽，本层最后一个出队节点即右视图元素，深层左子树节点也不会漏；时间 O(n)，空间 O(w)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:binary-tree-right-side-view', 'optimal', '最优解 · 层序 BFS 取每层末尾', '逐层出队并固化层宽，本层最后一个出队节点即右视图元素，深层左子树节点也不会漏；时间 O(n)，空间 O(w)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> rightSideView(TreeNode root) {
         List<Integer> result = new ArrayList<>();
         if (root == null) return result;
@@ -22486,7 +22598,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return result;
     }
 }', 1, '2026-12-20 14:09:15');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:binary-tree-right-side-view', 'exam', '机试好记解 · 右优先 DFS', '先递归右子树再递归左子树，depth 等于答案表长度即首次到达该层，八行代码搞定；时间 O(n)，空间 O(h)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:binary-tree-right-side-view', 'exam', '机试好记解 · 右优先 DFS', '先递归右子树再递归左子树，depth 等于答案表长度即首次到达该层，八行代码搞定；时间 O(n)，空间 O(h)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> rightSideView(TreeNode root) {
         List<Integer> result = new ArrayList<>();
         dfs(root, 0, result);
@@ -22500,7 +22614,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         dfs(node.left, depth + 1, result);
     }
 }', 1, '2026-12-20 14:09:15');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:coin-change', 'optimal', '最优解 · 完全背包一维递推', '面额外层、金额正序，dp[a] = min(dp[a], dp[a-c] + 1)，哨兵取 total+1 表示不可达。时间 O(m·total)，空间 O(total)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:coin-change', 'optimal', '最优解 · 完全背包一维递推', '面额外层、金额正序，dp[a] = min(dp[a], dp[a-c] + 1)，哨兵取 total+1 表示不可达。时间 O(m·total)，空间 O(total)。', 'java', 'import java.util.*;
+
+class Solution {
     public int coinChange(int[] values, int total) {
         if (total == 0) return 0;
         if (values == null || values.length == 0) return -1;
@@ -22517,7 +22633,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dp[total] > total ? -1 : dp[total];
     }
 }', 1, '2026-12-20 14:16:05');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:coin-change', 'exam', '机试好记解 · 按金额逐层 BFS', '把金额当无权图结点、加一枚硬币当一条边，第一次到达 total 的层数就是最少张数，纯模板好默写。时间 O(m·total)，空间 O(total)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:coin-change', 'exam', '机试好记解 · 按金额逐层 BFS', '把金额当无权图结点、加一枚硬币当一条边，第一次到达 total 的层数就是最少张数，纯模板好默写。时间 O(m·total)，空间 O(total)。', 'java', 'import java.util.*;
+
+class Solution {
     public int coinChange(int[] values, int total) {
         if (total == 0) return 0;
         if (values == null || values.length == 0) return -1;
@@ -22546,7 +22664,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return -1;
     }
 }', 1, '2026-12-20 14:16:05');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:combination-sum', 'optimal', '最优解 · 排序 + 复用下标回溯', '排序后从 start 起选、选中后仍传 i 允许重复取用，超过剩余目标即 break；时间约 O(搜索树节点数)，空间 O(quota/minValue)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:combination-sum', 'optimal', '最优解 · 排序 + 复用下标回溯', '排序后从 start 起选、选中后仍传 i 允许重复取用，超过剩余目标即 break；时间约 O(搜索树节点数)，空间 O(quota/minValue)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> combinationSum(int[] options, int quota) {
         int[] ordered = Arrays.copyOf(options, options.length);
         Arrays.sort(ordered);
@@ -22570,7 +22690,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:09:29');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:combination-sum', 'exam', '机试好记解 · 按取值枚举使用次数', '按有序取值逐个枚举「用几次」，次数从大到小保证字典序，完全背包式模板最好背；时间同阶，空间 O(quota/minValue)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:combination-sum', 'exam', '机试好记解 · 按取值枚举使用次数', '按有序取值逐个枚举「用几次」，次数从大到小保证字典序，完全背包式模板最好背；时间同阶，空间 O(quota/minValue)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> combinationSum(int[] options, int quota) {
         int[] ordered = Arrays.copyOf(options, options.length);
         Arrays.sort(ordered);
@@ -22600,7 +22722,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:09:29');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 'optimal', '最优解 · 哈希定位 + 区间递归', '预存中序值到下标的映射，用四个下标表达子区间递归还原，避免切片拷贝；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 'optimal', '最优解 · 哈希定位 + 区间递归', '预存中序值到下标的映射，用四个下标表达子区间递归还原，避免切片拷贝；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     private int[] preorderValues;
     private int[] inorderValues;
     private Map<Integer, Integer> inPosition = new HashMap<>();
@@ -22623,7 +22747,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return root;
     }
 }', 1, '2026-12-20 14:09:17');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 'exam', '机试好记解 · 栈模拟建树', '沿先序压栈建左链，栈顶与中序指针相等时连续弹栈再把新节点挂成右孩子，一遍扫描、模板固定；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:construct-binary-tree-from-preorder-and-inorder-traversal', 'exam', '机试好记解 · 栈模拟建树', '沿先序压栈建左链，栈顶与中序指针相等时连续弹栈再把新节点挂成右孩子，一遍扫描、模板固定；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public TreeNode buildTree(int[] preorder, int[] inorder) {
         if (preorder.length == 0) return null;
         Deque<TreeNode> stack = new ArrayDeque<>();
@@ -22704,7 +22830,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return node;
     }
 }', 1, '2026-12-20 14:09:12');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:convert-sorted-array-to-binary-search-tree', 'exam', '机试好记解 · 队列迭代挂载', '双队列同步保存区间与待挂节点，出队即按同一取中位规则建孩子并入队，不写递归；时间 O(n)、空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:convert-sorted-array-to-binary-search-tree', 'exam', '机试好记解 · 队列迭代挂载', '双队列同步保存区间与待挂节点，出队即按同一取中位规则建孩子并入队，不写递归；时间 O(n)、空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public TreeNode sortedArrayToBST(int[] sortedValues) {
         int n = sortedValues.length;
         if (n == 0) return null;
@@ -22762,7 +22890,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dummy.next;
     }
 }', 1, '2026-12-20 13:59:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:copy-list-with-random-pointer', 'exam', '机试好记解 · 哈希表映射两趟复制', '第一趟建旧→新映射，第二趟照表连 next 与 random，不用拆链、不会破坏原链，时间 O(n)、空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:copy-list-with-random-pointer', 'exam', '机试好记解 · 哈希表映射两趟复制', '第一趟建旧→新映射，第二趟照表连 next 与 random，不用拆链、不会破坏原链，时间 O(n)、空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public Node copyRandomList(Node head) {
         if (head == null) {
             return null;
@@ -22779,7 +22909,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return map.get(head);
     }
 }', 1, '2026-12-20 13:59:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:course-schedule', 'optimal', '最优解 · 卡恩拓扑排序', '按 prereq 指向 course 建图并统计入度，入度 0 入队逐个扣减后继入度，最后比较出队数量与课程数；时间 O(V + E)，空间 O(V + E)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:course-schedule', 'optimal', '最优解 · 卡恩拓扑排序', '按 prereq 指向 course 建图并统计入度，入度 0 入队逐个扣减后继入度，最后比较出队数量与课程数；时间 O(V + E)，空间 O(V + E)。', 'java', 'import java.util.*;
+
+class Solution {
     public boolean canFinish(int count, int[][] requirements) {
         if (count <= 0) {
             return true;
@@ -22817,7 +22949,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return completed == count;
     }
 }', 1, '2026-12-20 14:09:24');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:course-schedule', 'exam', '机试好记解 · DFS 三色判环', '0、1、2 标记未访问、访问中、已完成，递归遇到状态 1 的后继即有环，无需入度数组；时间 O(V + E)，空间 O(V + E)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:course-schedule', 'exam', '机试好记解 · DFS 三色判环', '0、1、2 标记未访问、访问中、已完成，递归遇到状态 1 的后继即有环，无需入度数组；时间 O(V + E)，空间 O(V + E)。', 'java', 'import java.util.*;
+
+class Solution {
     public boolean canFinish(int count, int[][] requirements) {
         if (count <= 0) {
             return true;
@@ -22888,7 +23022,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans;
     }
 }', 1, '2026-12-20 14:09:44');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:decode-string', 'optimal', '最优解 · 双栈迭代展开', '前缀栈 + 倍数栈暂存外层状态，遇 ] 把内层串重复后接回前缀，显式栈不受嵌套深度限制。时间 O(S)，空间 O(S)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:decode-string', 'optimal', '最优解 · 双栈迭代展开', '前缀栈 + 倍数栈暂存外层状态，遇 ] 把内层串重复后接回前缀，显式栈不受嵌套深度限制。时间 O(S)，空间 O(S)。', 'java', 'import java.util.*;
+
+class Solution {
     public String decodeString(String encoded) {
         ArrayDeque<StringBuilder> prefixStack = new ArrayDeque<>();
         ArrayDeque<Integer> repeatStack = new ArrayDeque<>();
@@ -22965,7 +23101,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return 1 + Math.max(leftHeight, rightHeight);
     }
 }', 1, '2026-12-20 14:09:10');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:diameter-of-binary-tree', 'exam', '机试好记解 · 两次 BFS 求最远点对', '建无向邻接表后从根 BFS 找最远点 u，再从 u BFS 取最远距离即直径，纯模板无回溯技巧，时间 O(n)、空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:diameter-of-binary-tree', 'exam', '机试好记解 · 两次 BFS 求最远点对', '建无向邻接表后从根 BFS 找最远点 u，再从 u BFS 取最远距离即直径，纯模板无回溯技巧，时间 O(n)、空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int diameterOfBinaryTree(TreeNode root) {
         if (root == null) return 0;
         List<List<Integer>> adj = new ArrayList<List<Integer>>();
@@ -23040,7 +23178,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dp[n];
     }
 }', 1, '2026-12-20 14:16:16');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:edit-distance', 'exam', '机试好记解 · 自顶向下记忆化递归', '从两串末尾递归，相等直通、不等在替换/删除/插入三者取最小加一，用 memo 缓存，时间 O(m × n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:edit-distance', 'exam', '机试好记解 · 自顶向下记忆化递归', '从两串末尾递归，相等直通、不等在替换/删除/插入三者取最小加一，用 memo 缓存，时间 O(m × n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int minDistance(String first, String second) {
         int[][] memo = new int[first.length() + 1][second.length() + 1];
         for (int[] row : memo) Arrays.fill(row, -1);
@@ -23063,7 +23203,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return result;
     }
 }', 1, '2026-12-20 14:16:16');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:find-all-anagrams-in-a-string', 'optimal', '最优解 · 差值数组 + 失配计数', '维护窗口与 pattern 的频次差值及非零槽位计数，为零即命中，滑动时增量更新；时间 O(n + m)，空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:find-all-anagrams-in-a-string', 'optimal', '最优解 · 差值数组 + 失配计数', '维护窗口与 pattern 的频次差值及非零槽位计数，为零即命中，滑动时增量更新；时间 O(n + m)，空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> findAnagrams(String text, String pattern) {
         List<Integer> res = new ArrayList<>();
         int n = text.length();
@@ -23095,7 +23237,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:59:05');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:find-all-anagrams-in-a-string', 'exam', '机试好记解 · 定长窗口整表比较频次', '维护窗口频次数组，每滑动一格与目标频次数组整体比较一次，无任何计数技巧；时间 O(26n)，空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:find-all-anagrams-in-a-string', 'exam', '机试好记解 · 定长窗口整表比较频次', '维护窗口频次数组，每滑动一格与目标频次数组整体比较一次，无任何计数技巧；时间 O(26n)，空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> findAnagrams(String text, String pattern) {
         List<Integer> res = new ArrayList<>();
         int n = text.length();
@@ -23159,7 +23303,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return new int[]{first, last};
     }
 }', 1, '2026-12-20 14:09:36');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:find-median-from-data-stream', 'optimal', '最优解 · 对顶堆维护上下半区', '大顶堆存较小一半、小顶堆存较大一半，插入先入大顶堆再搬运保持平衡，中位数直读堆顶。插入 O(log n)，查询 O(1)，空间 O(n)。', 'java', 'class MedianFinder {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:find-median-from-data-stream', 'optimal', '最优解 · 对顶堆维护上下半区', '大顶堆存较小一半、小顶堆存较大一半，插入先入大顶堆再搬运保持平衡，中位数直读堆顶。插入 O(log n)，查询 O(1)，空间 O(n)。', 'java', 'import java.util.*;
+
+class MedianFinder {
     private PriorityQueue<Integer> lower = new PriorityQueue<>(Collections.reverseOrder());
     private PriorityQueue<Integer> upper = new PriorityQueue<>();
 
@@ -23181,7 +23327,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ((double) lower.peek() + upper.peek()) / 2.0;
     }
 }', 1, '2026-12-20 14:15:55');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:find-median-from-data-stream', 'exam', '机试好记解 · 有序列表二分插入', '用 ArrayList 维持有序，二分找插入位置后 add，查询按下标直接取。插入 O(n)，查询 O(1)，无任何跨堆不变量。', 'java', 'class MedianFinder {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:find-median-from-data-stream', 'exam', '机试好记解 · 有序列表二分插入', '用 ArrayList 维持有序，二分找插入位置后 add，查询按下标直接取。插入 O(n)，查询 O(1)，无任何跨堆不变量。', 'java', 'import java.util.*;
+
+class MedianFinder {
     private List<Integer> data = new ArrayList<>();
 
     public MedianFinder() {
@@ -23323,7 +23471,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         prev = root;
     }
 }', 1, '2026-12-20 14:09:16');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:generate-parentheses', 'optimal', '最优解 · 左右括号计数回溯', '用左括号数与右括号数约束转移、先左后右保证字典序，深度到 2·pairs 收集结果；时间 O(pairs·C_pairs)，空间 O(pairs)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:generate-parentheses', 'optimal', '最优解 · 左右括号计数回溯', '用左括号数与右括号数约束转移、先左后右保证字典序，深度到 2·pairs 收集结果；时间 O(pairs·C_pairs)，空间 O(pairs)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<String> generateParenthesis(int pairs) {
         List<String> result = new ArrayList<String>();
         if (pairs < 0) {
@@ -23349,7 +23499,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:09:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:generate-parentheses', 'exam', '机试好记解 · 逐层扩展前缀', '不递归，按层保存同长度合法前缀，每层重算括号数后先追加左括号再追加右括号；时间 O(pairs²·C_pairs)，空间 O(pairs·C_pairs)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:generate-parentheses', 'exam', '机试好记解 · 逐层扩展前缀', '不递归，按层保存同长度合法前缀，每层重算括号数后先追加左括号再追加右括号；时间 O(pairs²·C_pairs)，空间 O(pairs·C_pairs)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<String> generateParenthesis(int pairs) {
         List<String> current = new ArrayList<String>();
         if (pairs < 0) {
@@ -23381,7 +23533,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return current;
     }
 }', 1, '2026-12-20 14:09:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:group-anagrams', 'optimal', '最优解 · 26 字母频次签名 + 哈希', '用 26 个字母计数拼成定长指纹当键分组，构造键只需 O(L)，时间 O(L log L)，空间 O(L)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:group-anagrams', 'optimal', '最优解 · 26 字母频次签名 + 哈希', '用 26 个字母计数拼成定长指纹当键分组，构造键只需 O(L)，时间 O(L log L)，空间 O(L)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<String>> groupAnagrams(String[] labels) {
         List<List<String>> res = new ArrayList<>();
         if (labels == null || labels.length == 0) return res;
@@ -23412,7 +23566,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:58:57');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:group-anagrams', 'exam', '机试好记解 · 二元组整体排序后归组', '把 (规范串, 原串) 排序后按规范串变化切段成组，不用哈希，时间 O(L log L)，空间 O(L)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:group-anagrams', 'exam', '机试好记解 · 二元组整体排序后归组', '把 (规范串, 原串) 排序后按规范串变化切段成组，不用哈希，时间 O(L log L)，空间 O(L)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<String>> groupAnagrams(String[] labels) {
         List<List<String>> res = new ArrayList<>();
         if (labels == null || labels.length == 0) return res;
@@ -23460,7 +23616,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return prev1;
     }
 }', 1, '2026-12-20 14:16:03');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:house-robber', 'exam', '机试好记解 · 记忆化递归', '自顶向下按房屋下标递归并加 memo 缓存，不用推循环初值。时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:house-robber', 'exam', '机试好记解 · 记忆化递归', '自顶向下按房屋下标递归并加 memo 缓存，不用推循环初值。时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int rob(int[] values) {
         int[] memo = new int[values.length];
         Arrays.fill(memo, -1);
@@ -23521,7 +23679,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return true;
     }
 }', 1, '2026-12-20 14:09:25');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:implement-trie-prefix-tree', 'exam', '机试好记解 · 有序集合 ceiling 定位', '字符串全部塞进 TreeSet，前缀查询用 ceiling 取不小于前缀的最小串再看是否以它开头，无节点类无递归；单次操作 O(L·log N)。', 'java', 'class Trie {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:implement-trie-prefix-tree', 'exam', '机试好记解 · 有序集合 ceiling 定位', '字符串全部塞进 TreeSet，前缀查询用 ceiling 取不小于前缀的最小串再看是否以它开头，无节点类无递归；单次操作 O(L·log N)。', 'java', 'import java.util.*;
+
+class Trie {
     private final TreeSet<String> dict = new TreeSet<String>();
 
     public void insert(String word) {
@@ -23615,7 +23775,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return steps;
     }
 }', 1, '2026-12-20 14:15:58');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:jump-game-ii', 'exam', '机试好记解 · 正推动态规划', 'dp[i] 为到达 i 的最少步数，从每个可达位置向后松弛一步区间，两层循环最直白。时间 O(n × 最大步长)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:jump-game-ii', 'exam', '机试好记解 · 正推动态规划', 'dp[i] 为到达 i 的最少步数，从每个可达位置向后松弛一步区间，两层循环最直白。时间 O(n × 最大步长)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int jump(int[] jumps) {
         int n = jumps.length;
         int[] dp = new int[n];
@@ -23666,7 +23828,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         a[j] = t;
     }
 }', 1, '2026-12-20 14:15:53');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:kth-largest-element-in-an-array', 'exam', '机试好记解 · 容量为 rank 的小顶堆', '堆里只保留最大的 rank 个元素，堆顶即第 rank 大；无递归、无下标换算，时间 O(n log rank)、空间 O(rank)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:kth-largest-element-in-an-array', 'exam', '机试好记解 · 容量为 rank 的小顶堆', '堆里只保留最大的 rank 个元素，堆顶即第 rank 大；无递归、无下标换算，时间 O(n log rank)、空间 O(rank)。', 'java', 'import java.util.*;
+
+class Solution {
     public int findKthLargest(int[] values, int rank) {
         PriorityQueue<Integer> pq = new PriorityQueue<>();
         for (int v : values) {
@@ -23680,7 +23844,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return pq.peek();
     }
 }', 1, '2026-12-20 14:15:53');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:kth-smallest-element-in-a-bst', 'optimal', '最优解 · 中序迭代提前终止', '显式栈做中序，弹栈时剩余名次减一，减到 0 立即返回，不访问剩余节点；时间 O(h + rank)，空间 O(h)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:kth-smallest-element-in-a-bst', 'optimal', '最优解 · 中序迭代提前终止', '显式栈做中序，弹栈时剩余名次减一，减到 0 立即返回，不访问剩余节点；时间 O(h + rank)，空间 O(h)。', 'java', 'import java.util.*;
+
+class Solution {
     public int kthSmallest(TreeNode root, int rank) {
         Deque<TreeNode> stack = new ArrayDeque<>();
         TreeNode curr = root;
@@ -23760,7 +23926,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
     }
 }
 ', 1, '2026-12-20 14:09:45');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:letter-combinations-of-a-phone-number', 'optimal', '最优解 · 定长字符缓冲回溯', '按下标逐位写入定长字符缓冲，深度到底再构造字符串，字母升序遍历天然得到字典序；时间 O(L·4^L)，空间 O(L)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:letter-combinations-of-a-phone-number', 'optimal', '最优解 · 定长字符缓冲回溯', '按下标逐位写入定长字符缓冲，深度到底再构造字符串，字母升序遍历天然得到字典序；时间 O(L·4^L)，空间 O(L)。', 'java', 'import java.util.*;
+
+class Solution {
     private static final String[] PAD = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
 
     public List<String> letterCombinations(String digits) {
@@ -23785,7 +23953,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:09:28');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:letter-combinations-of-a-phone-number', 'exam', '机试好记解 · 逐层笛卡尔积迭代', '从只含空串的列表出发，每处理一位就把所有前缀与该位字母依次拼接，两层 for 无递归；时间 O(L·4^L)，空间 O(L·4^L)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:letter-combinations-of-a-phone-number', 'exam', '机试好记解 · 逐层笛卡尔积迭代', '从只含空串的列表出发，每处理一位就把所有前缀与该位字母依次拼接，两层 for 无递归；时间 O(L·4^L)，空间 O(L·4^L)。', 'java', 'import java.util.*;
+
+class Solution {
     private static final String[] PAD = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
 
     public List<String> letterCombinations(String digits) {
@@ -23820,7 +23990,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return false;
     }
 }', 1, '2026-12-20 13:59:23');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:linked-list-cycle', 'exam', '机试好记解 · 哈希集合记录已访问节点', '一路 add 节点引用，add 失败即有环，两行能写完，时间 O(n)、空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:linked-list-cycle', 'exam', '机试好记解 · 哈希集合记录已访问节点', '一路 add 节点引用，add 失败即有环，两行能写完，时间 O(n)、空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public boolean hasCycle(ListNode head) {
         Set<ListNode> seen = new HashSet<>();
         for (ListNode p = head; p != null; p = p.next) {
@@ -23848,7 +24020,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return null;
     }
 }', 1, '2026-12-20 13:59:24');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:linked-list-cycle-ii', 'exam', '机试好记解 · 哈希集合找首个重复节点', '一路 add 节点引用，第一个 add 失败的就是入口，无需推导等式，时间 O(n)、空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:linked-list-cycle-ii', 'exam', '机试好记解 · 哈希集合找首个重复节点', '一路 add 节点引用，第一个 add 失败的就是入口，无需推导等式，时间 O(n)、空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public ListNode detectCycle(ListNode head) {
         Set<ListNode> seen = new HashSet<>();
         ListNode p = head;
@@ -23881,7 +24055,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dp[n];
     }
 }', 1, '2026-12-20 14:16:15');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-common-subsequence', 'exam', '机试好记解 · 自顶向下记忆化递归', '照转移式直接写递归，用 -1 初值的 memo 缓存，时间 O(m × n)，空间 O(m × n)，好写不易错。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-common-subsequence', 'exam', '机试好记解 · 自顶向下记忆化递归', '照转移式直接写递归，用 -1 初值的 memo 缓存，时间 O(m × n)，空间 O(m × n)，好写不易错。', 'java', 'import java.util.*;
+
+class Solution {
     public int longestCommonSubsequence(String first, String second) {
         int[][] memo = new int[first.length() + 1][second.length() + 1];
         for (int[] row : memo) Arrays.fill(row, -1);
@@ -23901,7 +24077,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return result;
     }
 }', 1, '2026-12-20 14:16:15');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-consecutive-sequence', 'optimal', '最优解 · 哈希集合只从段起点扩展', '去重入集合，仅当左邻居不存在时向右扩展，每段只扫一遍，时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-consecutive-sequence', 'optimal', '最优解 · 哈希集合只从段起点扩展', '去重入集合，仅当左邻居不存在时向右扩展，每段只扫一遍，时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int longestConsecutive(int[] values) {
         Set<Integer> seen = new HashSet<>();
         for (int v : values) {
@@ -23921,7 +24099,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best;
     }
 }', 1, '2026-12-20 13:58:58');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-consecutive-sequence', 'exam', '机试好记解 · 排序后线性扫描', '排序后跳过重复值，统计差为 1 的连续长度，逻辑最直白，时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-consecutive-sequence', 'exam', '机试好记解 · 排序后线性扫描', '排序后跳过重复值，统计差为 1 的连续长度，逻辑最直白，时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int longestConsecutive(int[] values) {
         int n = values.length;
         if (n == 0) return 0;
@@ -24046,7 +24226,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return new int[]{left + 1, right - left - 1};
     }
 }', 1, '2026-12-20 14:16:14');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-substring-without-repeating-characters', 'optimal', '最优解 · 最近出现位置表滑动窗口', '用字符最近出现下标把左边界一步跳到冲突位置之后，左右指针均单调推进；时间 O(n)，空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-substring-without-repeating-characters', 'optimal', '最优解 · 最近出现位置表滑动窗口', '用字符最近出现下标把左边界一步跳到冲突位置之后，左右指针均单调推进；时间 O(n)，空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public int lengthOfLongestSubstring(String text) {
         int[] last = new int[256];
         Arrays.fill(last, -1);
@@ -24105,7 +24287,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best;
     }
 }', 1, '2026-12-20 14:16:10');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-valid-parentheses', 'exam', '机试好记解 · 下标栈屏障法', '栈底存最近一个未匹配右括号作屏障，匹配成功就用 i 减栈顶更新答案，一趟扫完。时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:longest-valid-parentheses', 'exam', '机试好记解 · 下标栈屏障法', '栈底存最近一个未匹配右括号作屏障，匹配成功就用 i 减栈顶更新答案，一趟扫完。时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int longestValidParentheses(String text) {
         Deque<Integer> stack = new ArrayDeque<>();
         stack.push(-1);
@@ -24136,7 +24320,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return left != null ? left : right;
     }
 }', 1, '2026-12-20 14:09:20');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:lowest-common-ancestor-of-a-binary-tree', 'exam', '机试好记解 · 父指针 + 深度对齐', 'BFS 记录父节点与深度，较深者先上移到同深度再同步上移直到相遇，逻辑直白；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:lowest-common-ancestor-of-a-binary-tree', 'exam', '机试好记解 · 父指针 + 深度对齐', 'BFS 记录父节点与深度，较深者先上移到同深度再同步上移直到相遇，逻辑直白；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode first, TreeNode second) {
         Map<TreeNode, TreeNode> parent = new HashMap<>();
         Map<TreeNode, Integer> depth = new HashMap<>();
@@ -24171,7 +24357,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return a;
     }
 }', 1, '2026-12-20 14:09:20');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:lru-cache', 'optimal', '最优解 · 哈希表 + 手写双向链表', '哈希表定位节点、带首尾哨兵的双向链表维护访问顺序，摘链与插头都只改常数个指针，单次均摊 O(1)、空间 O(capacity)。', 'java', 'class LRUCache {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:lru-cache', 'optimal', '最优解 · 哈希表 + 手写双向链表', '哈希表定位节点、带首尾哨兵的双向链表维护访问顺序，摘链与插头都只改常数个指针，单次均摊 O(1)、空间 O(capacity)。', 'java', 'import java.util.*;
+
+class LRUCache {
     private static class Entry {
         int key;
         int value;
@@ -24240,7 +24428,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         addToFront(node);
     }
 }', 1, '2026-12-20 14:09:04');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:lru-cache', 'exam', '机试好记解 · 访问序 LinkedHashMap', 'accessOrder 的 LinkedHashMap 自动维护最近使用顺序，重写 removeEldestEntry 就完成淘汰，十行以内；单次均摊 O(1)、空间 O(capacity)。', 'java', 'class LRUCache {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:lru-cache', 'exam', '机试好记解 · 访问序 LinkedHashMap', 'accessOrder 的 LinkedHashMap 自动维护最近使用顺序，重写 removeEldestEntry 就完成淘汰，十行以内；单次均摊 O(1)、空间 O(capacity)。', 'java', 'import java.util.*;
+
+class LRUCache {
     private final int limit;
     private final LinkedHashMap<Integer, Integer> cache;
 
@@ -24268,7 +24458,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
     }
 }', 1, '2026-12-20 14:09:07');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:maximum-depth-of-binary-tree', 'exam', '机试好记解 · 层序 BFS 数层', '队列每轮固化长度消费一整层、层数自增，不写递归且模板通用，时间 O(n)、空间 O(w)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:maximum-depth-of-binary-tree', 'exam', '机试好记解 · 层序 BFS 数层', '队列每轮固化长度消费一整层、层数自增，不写递归且模板通用，时间 O(n)、空间 O(w)。', 'java', 'import java.util.*;
+
+class Solution {
     public int maxDepth(TreeNode root) {
         if (root == null) return 0;
         Deque<TreeNode> queue = new ArrayDeque<>();
@@ -24395,7 +24587,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ((double) merged[total / 2 - 1] + merged[total / 2]) / 2.0;
     }
 }', 1, '2026-12-20 14:09:39');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:merge-intervals', 'optimal', '最优解 · 排序后一趟合并', '按左端点排序后单趟扫描，当前左端点不大于尾段右端点就并入并取 max；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:merge-intervals', 'optimal', '最优解 · 排序后一趟合并', '按左端点排序后单趟扫描，当前左端点不大于尾段右端点就并入并取 max；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] merge(int[][] intervals) {
         int n = intervals.length;
         if (n == 0) return new int[0][];
@@ -24414,7 +24608,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return Arrays.copyOf(res, m);
     }
 }', 1, '2026-12-20 13:59:10');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:merge-intervals', 'exam', '机试好记解 · 端点事件扫描线', '把区间拆成起点 +1、终点后一位 -1 的事件排序扫一遍，覆盖层数由 0 变正开段、回落 0 封段；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:merge-intervals', 'exam', '机试好记解 · 端点事件扫描线', '把区间拆成起点 +1、终点后一位 -1 的事件排序扫一遍，覆盖层数由 0 变正开段、回落 0 封段；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] merge(int[][] intervals) {
         List<int[]> events = new ArrayList<>();
         for (int[] it : intervals) {
@@ -24470,7 +24666,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dummy.next;
     }
 }', 1, '2026-12-20 14:09:04');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:merge-k-sorted-lists', 'exam', '机试好记解 · 最小堆多路归并', 'k 个非空链头进小根堆，每次弹最小接尾再补入其后继，模板短且无递归，时间 O(N log k)、空间 O(k)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:merge-k-sorted-lists', 'exam', '机试好记解 · 最小堆多路归并', 'k 个非空链头进小根堆，每次弹最小接尾再补入其后继，模板短且无递归，时间 O(N log k)、空间 O(k)。', 'java', 'import java.util.*;
+
+class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
         PriorityQueue<ListNode> heap = new PriorityQueue<ListNode>((a, b) -> a.val - b.val);
         if (lists != null) {
@@ -24494,7 +24692,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dummy.next;
     }
 }', 1, '2026-12-20 14:09:04');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:min-stack', 'optimal', '最优解 · 数据栈 + 最小值栈同步', '维护等高的数据栈与最小值栈，压栈时同步压入当前最小值，弹栈时两栈同时弹出。单次操作 O(1)，空间 O(m)。', 'java', 'class MinStack {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:min-stack', 'optimal', '最优解 · 数据栈 + 最小值栈同步', '维护等高的数据栈与最小值栈，压栈时同步压入当前最小值，弹栈时两栈同时弹出。单次操作 O(1)，空间 O(m)。', 'java', 'import java.util.*;
+
+class MinStack {
     private final ArrayDeque<Integer> dataStack = new ArrayDeque<>();
     private final ArrayDeque<Integer> minStack = new ArrayDeque<>();
 
@@ -24523,7 +24723,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return minStack.peek();
     }
 }', 1, '2026-12-20 14:09:41');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:min-stack', 'exam', '机试好记解 · 单栈存二元组', '一个栈里压"元素 + 入栈后的最小值"二元组，top/getMin 各读一维，不存在两栈不同步问题。单次操作 O(1)，空间 O(m)。', 'java', 'class MinStack {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:min-stack', 'exam', '机试好记解 · 单栈存二元组', '一个栈里压"元素 + 入栈后的最小值"二元组，top/getMin 各读一维，不存在两栈不同步问题。单次操作 O(1)，空间 O(m)。', 'java', 'import java.util.*;
+
+class MinStack {
     private final ArrayDeque<int[]> stack = new ArrayDeque<>();
 
     public MinStack() {
@@ -24566,7 +24768,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dp[cols - 1];
     }
 }', 1, '2026-12-20 14:16:12');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:minimum-path-sum', 'exam', '机试好记解 · 终点记忆化递归', 'dfs(r,c) 取上方、左方较小值递归累加，memo 缓存使每格只算一次，不用管循环顺序。时间 O(rows·cols)，空间 O(rows·cols)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:minimum-path-sum', 'exam', '机试好记解 · 终点记忆化递归', 'dfs(r,c) 取上方、左方较小值递归累加，memo 缓存使每格只算一次，不用管循环顺序。时间 O(rows·cols)，空间 O(rows·cols)。', 'java', 'import java.util.*;
+
+class Solution {
     public int minPathSum(int[][] grid) {
         int rows = grid.length;
         int cols = grid[0].length;
@@ -24670,7 +24874,9 @@ public class Solution {
         return -1;
     }
 }', 1, '2026-12-20 13:59:08');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:n-queens', 'optimal', '最优解 · 逐行回溯 + 三数组剪枝', '按行放置，用列数组与两条对角线数组 O(1) 判冲突，列号升序试探天然字典序；时间最坏 O(n!)（实际极少节点），空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:n-queens', 'optimal', '最优解 · 逐行回溯 + 三数组剪枝', '按行放置，用列数组与两条对角线数组 O(1) 判冲突，列号升序试探天然字典序；时间最坏 O(n!)（实际极少节点），空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<String>> solveNQueens(int n) {
         List<List<String>> result = new ArrayList<>();
         if (n <= 0) {
@@ -24714,7 +24920,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:09:33');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:n-queens', 'exam', '机试好记解 · 列号全排列 + 对角线校验', '用下一个排列按字典序枚举列号的全部排法，再两两校验对角线，不用标记数组和下标偏移；时间 O(n!·n²)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:n-queens', 'exam', '机试好记解 · 列号全排列 + 对角线校验', '用下一个排列按字典序枚举列号的全部排法，再两两校验对角线，不用标记数组和下标偏移；时间 O(n!·n²)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<String>> solveNQueens(int n) {
         List<List<String>> result = new ArrayList<>();
         if (n <= 0) {
@@ -24805,7 +25013,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:16:20');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:next-permutation', 'exam', '机试好记解 · 交换后直接排序后缀', '前两步相同，只是把「反转后缀」换成对后缀直接排序，不必证明后缀递减，代码更直白，时间 O(n log n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:next-permutation', 'exam', '机试好记解 · 交换后直接排序后缀', '前两步相同，只是把「反转后缀」换成对后缀直接排序，不必证明后缀递减，代码更直白，时间 O(n log n)。', 'java', 'import java.util.*;
+
+class Solution {
     public void nextPermutation(int[] values) {
         int n = values.length;
         if (n < 2) return;
@@ -24949,7 +25159,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return prev;
     }
 }', 1, '2026-12-20 13:59:21');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:palindrome-linked-list', 'exam', '机试好记解 · 值拷进动态数组后首尾双指针', '把值依次放进数组后用首尾双指针比较，不碰任何指针、不可能破坏原链，时间 O(n)、空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:palindrome-linked-list', 'exam', '机试好记解 · 值拷进动态数组后首尾双指针', '把值依次放进数组后用首尾双指针比较，不碰任何指针、不可能破坏原链，时间 O(n)、空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public boolean isPalindrome(ListNode head) {
         List<Integer> vals = new ArrayList<>();
         for (ListNode p = head; p != null; p = p.next) vals.add(p.val);
@@ -24963,7 +25175,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return true;
     }
 }', 1, '2026-12-20 13:59:21');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:palindrome-partitioning', 'optimal', '最优解 · 回文区间 DP + 短前缀回溯', '区间 DP 预处理回文表让判定变 O(1)，再按结束下标递增回溯使输出天然字典序；时间 O(n² + n·2^n)，空间 O(n²)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:palindrome-partitioning', 'optimal', '最优解 · 回文区间 DP + 短前缀回溯', '区间 DP 预处理回文表让判定变 O(1)，再按结束下标递增回溯使输出天然字典序；时间 O(n² + n·2^n)，空间 O(n²)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<String>> partition(String text) {
         int n = text.length();
         boolean[][] isPal = new boolean[n][n];
@@ -24994,7 +25208,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:09:32');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:palindrome-partitioning', 'exam', '机试好记解 · 双指针判回文 + 排序', '回溯时用双指针现场判回文，最后按逐段字符串比较排序，不用预处理也不用想下标依赖；时间 O(2^n·n²)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:palindrome-partitioning', 'exam', '机试好记解 · 双指针判回文 + 排序', '回溯时用双指针现场判回文，最后按逐段字符串比较排序，不用预处理也不用想下标依赖；时间 O(2^n·n²)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<String>> partition(String text) {
         List<List<String>> result = new ArrayList<>();
         backtrack(text, 0, new ArrayList<String>(), result);
@@ -25087,7 +25303,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ok;
     }
 }', 1, '2026-12-20 14:16:09');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:partition-labels', 'optimal', '最优解 · 末位下标贪心切分', '先统计每个字母末位，再扫描扩张当前段右端，追平即切。时间 O(n)，空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:partition-labels', 'optimal', '最优解 · 末位下标贪心切分', '先统计每个字母末位，再扫描扩张当前段右端，追平即切。时间 O(n)，空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> partitionLabels(String text) {
         List<Integer> res = new ArrayList<>();
         int n = text.length();
@@ -25106,7 +25324,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 14:15:59');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:partition-labels', 'exam', '机试好记解 · 合并字符区间', '把每个字母的首末位置当区间，按左端点排序后合并，每组长度即答案；标准区间合并模板。时间 O(n + 26 log 26)，空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:partition-labels', 'exam', '机试好记解 · 合并字符区间', '把每个字母的首末位置当区间，按左端点排序后合并，每组长度即答案；标准区间合并模板。时间 O(n + 26 log 26)，空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> partitionLabels(String text) {
         List<Integer> res = new ArrayList<>();
         int[] first = new int[26];
@@ -25140,7 +25360,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 14:15:59');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:path-sum-iii', 'optimal', '最优解 · 前缀和哈希 DFS', '祖先链上维护累积和出现次数，查询 sum - target 即得以当前节点为终点的路径数，回溯时撤销；时间 O(n)，空间 O(h)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:path-sum-iii', 'optimal', '最优解 · 前缀和哈希 DFS', '祖先链上维护累积和出现次数，查询 sum - target 即得以当前节点为终点的路径数，回溯时撤销；时间 O(n)，空间 O(h)。', 'java', 'import java.util.*;
+
+class Solution {
     private final Map<Long, Integer> prefixCount = new HashMap<>();
 
     public int pathSum(TreeNode root, int target) {
@@ -25202,7 +25424,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dp[area];
     }
 }', 1, '2026-12-20 14:16:04');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:permutations', 'optimal', '最优解 · 排序后 used 回溯', '候选值升序排序后用 used 标记逐位挑选更小值，输出天然字典序、无需排序；时间 O(n·n!)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:permutations', 'optimal', '最优解 · 排序后 used 回溯', '候选值升序排序后用 used 标记逐位挑选更小值，输出天然字典序、无需排序；时间 O(n·n!)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> permute(int[] values) {
         int[] ordered = Arrays.copyOf(values, values.length);
         Arrays.sort(ordered);
@@ -25229,7 +25453,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:09:26');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:permutations', 'exam', '机试好记解 · 下一个排列迭代', '从升序最小排列出发反复求下一个字典序排列，不用递归也不用 used 数组；时间 O(n·n!)，额外空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:permutations', 'exam', '机试好记解 · 下一个排列迭代', '从升序最小排列出发反复求下一个字典序排列，不用递归也不用 used 数组；时间 O(n·n!)，额外空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> permute(int[] values) {
         int n = values.length;
         int[] cur = Arrays.copyOf(values, n);
@@ -25902,7 +26128,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dummy.next;
     }
 }', 1, '2026-12-20 13:59:31');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:spiral-matrix', 'optimal', '最优解 · 四边界收缩', '用上下左右四条边界描述未访问矩形，每扫完一条边向内推一格，底边与左边前复查边界防重复；时间 O(r·c)，额外空间 O(1)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:spiral-matrix', 'optimal', '最优解 · 四边界收缩', '用上下左右四条边界描述未访问矩形，每扫完一条边向内推一格，底边与左边前复查边界防重复；时间 O(r·c)，额外空间 O(1)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> spiralOrder(int[][] grid) {
         List<Integer> res = new ArrayList<>();
         if (grid == null || grid.length == 0 || grid[0].length == 0) return res;
@@ -25927,7 +26155,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:59:16');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:spiral-matrix', 'exam', '机试好记解 · 方向数组 + 访问标记模拟', '按右、下、左、上的方向数组逐格前进，撞边界或撞已访问格子就右转，固定走 r·c 步；时间 O(r·c)，额外空间 O(r·c)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:spiral-matrix', 'exam', '机试好记解 · 方向数组 + 访问标记模拟', '按右、下、左、上的方向数组逐格前进，撞边界或撞已访问格子就右转，固定走 r·c 步；时间 O(r·c)，额外空间 O(r·c)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<Integer> spiralOrder(int[][] grid) {
         List<Integer> res = new ArrayList<>();
         if (grid == null || grid.length == 0 || grid[0].length == 0) return res;
@@ -25955,7 +26185,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:59:16');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:subarray-sum-equals-k', 'optimal', '最优解 · 前缀和 + 哈希计数', '边累加前缀和边查表统计历史前缀出现次数，先查后写避免重复计数；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:subarray-sum-equals-k', 'optimal', '最优解 · 前缀和 + 哈希计数', '边累加前缀和边查表统计历史前缀出现次数，先查后写避免重复计数；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int subarraySum(int[] values, int target) {
         Map<Long, Integer> counts = new HashMap<>();
         counts.put(0L, 1);
@@ -25983,7 +26215,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return total;
     }
 }', 1, '2026-12-20 13:59:06');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:subsets', 'optimal', '最优解 · 按规模分层回溯', '排序后按目标规模 0..n 逐层做组合回溯并剪枝，一次满足组内升序、先按长度再按字典序；时间 O(n·2^n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:subsets', 'optimal', '最优解 · 按规模分层回溯', '排序后按目标规模 0..n 逐层做组合回溯并剪枝，一次满足组内升序、先按长度再按字典序；时间 O(n·2^n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> subsets(int[] values) {
         int[] ordered = Arrays.copyOf(values, values.length);
         Arrays.sort(ordered);
@@ -26006,7 +26240,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 14:09:27');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:subsets', 'exam', '机试好记解 · 掩码枚举 + 排序', '用 0..2^n-1 的掩码枚举全部子集再按长度优先、同长字典序排序，纯两层循环最直白；时间 O(2^n·n²)，空间 O(2^n·n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:subsets', 'exam', '机试好记解 · 掩码枚举 + 排序', '用 0..2^n-1 的掩码枚举全部子集再按长度优先、同长字典序排序，纯两层循环最直白；时间 O(2^n·n²)，空间 O(2^n·n)。', 'java', 'import java.util.*;
+
+class Solution {
     public List<List<Integer>> subsets(int[] values) {
         int[] ordered = Arrays.copyOf(values, values.length);
         Arrays.sort(ordered);
@@ -26076,7 +26312,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return isMirror(a.left, b.right) && isMirror(a.right, b.left);
     }
 }', 1, '2026-12-20 14:09:09');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:symmetric-tree', 'exam', '机试好记解 · 逐层回文判定', '层序遍历把缺位补 null 收成一层序列，再逐层双指针判回文，只用到 BFS 与回文两个熟模板；时间 O(n)、空间 O(w)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:symmetric-tree', 'exam', '机试好记解 · 逐层回文判定', '层序遍历把缺位补 null 收成一层序列，再逐层双指针判回文，只用到 BFS 与回文两个熟模板；时间 O(n)、空间 O(w)。', 'java', 'import java.util.*;
+
+class Solution {
     public boolean isSymmetric(TreeNode root) {
         if (root == null) return true;
         Deque<TreeNode> queue = new LinkedList<TreeNode>();
@@ -26108,7 +26346,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return true;
     }
 }', 1, '2026-12-20 14:09:09');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:top-k-frequent-elements', 'optimal', '最优解 · 哈希计数 + 容量 limit 的小顶堆', '按「频次小者更差、同频数值大者更差」定义堆顶，只保留优先级最高的 limit 项，再倒序回填。时间 O(n + u log limit)，空间 O(u)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:top-k-frequent-elements', 'optimal', '最优解 · 哈希计数 + 容量 limit 的小顶堆', '按「频次小者更差、同频数值大者更差」定义堆顶，只保留优先级最高的 limit 项，再倒序回填。时间 O(n + u log limit)，空间 O(u)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] topKFrequent(int[] values, int limit) {
         if (values == null || values.length == 0 || limit <= 0) return new int[0];
         Map<Integer, Integer> cnt = new HashMap<>();
@@ -26140,7 +26380,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return a[0] < b[0];
     }
 }', 1, '2026-12-20 14:15:54');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:top-k-frequent-elements', 'exam', '机试好记解 · 哈希计数 + 全排序截取', '统计频次后用两行比较器（频次降序、同频数值升序）整体排序取前 limit 项，最不容易写错。时间 O(n + u log u)，空间 O(u)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:top-k-frequent-elements', 'exam', '机试好记解 · 哈希计数 + 全排序截取', '统计频次后用两行比较器（频次降序、同频数值升序）整体排序取前 limit 项，最不容易写错。时间 O(n + u log u)，空间 O(u)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] topKFrequent(int[] values, int limit) {
         if (values == null || values.length == 0 || limit <= 0) return new int[0];
         Map<Integer, Integer> cnt = new HashMap<>();
@@ -26227,7 +26469,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) dp[shortDim - 1];
     }
 }', 1, '2026-12-20 14:16:11');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:validate-binary-search-tree', 'optimal', '最优解 · 中序迭代校验', '显式栈做中序遍历，只用一个 long 前驱判断序列是否严格递增，命中即返回 false，时间 O(n)、空间 O(h)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:validate-binary-search-tree', 'optimal', '最优解 · 中序迭代校验', '显式栈做中序遍历，只用一个 long 前驱判断序列是否严格递增，命中即返回 false，时间 O(n)、空间 O(h)。', 'java', 'import java.util.*;
+
+class Solution {
     public boolean isValidBST(TreeNode root) {
         Deque<TreeNode> stack = new ArrayDeque<>();
         TreeNode curr = root;
@@ -26256,7 +26500,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return check(node.left, low, node.val) && check(node.right, node.val, high);
     }
 }', 1, '2026-12-20 14:09:13');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:word-break', 'optimal', '最优解 · 最长词长窗口 DP', 'dp[i] 表示前 i 个字符可切分，分割点只在 maxLen 窗口内回看，词典用 HashSet 去重。时间 O(n·L²)，空间 O(M+n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:word-break', 'optimal', '最优解 · 最长词长窗口 DP', 'dp[i] 表示前 i 个字符可切分，分割点只在 maxLen 窗口内回看，词典用 HashSet 去重。时间 O(n·L²)，空间 O(M+n)。', 'java', 'import java.util.*;
+
+class Solution {
     public boolean wordBreak(String text, List<String> codes) {
         int n = text.length();
         if (n == 0) return true;
@@ -26281,7 +26527,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return dp[n];
     }
 }', 1, '2026-12-20 14:16:06');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:word-break', 'exam', '机试好记解 · 起点记忆化 DFS', 'dfs(i) 试遍从 i 开始的每个词典前缀、能走通就真，byte 三态 memo 去掉重复子问题。时间 O(n·L²)，空间 O(M+n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hot100:word-break', 'exam', '机试好记解 · 起点记忆化 DFS', 'dfs(i) 试遍从 i 开始的每个词典前缀、能走通就真，byte 三态 memo 去掉重复子问题。时间 O(n·L²)，空间 O(M+n)。', 'java', 'import java.util.*;
+
+class Solution {
     private String s;
     private Set<String> dict;
     private int maxLen;
@@ -26423,7 +26671,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return found;
     }
 }', 1, '2026-12-20 14:09:31');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-01', 'optimal', '最优解 · 有序集合判重 + 万位顺延', '按提交顺序校验标准化，TreeSet 判重并在冲突时把数字加 10000 顺延，迭代即字典序；时间 O(X·L + X log X)，空间 O(X)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-01', 'optimal', '最优解 · 有序集合判重 + 万位顺延', '按提交顺序校验标准化，TreeSet 判重并在冲突时把数字加 10000 顺延，迭代即字典序；时间 O(X·L + X log X)，空间 O(X)。', 'java', 'import java.util.*;
+
+class Solution {
     public String[] normalizeStudentIds(String[] ids) {
         java.util.TreeSet<String> used = new java.util.TreeSet<>();
         for (String raw : ids) {
@@ -26466,7 +26716,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return sb.toString();
     }
 }', 1, '2026-12-20 13:45:35');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-01', 'exam', '机试好记解 · 结果列表线性判重', '把已保留编号放进 ArrayList，拼串后 contains 判重、冲突加 10000 重试，最后整体排序；好写在完全不需要集合结构，时间 O(X²·10 + X log X)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-01', 'exam', '机试好记解 · 结果列表线性判重', '把已保留编号放进 ArrayList，拼串后 contains 判重、冲突加 10000 重试，最后整体排序；好写在完全不需要集合结构，时间 O(X²·10 + X log X)。', 'java', 'import java.util.*;
+
+class Solution {
     public String[] normalizeStudentIds(String[] ids) {
         java.util.List<String> kept = new java.util.ArrayList<>();
         for (String raw : ids) {
@@ -26570,7 +26822,9 @@ public class Solution {
     }
 }
 ', 1, '2026-12-20 13:45:36');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-02', 'exam', '机试好记解 · 枚举区间和 + 整体排序', '双层循环生成全部 n(n+1)/2 个区间和后一次排序，取升序第 M−k 个；时间 O(n² log n)，空间 O(n²)，最好记。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-02', 'exam', '机试好记解 · 枚举区间和 + 整体排序', '双层循环生成全部 n(n+1)/2 个区间和后一次排序，取升序第 M−k 个；时间 O(n² log n)，空间 O(n²)，最好记。', 'java', 'import java.util.*;
+
+class Solution {
     public long kthLargestProfit(int[] a, int k) {
         int n = a.length;
         long[] sums = new long[n * (n + 1) / 2];
@@ -26586,7 +26840,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return sums[sums.length - k];
     }
 }', 1, '2026-12-20 13:45:36');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-03', 'optimal', '最优解 · 先序 DFS 剪枝 + 父指针回溯', '按路径字典序先序枚举，跨度超限即整枝剪掉，叶子处代价严格更小才更新，最后沿 parent 回溯路径；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-03', 'optimal', '最优解 · 先序 DFS 剪枝 + 父指针回溯', '按路径字典序先序枚举，跨度超限即整枝剪掉，叶子处代价严格更小才更新，最后沿 parent 回溯路径；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] planRescueRoute(int n, int alpha, int beta, int spanLimit, int[][] nodes) {
         int[] height = new int[n + 1];
         int[] leftChild = new int[n + 1];
@@ -26672,7 +26928,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (long) beta * (from - to);
     }
 }', 1, '2026-12-20 13:53:29');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-03', 'exam', '机试好记解 · 队列枚举叶子 + 显式比较路径', '队列铺开所有前缀，合法叶子回溯出路径并与当前最优逐位比较编号字典序；最坏时间 O(n²)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-03', 'exam', '机试好记解 · 队列枚举叶子 + 显式比较路径', '队列铺开所有前缀，合法叶子回溯出路径并与当前最优逐位比较编号字典序；最坏时间 O(n²)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] planRescueRoute(int n, int alpha, int beta, int spanLimit, int[][] nodes) {
         int[] height = new int[n + 1];
         int[] leftChild = new int[n + 1];
@@ -26764,7 +27022,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (long) beta * (from - to);
     }
 }', 1, '2026-12-20 13:53:29');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-04', 'optimal', '最优解 · 最近出现位置哈希 + 无重复窗口', '哈希表记录每个编号最近下标，命中窗口内旧位置就计数并把左界收缩到其后；时间 O(n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-04', 'optimal', '最优解 · 最近出现位置哈希 + 无重复窗口', '哈希表记录每个编号最近下标，命中窗口内旧位置就计数并把左界收缩到其后；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int countClosedRoutes(int[] locations) {
         HashMap<Integer, Integer> last = new HashMap<>();
         int left = 0, count = 0;
@@ -26780,7 +27040,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return count;
     }
 }', 1, '2026-12-20 13:53:02');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-04', 'exam', '机试好记解 · 排序压缩 + 定长数组', '先排序压缩编号，再用 int 数组存最近出现位置替代哈希表；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-04', 'exam', '机试好记解 · 排序压缩 + 定长数组', '先排序压缩编号，再用 int 数组存最近出现位置替代哈希表；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int countClosedRoutes(int[] locations) {
         int n = locations.length;
         if (n == 0) return 0;
@@ -26804,7 +27066,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return count;
     }
 }', 1, '2026-12-20 13:53:02');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-05', 'optimal', '最优解 · 双栈迭代求值', '两个栈保存外层累计和与当前倍数，遇 ] 回填 外层和 + 倍数×内层和；时间 O(|expr|)，空间 O(嵌套深度)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-05', 'optimal', '最优解 · 双栈迭代求值', '两个栈保存外层累计和与当前倍数，遇 ] 回填 外层和 + 倍数×内层和；时间 O(|expr|)，空间 O(嵌套深度)。', 'java', 'import java.util.*;
+
+class Solution {
     public long evaluateRiverFlow(int[] flow, String expr) {
         Deque<Long> outer = new ArrayDeque<>();
         Deque<Long> mults = new ArrayDeque<>();
@@ -27041,7 +27305,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best;
     }
 }', 1, '2026-12-20 13:53:04');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-09', 'optimal', '最优解 · 状态压缩 + 奇偶对齐', 'dp[mask][last] 记最早送达时刻，转移时按网格奇偶性对齐时间，最后加回程距离，时间 O(2^n·n²)，空间 O(2^n·n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-09', 'optimal', '最优解 · 状态压缩 + 奇偶对齐', 'dp[mask][last] 记最早送达时刻，转移时按网格奇偶性对齐时间，最后加回程距离，时间 O(2^n·n²)，空间 O(2^n·n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int shortestDeliveryTime(int[][] orders, int capacity) {
         int n = orders.length;
         long totalWeight = 0;
@@ -27087,7 +27353,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans >= INF ? -1 : (int) ans;
     }
 }', 1, '2026-12-20 13:58:54');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-09', 'exam', '机试好记解 · 状压记忆化（前驱反推）', 'finish(mask, last) 由「删掉 last」的子状态递归求最早时刻，不用维护 mask 枚举顺序，时间 O(2^n·n²)，空间 O(2^n·n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261115-09', 'exam', '机试好记解 · 状压记忆化（前驱反推）', 'finish(mask, last) 由「删掉 last」的子状态递归求最早时刻，不用维护 mask 枚举顺序，时间 O(2^n·n²)，空间 O(2^n·n)。', 'java', 'import java.util.*;
+
+class Solution {
     private int n;
     private int full;
     private long[][] dist;
@@ -27145,7 +27413,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:58:54');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-01', 'optimal', '最优解 · 按类型排序后线性合并', '规范化端点后按 (类型, 起点, 终点) 一次排序，单趟扫描合并同类型连续区间，最后按 (起点, 类型) 重排；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-01', 'optimal', '最优解 · 按类型排序后线性合并', '规范化端点后按 (类型, 起点, 终点) 一次排序，单趟扫描合并同类型连续区间，最后按 (起点, 类型) 重排；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] mergePipes(int[][] pipes) {
         int n = pipes.length;
         int[][] norm = new int[n][3];
@@ -27184,7 +27454,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:45:40');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-01', 'exam', '机试好记解 · 哈希分桶后逐组合并', '用 HashMap 按类型分桶，桶内各自排序合并再汇总排序，分组逻辑最直白；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-01', 'exam', '机试好记解 · 哈希分桶后逐组合并', '用 HashMap 按类型分桶，桶内各自排序合并再汇总排序，分组逻辑最直白；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[][] mergePipes(int[][] pipes) {
         Map<Integer, List<int[]>> groups = new HashMap<>();
         for (int[] p : pipes) {
@@ -27222,7 +27494,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return out;
     }
 }', 1, '2026-12-20 13:45:40');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-02', 'optimal', '最优解 · 分组排序 + 前缀和', '按 toolId 分组、组内降序排序后做 long 前缀和，查询 O(1) 取 min(k, 组大小) 相除；时间 O(n log n + q)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-02', 'optimal', '最优解 · 分组排序 + 前缀和', '按 toolId 分组、组内降序排序后做 long 前缀和，查询 O(1) 取 min(k, 组大小) 相除；时间 O(n log n + q)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] slowestCallAverages(int n, int q, int[][] calls, int[][] queries) {
         HashMap<Integer, List<Integer>> groups = new HashMap<>();
         for (int[] c : calls) {
@@ -27253,7 +27527,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans;
     }
 }', 1, '2026-12-20 13:53:05');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-02', 'exam', '机试好记解 · 离线按 k 升序累加', '查询按工具分组并按 k 升序离线处理，用累加器随指针前移代替前缀和数组；时间 O(n log n + q log q)，逻辑只需一个 while。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-02', 'exam', '机试好记解 · 离线按 k 升序累加', '查询按工具分组并按 k 升序离线处理，用累加器随指针前移代替前缀和数组；时间 O(n log n + q log q)，逻辑只需一个 while。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] slowestCallAverages(int n, int q, int[][] calls, int[][] queries) {
         HashMap<Integer, List<Integer>> groups = new HashMap<>();
         for (int[] c : calls) {
@@ -27332,7 +27608,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best == Integer.MAX_VALUE ? -1 : best;
     }
 }', 1, '2026-12-20 13:45:41');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-03', 'exam', '机试好记解 · 有序映射维护窗口极值', '用 TreeMap 统计窗口内每种深度的次数，firstKey/lastKey 直接给极差，省掉队列下标细节；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-03', 'exam', '机试好记解 · 有序映射维护窗口极值', '用 TreeMap 统计窗口内每种深度的次数，firstKey/lastKey 直接给极差，省掉队列下标细节；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int shortestMiningSegment(int n, int d, long m, int[] depths, int[] ores) {
         TreeMap<Integer, Integer> counter = new TreeMap<>();
         int left = 0;
@@ -27372,7 +27650,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 13:45:41');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-04', 'optimal', '最优解 · 容量为 k 的大顶堆筛选', '维护装「最差候选」的容量 k 大顶堆，超出即弹出最远者，最后倒序出堆得升序结果；时间 O(n·d + n log k)，空间 O(k)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-04', 'optimal', '最优解 · 容量为 k 的大顶堆筛选', '维护装「最差候选」的容量 k 大顶堆，超出即弹出最远者，最后倒序出堆得升序结果；时间 O(n·d + n log k)，空间 O(k)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] nearestVectors(int[] N, int[][] M) {
         int n = N[0];
         int d = N[1];
@@ -27399,7 +27679,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:45:42');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-04', 'exam', '机试好记解 · 距离平方全量排序', '把 (距离平方, 编号) 全部算出来按双关键字排序取前 k 个，逻辑最短、并列规则天然满足；时间 O(n·d + n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-04', 'exam', '机试好记解 · 距离平方全量排序', '把 (距离平方, 编号) 全部算出来按双关键字排序取前 k 个，逻辑最短、并列规则天然满足；时间 O(n·d + n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] nearestVectors(int[] N, int[][] M) {
         int n = N[0];
         int d = N[1];
@@ -27475,7 +27757,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:45:43');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-05', 'exam', '机试好记解 · 顺序装车 + 稳定比较排序', '把 (剩余载重, 件数) 存进 List 用稳定排序按剩余载重升序排，再去取件数，十行写完；时间 O(n + t log t)，空间 O(t)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-05', 'exam', '机试好记解 · 顺序装车 + 稳定比较排序', '把 (剩余载重, 件数) 存进 List 用稳定排序按剩余载重升序排，再去取件数，十行写完；时间 O(n + t log t)，空间 O(t)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] dispatchCargoCounts(int[][] goods, int maxCap, int maxVol) {
         int n = goods.length;
         if (n == 0) {
@@ -27509,7 +27793,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:45:43');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-06', 'optimal', '最优解 · 哈希离散化 + Kahn 拓扑关键路径', 'HashMap 把 1e9 级编号映射成连续下标，入度队列按拓扑序求各任务最早完成时刻并取最大；时间 O(n+e)，空间 O(n+e)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-06', 'optimal', '最优解 · 哈希离散化 + Kahn 拓扑关键路径', 'HashMap 把 1e9 级编号映射成连续下标，入度队列按拓扑序求各任务最早完成时刻并取最大；时间 O(n+e)，空间 O(n+e)。', 'java', 'import java.util.*;
+
+class Solution {
     public long minimumPipelineTime(int[][] times, int[][] dependencies) {
         int n = times.length;
         if (n == 0) return 0;
@@ -27550,7 +27836,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans;
     }
 }', 1, '2026-12-20 13:53:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-06', 'exam', '机试好记解 · 排序二分映射 + 记忆化递推', '编号排序后二分定位下标，按前驱用显式栈记忆化递推完成时刻；时间 O((n+e) log n)，空间 O(n+e)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-06', 'exam', '机试好记解 · 排序二分映射 + 记忆化递推', '编号排序后二分定位下标，按前驱用显式栈记忆化递推完成时刻；时间 O((n+e) log n)，空间 O(n+e)。', 'java', 'import java.util.*;
+
+class Solution {
     public long minimumPipelineTime(int[][] times, int[][] dependencies) {
         int n = times.length;
         if (n == 0) return 0;
@@ -27607,7 +27895,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans;
     }
 }', 1, '2026-12-20 13:53:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-07', 'optimal', '最优解 · 大小为 k 的小顶堆', '聚合后用只留 k 个候选的小顶堆（堆顶为最差：总量小或工号大），最终逆序取出；时间 O(n + u log k)，空间 O(u + k)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-07', 'optimal', '最优解 · 大小为 k 的小顶堆', '聚合后用只留 k 个候选的小顶堆（堆顶为最差：总量小或工号大），最终逆序取出；时间 O(n + u log k)，空间 O(u + k)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] rankTokenUsage(int[][] records, int k) {
         HashMap<Integer, Long> sum = new HashMap<>();
         for (int[] r : records) {
@@ -27627,7 +27917,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans;
     }
 }', 1, '2026-12-20 13:53:06');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-07', 'exam', '机试好记解 · 聚合后双关键字排序', 'HashMap 累加后按「总量降序、工号升序」整体排序再截前 k，代码最短；时间 O(n + u log u)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-07', 'exam', '机试好记解 · 聚合后双关键字排序', 'HashMap 累加后按「总量降序、工号升序」整体排序再截前 k，代码最短；时间 O(n + u log u)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] rankTokenUsage(int[][] records, int k) {
         HashMap<Integer, Long> sum = new HashMap<>();
         for (int[] r : records) {
@@ -27665,7 +27957,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return -1;
     }
 }', 1, '2026-12-20 13:53:07');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-08', 'exam', '机试好记解 · TreeMap 多重集窗口', '用 TreeMap 计数充当窗口多重集，加新减旧后取 firstKey/lastKey 求极差，不用维护队列下标；时间 O(n log w)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-08', 'exam', '机试好记解 · TreeMap 多重集窗口', '用 TreeMap 计数充当窗口多重集，加新减旧后取 firstKey/lastKey 求极差，不用维护队列下标；时间 O(n log w)。', 'java', 'import java.util.*;
+
+class Solution {
     public int firstAnomalousCommit(int[] commits, int[] performanceScores, int w, int threshold) {
         int n = performanceScores.length;
         TreeMap<Integer, Integer> map = new TreeMap<>();
@@ -27684,7 +27978,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return -1;
     }
 }', 1, '2026-12-20 13:53:07');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-09', 'optimal', '最优解 · 枚举上下边界 + 列连续段', '固定上下边界后逐列增量判断是否整段同值，再找同值的连续列段，时间 O(m²n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-09', 'optimal', '最优解 · 枚举上下边界 + 列连续段', '固定上下边界后逐列增量判断是否整段同值，再找同值的连续列段，时间 O(m²n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public int largestUniformRectangle(int[][] matrix) {
         int m = matrix.length;
         int n = matrix[0].length;
@@ -27749,7 +28045,9 @@ public class Solution {
     }
 }
 ', 1, '2026-12-20 13:58:55');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-10', 'optimal', '最优解 · 两遍扫描（先分词记账再定长填充）', '第一遍切分出每段的字符与次数并累加总长，第二遍开定长 char[] 用 Arrays.fill 按区间填充，一次分配、无扩容。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-10', 'optimal', '最优解 · 两遍扫描（先分词记账再定长填充）', '第一遍切分出每段的字符与次数并累加总长，第二遍开定长 char[] 用 Arrays.fill 按区间填充，一次分配、无扩容。', 'java', 'import java.util.*;
+
+public class Solution {
     public String decodeCompressedText(String compressed) {
         if (compressed == null || compressed.isEmpty()) return "";
         int n = compressed.length();
@@ -27823,7 +28121,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return sb.toString();
     }
 }', 1, '2026-12-20 14:18:21');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-11', 'optimal', '最优解 · 结尾等级三状态滚动 DP', '只维护「以易碎等级 1/2/3 结尾的最大收益」三个桶，逐件推进并先算后写回，时间 O(n)、额外空间 O(1)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-11', 'optimal', '最优解 · 结尾等级三状态滚动 DP', '只维护「以易碎等级 1/2/3 结尾的最大收益」三个桶，逐件推进并先算后写回，时间 O(n)、额外空间 O(1)。', 'java', 'import java.util.*;
+
+public class Solution {
     public int maximumExhibitValue(int n, int c, int[] values, int[] fragility) {
         int len = Math.min(n, values.length);
         long neg = Long.MIN_VALUE / 4;
@@ -27864,7 +28164,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) ans;
     }
 }', 1, '2026-12-20 14:18:22');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-12', 'optimal', '最优解 · long 位图 0/1 背包', '把可达子集和压进 long[] 位图，加入一个税额等于整图左移若干位后或回，单件 O(L / 64)，比布尔背包快 64 倍。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-12', 'optimal', '最优解 · long 位图 0/1 背包', '把可达子集和压进 long[] 位图，加入一个税额等于整图左移若干位后或回，单件 O(L / 64)，比布尔背包快 64 倍。', 'java', 'import java.util.*;
+
+public class Solution {
     public int maximumTaxedAmount(int unitPrice, int quantity, String[][] taxes) {
         long totalPrice = (long) unitPrice * quantity;
         int limit = (int) (totalPrice / 2);
@@ -27909,7 +28211,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) (totalPrice + best);
     }
 }', 1, '2026-12-20 14:18:23');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-12', 'exam', '机试好记解 · 逆序布尔背包', '从后往前扫配合 HashSet 完成「只留最后一条」去重，再用一维 boolean 数组逆序做标准 0/1 背包，最好默写。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-12', 'exam', '机试好记解 · 逆序布尔背包', '从后往前扫配合 HashSet 完成「只留最后一条」去重，再用一维 boolean 数组逆序做标准 0/1 背包，最好默写。', 'java', 'import java.util.*;
+
+public class Solution {
     public int maximumTaxedAmount(int unitPrice, int quantity, String[][] taxes) {
         long totalPrice = (long) unitPrice * quantity;
         int limit = (int) (totalPrice / 2);
@@ -27942,7 +28246,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) totalPrice;
     }
 }', 1, '2026-12-20 14:18:23');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-01', 'optimal', '最优解 · 查询按金额排序 + 单调指针', '前缀余额单调，把查询按目标金额升序用只前进的指针一次性求出所有首次达标位置，O(n + q log q)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-01', 'optimal', '最优解 · 查询按金额排序 + 单调指针', '前缀余额单调，把查询按目标金额升序用只前进的指针一次性求出所有首次达标位置，O(n + q log q)。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[] queryAccountBalance(int n, long[][] ops) {
         int len = Math.min(n, ops.length);
         long[] pre = new long[len + 1];
@@ -27981,7 +28287,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return ans;
     }
 }', 1, '2026-12-20 14:16:35');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-01', 'exam', '机试好记解 · 前缀余额 + 在线二分', '先累加前缀余额，每条查询在 [1, i+1] 上二分第一个 ≥ x 的位置，最直觉的 lower_bound 写法。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-01', 'exam', '机试好记解 · 前缀余额 + 在线二分', '先累加前缀余额，每条查询在 [1, i+1] 上二分第一个 ≥ x 的位置，最直觉的 lower_bound 写法。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[] queryAccountBalance(int n, long[][] ops) {
         int len = Math.min(n, ops.length);
         long[] pre = new long[len + 1];
@@ -28008,7 +28316,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return Arrays.copyOf(res, cnt);
     }
 }', 1, '2026-12-20 14:16:35');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-02', 'optimal', '最优解 · DFS 回溯（共享路径 + 退出回滚）', '一条共享路径列表加沿途路径和，进节点压栈、出节点回滚，走到叶子判和是否等于 target；时间 O(N + 输出)，空间 O(H)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-02', 'optimal', '最优解 · DFS 回溯（共享路径 + 退出回滚）', '一条共享路径列表加沿途路径和，进节点压栈、出节点回滚，走到叶子判和是否等于 target；时间 O(N + 输出)，空间 O(H)。', 'java', 'import java.util.*;
+
+public class Solution {
     private final List<int[]> res = new ArrayList<>();
 
     public int[][] findMagicTreePaths(TreeNode root, int target) {
@@ -28034,7 +28344,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         path.remove(path.size() - 1);
     }
 }', 1, '2026-12-20 14:18:18');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-02', 'exam', '机试好记解 · 自底向上分治（返回子树路径列表）', 'collect(node, remain) 直接返回该子树内所有和为 remain 的路径，上一层在头部插入自己的值；无可变状态、无回滚，最好默写。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-02', 'exam', '机试好记解 · 自底向上分治（返回子树路径列表）', 'collect(node, remain) 直接返回该子树内所有和为 remain 的路径，上一层在头部插入自己的值；无可变状态、无回滚，最好默写。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[][] findMagicTreePaths(TreeNode root, int target) {
         List<List<Integer>> paths = collect(root, target);
         int[][] res = new int[paths.size()][];
@@ -28099,7 +28411,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best;
     }
 }', 1, '2026-12-20 14:18:20');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-03', 'exam', '机试好记解 · 排序后基准方案 + 边际增量贪心', '排序后先按最少 ceil(n/2) 次操作取最大的若干件作代表值，再逐件判断「v > c 就追加一次单独操作」，一行增量搞定。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-03', 'exam', '机试好记解 · 排序后基准方案 + 边际增量贪心', '排序后先按最少 ceil(n/2) 次操作取最大的若干件作代表值，再逐件判断「v > c 就追加一次单独操作」，一行增量搞定。', 'java', 'import java.util.*;
+
+public class Solution {
     public long maxClearanceProfit(int n, int c, int[] a) {
         int len = Math.min(n, a.length);
         if (len == 0) return 0L;
@@ -28153,7 +28467,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return best;
     }
 }', 1, '2026-12-20 14:16:32');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-05', 'optimal', '最优解 · 并查集合并 + 容量 k 的大顶堆', '只向右下 union 求连通块并按根累加，再用容量 k 的大顶堆筛出第 k 小，O(V·α(V) + C log k)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-05', 'optimal', '最优解 · 并查集合并 + 容量 k 的大顶堆', '只向右下 union 求连通块并按根累加，再用容量 k 的大顶堆筛出第 k 小，O(V·α(V) + C log k)。', 'java', 'import java.util.*;
+
+public class Solution {
     private int[] parent;
 
     private int find(int x) {
@@ -28211,7 +28527,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return heap.peek();
     }
 }', 1, '2026-12-20 14:16:33');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-05', 'exam', '机试好记解 · 显式栈洪泛填充 + 排序', '栈式四方向洪泛求每块储量，收集后排序取第 k-1 项，模板化最好写，O(V + C log C)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-05', 'exam', '机试好记解 · 显式栈洪泛填充 + 排序', '栈式四方向洪泛求每块储量，收集后排序取第 k-1 项，模板化最好写，O(V + C log C)。', 'java', 'import java.util.*;
+
+public class Solution {
     public int kthSmallestMineReserve(int k, int[][] mineReserves) {
         int m = mineReserves.length;
         if (m == 0) return -1;
@@ -28283,7 +28601,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 14:16:34');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-06', 'exam', '机试好记解 · 枚举起点 + 二分贪心延伸', '把每个值的出现下标分桶，从每个起点贪心接“值 + 1 的最早可接位置”，思路直白、每步可验算。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-06', 'exam', '机试好记解 · 枚举起点 + 二分贪心延伸', '把每个值的出现下标分桶，从每个起点贪心接“值 + 1 的最早可接位置”，思路直白、每步可验算。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[] longestConsecutiveMessages(int[] seqs, int threshold) {
         int n = seqs == null ? 0 : seqs.length;
         if (n == 0) return new int[]{1};
@@ -28389,7 +28709,9 @@ public class Solution {
     }
 }
 ', 1, '2026-12-20 14:16:28');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-08', 'optimal', '最优解 · 小顶堆维护最空闲专家', '按行数降序派发，用 (负载, 编号) 小顶堆 O(log e) 取最空闲专家、出堆校验负载，总时间 O((p+e) log(p+e))。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-08', 'optimal', '最优解 · 小顶堆维护最空闲专家', '按行数降序派发，用 (负载, 编号) 小顶堆 O(log e) 取最空闲专家、出堆校验负载，总时间 O((p+e) log(p+e))。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[][] assignCodeReviews(int[][] prs, int[] experts) {
         int p = prs.length, e = experts.length;
 
@@ -28435,7 +28757,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 14:16:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-08', 'exam', '机试好记解 · 负载分桶的有序映射', '负载当键、同负载专家编号放有序集合，取最小键最小编号，步骤与题面一一对应，没有惰性删除的坑。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-08', 'exam', '机试好记解 · 负载分桶的有序映射', '负载当键、同负载专家编号放有序集合，取最小键最小编号，步骤与题面一一对应，没有惰性删除的坑。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[][] assignCodeReviews(int[][] prs, int[] experts) {
         int p = prs.length, e = experts.length;
 
@@ -28491,7 +28815,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 14:16:30');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-09', 'optimal', '最优解 · 双优先队列事件驱动模拟', '就绪池按耗时降序编号升序、运行集按完工时刻排序，逐时刻批量结算再派发，O((n+m) log n)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-09', 'optimal', '最优解 · 双优先队列事件驱动模拟', '就绪池按耗时降序编号升序、运行集按完工时刻排序，逐时刻批量结算再派发，O((n+m) log n)。', 'java', 'import java.util.*;
+
+public class Solution {
     public int pipelineCompletionTime(int n, int k, int[] w, int[][] deps) {
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i <= n; i++) adj.add(new ArrayList<Integer>());
@@ -28546,7 +28872,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) now;
     }
 }', 1, '2026-12-20 14:16:31');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-09', 'exam', '机试好记解 · 数组槽位朴素扫描模拟', '就绪标记与最早完工都靠线性扫描挑，循环结构照题面抄，O(n²) 在 n ≤ 1000 时从容通过。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-09', 'exam', '机试好记解 · 数组槽位朴素扫描模拟', '就绪标记与最早完工都靠线性扫描挑，循环结构照题面抄，O(n²) 在 n ≤ 1000 时从容通过。', 'java', 'import java.util.*;
+
+public class Solution {
     public int pipelineCompletionTime(int n, int k, int[] w, int[][] deps) {
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i <= n; i++) adj.add(new ArrayList<Integer>());
@@ -28621,7 +28949,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) now;
     }
 }', 1, '2026-12-20 14:16:31');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-10', 'optimal', '最优解 · 增量覆盖指针', '按左端点排序后用 reach 记录已照亮的最右点，每段只补右侧新增部分，时间 O(n log n)、指针额外空间 O(1)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-10', 'optimal', '最优解 · 增量覆盖指针', '按左端点排序后用 reach 记录已照亮的最右点，每段只补右侧新增部分，时间 O(n log n)、指针额外空间 O(1)。', 'java', 'import java.util.*;
+
+public class Solution {
     public int minStreetLights(int n, int R, int[][] roads) {
         if (roads == null || roads.length == 0) return 0;
         int len = roads.length;
@@ -28631,7 +28961,7 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
             a[i][1] = roads[i][1];
         }
         Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]));
-        long span = 2L * R;
+        long span = 2 * (long) R;
         long total = 0;
         long reach = 0;
         for (int[] seg : a) {
@@ -28662,7 +28992,7 @@ public class Solution {
         for (int i = 0; i < len; i++) a[i] = new int[]{roads[i][0], roads[i][1]};
         Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]));
 
-        long span = 2L * R;
+        long span = 2 * (long) R;
         long total = 0;
         int i = 0;
         while (i < len) {
@@ -28945,7 +29275,9 @@ public class Solution {
     }
 }
 ', 1, '2026-12-20 14:16:28');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-13', 'optimal', '最优解 · 值域差分标记后扫描连续段', '坐标上界只有 4096，用差分数组标记被覆盖的整数点，再顺序扫描连续段，重叠与相邻自动合并，时间 O(n + V)，空间 O(V)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-13', 'optimal', '最优解 · 值域差分标记后扫描连续段', '坐标上界只有 4096，用差分数组标记被覆盖的整数点，再顺序扫描连续段，重叠与相邻自动合并，时间 O(n + V)，空间 O(V)。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[][] mergeDeviceIntervals(int[][] intervals) {
         if (intervals == null || intervals.length == 0) return new int[0][];
         int max = 0;
@@ -28979,7 +29311,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
     }
 }
 ', 1, '2026-12-20 14:16:22');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-13', 'exam', '机试好记解 · 按起点排序后一次扫描', '排序后维护当前合并段，s ≤ curEnd + 1 就并入，否则收段，是合并区间的通用模板，时间 O(n log n)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-13', 'exam', '机试好记解 · 按起点排序后一次扫描', '排序后维护当前合并段，s ≤ curEnd + 1 就并入，否则收段，是合并区间的通用模板，时间 O(n log n)。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[][] mergeDeviceIntervals(int[][] intervals) {
         if (intervals == null || intervals.length == 0) return new int[0][];
         int n = intervals.length;
@@ -29006,7 +29340,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
     }
 }
 ', 1, '2026-12-20 14:16:22');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-14', 'optimal', '最优解 · 小顶堆维护 top-k 候选', '按（月龄降序，编码降序）全序，用容量为 k 的小顶堆滚动保留最好的 k 只，取公羊再取母羊，时间 O(n log k)，空间 O(k)。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-14', 'optimal', '最优解 · 小顶堆维护 top-k 候选', '按（月龄降序，编码降序）全序，用容量为 k 的小顶堆滚动保留最好的 k 只，取公羊再取母羊，时间 O(n log k)，空间 O(k)。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[] selectSheepToSell(int[][] allSheepInFarm) {
         int male = 0, female = 0;
         List<int[]> maleCand = new ArrayList<>();
@@ -29066,7 +29402,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
     }
 }
 ', 1, '2026-12-20 14:16:23');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-14', 'exam', '机试好记解 · 全量排序后取前缀', '两类候选各排序一次后按 k1、k2 直接取前缀，规则直白、不用维护堆，时间 O(n log n)，最好写。', 'java', 'public class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-14', 'exam', '机试好记解 · 全量排序后取前缀', '两类候选各排序一次后按 k1、k2 直接取前缀，规则直白、不用维护堆，时间 O(n log n)，最好写。', 'java', 'import java.util.*;
+
+public class Solution {
     public int[] selectSheepToSell(int[][] allSheepInFarm) {
         int male = 0, female = 0;
         List<int[]> maleCand = new ArrayList<>();
@@ -29271,7 +29609,9 @@ public class Solution {
         return total;
     }
 }', 1, '2026-12-20 13:52:58');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-02', 'exam', '机试好记解 · F(k) 相减', '答案拆成 F(maxKinds) − F(minKinds−1)，每次用哈希频次表加双指针收缩；时间 O(n)，空间 O(min(n,V))。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-02', 'exam', '机试好记解 · F(k) 相减', '答案拆成 F(maxKinds) − F(minKinds−1)，每次用哈希频次表加双指针收缩；时间 O(n)，空间 O(min(n,V))。', 'java', 'import java.util.*;
+
+class Solution {
     public long countInspectionBatches(int[] records, int minKinds, int maxKinds, int repeatLimit) {
         return count(records, maxKinds, repeatLimit) - count(records, minKinds - 1, repeatLimit);
     }
@@ -29294,7 +29634,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return total;
     }
 }', 1, '2026-12-20 13:52:58');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-03', 'optimal', '最优解 · 对角线枚举 + 频次哈希', '统计坐标频次后枚举不同坐标对作对角线，整数公式还原另两顶点并查表，四角频次相乘除以 2；时间 O(n + u²)，空间 O(u)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-03', 'optimal', '最优解 · 对角线枚举 + 频次哈希', '统计坐标频次后枚举不同坐标对作对角线，整数公式还原另两顶点并查表，四角频次相乘除以 2；时间 O(n + u²)，空间 O(u)。', 'java', 'import java.util.*;
+
+class Solution {
     private static final long OFF = 100000000L;
     private static final long BASE = 200000001L;
 
@@ -29341,7 +29683,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return total / 2;
     }
 }', 1, '2026-12-20 13:53:15');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-03', 'exam', '机试好记解 · 排序去重 + 二分查表', '坐标键排序去重后压成键与频次数组，用 Arrays.binarySearch 定位另外两顶点；时间 O(n log n + u² log u)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-03', 'exam', '机试好记解 · 排序去重 + 二分查表', '坐标键排序去重后压成键与频次数组，用 Arrays.binarySearch 定位另外两顶点；时间 O(n log n + u² log u)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     private static final long OFF = 100000000L;
     private static final long BASE = 200000001L;
 
@@ -29425,7 +29769,9 @@ public class Solution {
         return amount.longValue() - baseAmount;
     }
 }', 1, '2026-12-20 13:45:18');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-05', 'optimal', '最优解 · 子集 DP + 最左结束位置', '需求×5、功率×4 后把电源接成数轴，dp[mask] 记最靠左的可行结束位置，时间 O(S·K·2^K)，空间 O(2^K)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-05', 'optimal', '最优解 · 子集 DP + 最左结束位置', '需求×5、功率×4 后把电源接成数轴，dp[mask] 记最靠左的可行结束位置，时间 O(S·K·2^K)，空间 O(2^K)。', 'java', 'import java.util.*;
+
+class Solution {
     public int maxPoweredCamps(int[] sources, int[] camps) {
         int n = sources.length;
         int m = camps.length;
@@ -29567,7 +29913,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return out;
     }
 }', 1, '2026-12-20 13:45:32');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-07', 'exam', '机试好记解 · 双关键字比较器排序', '一个比较器同时编码「差额降序、编号升序」，排序后顺序取编号，不依赖值的范围；时间 O(m log m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-07', 'exam', '机试好记解 · 双关键字比较器排序', '一个比较器同时编码「差额降序、编号升序」，排序后顺序取编号，不依赖值的范围；时间 O(m log m)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] arrangeCabinets(int[][] records) {
         int m = records.length;
         Integer[] order = new Integer[m];
@@ -29606,7 +29954,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return total;
     }
 }', 1, '2026-12-20 13:52:59');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-08', 'exam', '机试好记解 · TreeMap 计数多重集', '窗口塞进 TreeMap 计数表，firstKey/lastKey 直接给极值，不用手写队列；时间 O(n log n)，空间 O(n)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-08', 'exam', '机试好记解 · TreeMap 计数多重集', '窗口塞进 TreeMap 计数表，firstKey/lastKey 直接给极值，不用手写队列；时间 O(n log n)，空间 O(n)。', 'java', 'import java.util.*;
+
+class Solution {
     public long countSteadySegments(int n, int limit, int[] readings) {
         TreeMap<Integer, Integer> map = new TreeMap<>();
         long total = 0L;
@@ -29623,7 +29973,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return total;
     }
 }', 1, '2026-12-20 13:52:59');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-09', 'optimal', '最优解 · 欧拉序 + 线段树维护最小前缀', '欧拉序拍平森林后，线段树维护区间和与最小前缀和及其个数，每次操作改两个叶子即得显示数；时间 O(U+N+M log U)，空间 O(U)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-09', 'optimal', '最优解 · 欧拉序 + 线段树维护最小前缀', '欧拉序拍平森林后，线段树维护区间和与最小前缀和及其个数，每次操作改两个叶子即得显示数；时间 O(U+N+M log U)，空间 O(U)。', 'java', 'import java.util.*;
+
+class Solution {
     private static final int INF = 1 << 29;
     private int base;
     private int[] sum;
@@ -29716,7 +30068,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         if (cnt[i] == 0) minv[i] = INF;
     }
 }', 1, '2026-12-20 13:53:27');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-09', 'exam', '机试好记解 · 欧拉序 + 栈扫描已启用集合', '已启用栏目进 TreeSet，每次操作后用栈扫一遍，栈空即显示，计数求和；时间 O(U+N+M·U)，空间 O(U)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-09', 'exam', '机试好记解 · 欧拉序 + 栈扫描已启用集合', '已启用栏目进 TreeSet，每次操作后用栈扫一遍，栈空即显示，计数求和；时间 O(U+N+M·U)，空间 O(U)。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] visibleNotices(int[][] data) {
         int relCount = data[0][0];
         int opCount = data[0][1];
@@ -29948,7 +30302,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return res;
     }
 }', 1, '2026-12-20 13:58:53');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-13', 'optimal', '最优解 · 分阶段按位置表计数', '总处理时间固定为级别和，按级别分阶段用位置表二分数出每阶段检查次数；时间 O(n + K² log n)，空间 O(n + K)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-13', 'optimal', '最优解 · 分阶段按位置表计数', '总处理时间固定为级别和，按级别分阶段用位置表二分数出每阶段检查次数；时间 O(n + K² log n)，空间 O(n + K)。', 'java', 'import java.util.*;
+
+class Solution {
     public int finishTime(int[] priorities) {
         int n = priorities.length;
         if (n < 1 || n > 100000) return -1;
@@ -30048,7 +30404,9 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         return (int) (checks + sum);
     }
 }', 1, '2026-12-20 13:53:00');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-14', 'optimal', '最优解 · 反向可达剪枝 + 拓扑序递推', '先在反向图标出能到终点的展厅，再在保留子图上用 Kahn 拓扑序累加路径数，避免无关支路溢出；时间 O(n+m)，空间 O(n+m)。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-14', 'optimal', '最优解 · 反向可达剪枝 + 拓扑序递推', '先在反向图标出能到终点的展厅，再在保留子图上用 Kahn 拓扑序累加路径数，避免无关支路溢出；时间 O(n+m)，空间 O(n+m)。', 'java', 'import java.util.*;
+
+class Solution {
     public long countRoutes(int n, int[][] edges, int start, int end) {
         List<List<Integer>> fwd = new ArrayList<>();
         List<List<Integer>> rev = new ArrayList<>();
@@ -30129,7 +30487,9 @@ public class Solution {
     }
 }
 ', 1, '2026-12-20 13:53:28');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-15', 'optimal', '最优解 · 折半搜索（meet in middle）', '两半各自子集异或递推，右半按效果保留最优代表，左半查互补效果并拼方案；时间 O(n·2^(n/2) + m)，空间 O(2^(n/2))。', 'java', 'class Solution {
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('moyiluo-20261021-15', 'optimal', '最优解 · 折半搜索（meet in middle）', '两半各自子集异或递推，右半按效果保留最优代表，左半查互补效果并拼方案；时间 O(n·2^(n/2) + m)，空间 O(2^(n/2))。', 'java', 'import java.util.*;
+
+class Solution {
     public int[] resetPanel(int n, int m, int[] states, int[][] links) {
         int[] mask = new int[n];
         for (int i = 0; i < n; i++) mask[i] = 1 << i;
