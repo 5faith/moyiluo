@@ -8,7 +8,8 @@ import { openDatabase } from '../db/init.mjs';
 import { writeSeed } from '../db/dump.mjs';
 
 const API = process.env.JUDGE_API || 'http://127.0.0.1:8787/api/judge';
-const REVIEW_SECTIONS = ['问题抽象', '核心思路', '算法步骤', '正确性说明', '复杂度分析', '边界与易错点'];
+const REVIEW_SECTIONS = ['问题抽象', '思路一', '思路二', '正确性说明', '复杂度对比', '边界与易错点', '机试建议'];
+const REQUIRED_KEYS = ['optimal', 'exam'];
 
 function readEntries(files) {
   const entries = [];
@@ -58,19 +59,22 @@ async function verifyEntry(entry, verbose) {
 function checkEntry(entry) {
   const problems = [];
   const solutions = entry.solutions || [];
-  if (solutions.length < 2) problems.push(`解法只有 ${solutions.length} 个（要求 2~3 个）`);
-  if (solutions.length > 3) problems.push(`解法有 ${solutions.length} 个（要求 2~3 个）`);
-  const keys = new Set();
+  if (solutions.length !== 2) problems.push(`解法必须正好 2 个（最优解 + 机试好记解），当前 ${solutions.length} 个`);
+  const keys = new Set(solutions.map(s => s.key));
+  for (const k of REQUIRED_KEYS) {
+    if (!keys.has(k)) problems.push(`缺少解法 ${k}`);
+  }
   for (const s of solutions) {
     if (!s.key || !s.title || !s.code) problems.push('解法缺少 key/title/code');
-    if (s.key && keys.has(s.key)) problems.push(`解法 key 重复：${s.key}`);
-    keys.add(s.key);
+    if (!s.desc) problems.push(`${s.key} 缺少 desc（一句话说明思路）`);
     if ((s.code || '').includes('System.out')) problems.push(`${s.key} 包含 System.out 输出`);
     if ((s.code || '').includes('Scanner')) problems.push(`${s.key} 包含 Scanner 读入`);
   }
   if (entry.review) {
     const missing = REVIEW_SECTIONS.filter(x => !entry.review.includes(x));
     if (missing.length) problems.push('题解缺少章节：' + missing.join('、'));
+  } else {
+    problems.push('缺少题解 review');
   }
   return problems;
 }
