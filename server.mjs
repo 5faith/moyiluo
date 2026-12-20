@@ -35,6 +35,9 @@ const stmtAllGroups = db.prepare('SELECT * FROM groups ORDER BY collection_id, s
 const stmtAllQuestions = db.prepare('SELECT * FROM questions ORDER BY collection_id, group_id, sort');
 const stmtAllExamples = db.prepare('SELECT * FROM examples ORDER BY question_id, sort');
 const stmtAllProblems = db.prepare('SELECT question_id, mode, signature FROM problems');
+const stmtDraft = db.prepare('SELECT code, updated_at FROM drafts WHERE question_id = ? AND mode = ?');
+const stmtSaveDraft = db.prepare(`INSERT INTO drafts(question_id, mode, code, updated_at) VALUES(?, ?, ?, datetime('now'))
+  ON CONFLICT(question_id, mode) DO UPDATE SET code = excluded.code, updated_at = excluded.updated_at`);
 
 /* ---------- 数据访问 ---------- */
 
@@ -708,6 +711,57 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       sendJson(res, 200, { questionId, solutions: stmtSolutions.all(questionId) });
+      return;
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/draft') {
+      const questionId = String(url.searchParams.get('questionId') || '');
+      const mode = String(url.searchParams.get('mode') || '');
+      if (!questionId) {
+        sendJson(res, 400, { error: '缺少 questionId' });
+        return;
+      }
+      const row = stmtDraft.get(questionId, mode);
+      sendJson(res, 200, {
+        questionId,
+        mode,
+        code: row ? row.code : null,
+        updatedAt: row ? row.updated_at : null
+      });
+      return;
+    }
+
+    if (url.pathname === '/api/draft') {
+      if (req.method !== 'POST') {
+        sendJson(res, 405, { error: '仅支持 POST' });
+        return;
+      }
+      const raw = await readBody(req, BODY_LIMIT);
+      let payload;
+      try {
+        payload = JSON.parse(raw);
+      } catch {
+        sendJson(res, 400, { error: '请求体不是合法 JSON' });
+        return;
+      }
+      const questionId = String(payload.questionId || '');
+      const mode = String(payload.mode || '');
+      const code = String(payload.code ?? '');
+      if (!questionId) {
+        sendJson(res, 400, { error: '缺少 questionId' });
+        return;
+      }
+      if (!['func', 'design', 'acm'].includes(mode)) {
+        sendJson(res, 400, { error: 'mode 不合法' });
+        return;
+      }
+      if (!getQuestion(questionId)) {
+        sendJson(res, 404, { error: '题目不存在：' + questionId });
+        return;
+      }
+      stmtSaveDraft.run(questionId, mode, code);
+      const row = stmtDraft.get(questionId, mode);
+      sendJson(res, 200, { ok: true, questionId, mode, updatedAt: row ? row.updated_at : null });
       return;
     }
 

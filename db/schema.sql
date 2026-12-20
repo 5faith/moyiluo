@@ -93,3 +93,12 @@ CREATE TABLE IF NOT EXISTS solutions (
 );
 
 CREATE INDEX IF NOT EXISTS idx_solutions_question ON solutions(question_id);
+
+CREATE TABLE IF NOT EXISTS drafts (
+  question_id TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  code TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (question_id, mode),
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+);

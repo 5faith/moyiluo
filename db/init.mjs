@@ -120,5 +120,7 @@ export function openDatabase(dbPath = DEFAULT_DB) {
     db.close();
     return initDatabase(dbPath).db;
   }
+  // 建表语句都是 IF NOT EXISTS，老库打开时补齐后加的表（如 drafts）
+  db.exec(fs.readFileSync(SCHEMA_FILE, 'utf8'));
   return db;
 }

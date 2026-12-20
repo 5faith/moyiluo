@@ -10,8 +10,8 @@ android {
         applicationId = "com.moyiluo.camp"
         minSdk = 24
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = 17
+        versionName = "1.16"
     }
 
     buildTypes {

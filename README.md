@@ -171,6 +171,8 @@ gradle assembleDebug
 | `GET /api/library` | 题库、判题模式与函数签名 |
 | `POST /api/judge` | 提交代码判题，请求体 `{ problemId, code }` |
 | `GET /api/solutions?questionId=...` | 查询该题参考解法 |
+| `GET /api/draft?questionId=...&mode=...` | 读取该题暂存的代码 |
+| `POST /api/draft` | 暂存代码到数据库，请求体 `{ questionId, mode, code }` |
 | `GET /api/health` | 数据库与判题环境自检 |
 
 ## 常见问题

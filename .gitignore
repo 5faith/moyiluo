@@ -7,6 +7,7 @@ data/*.db-shm
 # 爬虫中间产物：入库后由 db/seed.sql 固化
 moyiluo-187.json
 testcases.json
+mock-papers.json
 
 # Android 构建产物（android/.gitignore 里有同样的规则，这里显式声明一遍）
 android/.gradle/
