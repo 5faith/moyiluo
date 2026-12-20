@@ -173,7 +173,10 @@ n 不超过 26，两种写法都能过。考场优先写 TreeSet 版：不用想
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('csdn:164314589', 'applied', 'arrays-strings', 4, '查找幸运数', '["滑动窗口","前缀和","数组"]', 100, '基础', '1 秒', '262 MB', NULL, '给定仅由数字字符（''0'' ~ ''9''）组成的字符串 digits。
 **请找出所有仅由 ''6'' 和 ''8'' 组成的最长连续子串并按规则返回。**
 如果存在多个达到最大长度的幸运数子串，需要对它们去重后按字典序升序排列；如果输入字符串为空，或者字符串中不包含任何 ''6'' 或 ''8''，则返回空数组。
-数据范围：0 ≤ digits.length < 256，digits 仅包含数字字符 ''0'' ~ ''9''（保留原字符串中的前导零，允许为空字符串）。', '• digits：仅由数字字符组成的原始字符串（保留前导零，允许为空字符串）', '返回去重并按字典序升序排列的所有最长幸运数子串数组；若输入为空或不存在符合条件的子串，则返回空数组（无输出内容）。', 'longestLuckySubstrings(digits: string) -> string[]', NULL, '', NULL, '[]', '问题抽象
+数据范围：0 ≤ digits.length < 256，digits 仅包含数字字符 ''0'' ~ ''9''（保留原字符串中的前导零，允许为空字符串）。
+**规则**：
+1. 『仅由 ''6'' 和 ''8'' 组成』指子串中的每一个字符都是 ''6'' 或 ''8'' 之一即可，不要求 ''6'' 与 ''8'' 同时出现（例如 "666"、"888" 也都是符合要求的幸运数子串）。
+2. 候选子串取极大连续段，即无法再向左右两侧延伸的连续 6/8 段；再从这些极大段中选出长度最大的一批，按字符串内容去重后以字典序升序排列返回。', '• digits：仅由数字字符组成的原始字符串（保留前导零，允许为空字符串）', '返回去重并按字典序升序排列的所有最长幸运数子串数组；若输入为空或不存在符合条件的子串，则返回空数组（无输出内容）。', 'longestLuckySubstrings(digits: string) -> string[]', NULL, '', NULL, '[]', '问题抽象
 给定一个只含数字字符的字符串 digits（长度小于 256，允许为空）。幸运数指「只由 ''6'' 和 ''8'' 组成」的连续子串。要求找出长度最大的那些幸运数子串，去重后按字符串字典序升序放进数组返回；空串或完全没有 6、8 时返回空数组。关键结构：任何不是 6/8 的字符都会把原串切成互不相交的极大 6/8 连续段，而每个幸运数子串都完整落在某一段内，所以最长幸运数子串必然是某个极大段本身。
 
 思路一 · 单趟扫描 + 动态最优集合（最优解）
@@ -453,11 +456,15 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('hwod-20261115-01', 'applied', 'arrays-strings', 13, '整理学生编号', '["字符串","哈希表","排序"]', 100, '基础', '2 秒', '256 MiB', NULL, '学校正在按提交顺序整理一批学生学号。对于每个原始编号，请按以下规则逐个处理：
 
 1. 若编号中出现了英文字母（A~Z、a~z）、数字（0~9）和半角空格以外的字符，直接丢弃。
-2. 去掉所有半角空格后，必须同时满足：总长度不超过 6 个字符、恰有 1 个英文字母、其余字符全为数字，且不能全为 0；否则同样丢弃。
+2. 去掉所有半角空格后，必须同时满足：总长度不超过 6 个字符、恰有 1 个英文字母、其余字符全为数字，且数字部分不能全为 0；否则同样丢弃。
+
+**规则**：第 2 条中的「总长度」指去掉半角空格之后的字符数，空格既不计入长度也不参与任何判定；「不能全为 0」的判断对象是去掉空格后的数字部分（例如 t000 的数字部分是 000，视为全为 0，直接丢弃）；去掉空格后只有一个字母、一个数字都没有的编号（如 a）按「全为 0」处理，同样丢弃；数字部分的前导零不影响标准化结果，例如 001a 与 a001 都整理为 A00001。
 
 对校验通过的编号进行标准化：将唯一的字母转为大写并放在第一位，其余数字保持原有的相对顺序不变，并在数字前补 0，凑成“1 位大写字母 + 5 位数字”的 6 位编号（例如 1C01 整理为 C00101）。
 
 如果整理出的编号已被前面处理保留的编号占用，就将五位数字部分每次加 10000（即第一位数字加 1），直到找到尚未被占用的编号为止；若数字部分加到超过 99999 仍冲突，则放弃该编号。保留下来的新编号也会继续参与后续冲突判定。
+
+**规则**：冲突与顺延只在同一个大写字母前缀内比较，前缀字母不同即视为不同编号、互不冲突；同一字母下每次加 10000 后若仍被占用就继续加，加到超过 99999 时放弃该编号，被放弃的编号不占用任何名额，也不影响后续编号的处理。
 
 **请将所有校验并冲突调整后成功保留的编号按字典序升序返回。**
 
@@ -677,6 +684,8 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 
 **请返回距离最近的 `k` 个候选向量的原始 `1-based` 编号列表。**
 
+**规则**：先把全部 `n` 个候选按（距离升序，距离相同则原始编号升序）排序，再取排序后的前 `k` 个，按同样的顺序输出；因此距离相同时必然优先保留原始编号更小的候选，被挤掉的应当是距离更大、或距离相同但编号更大的候选。比较距离时可直接使用距离平方（开方不改变大小关系，结果与欧氏距离一致）。输出必须是按上述顺序排列的 `k` 个编号，而不是最近 `k` 个编号的任意排列。
+
 1 ≤ n ≤ 10000，1 ≤ d ≤ 50，1 ≤ k ≤ n。
 M.length == n + 1，每行长度为 d，每个向量分量为 -100～100 的整数。', '• N：长度为 3 的参数数组 [n, d, k]，依次为候选向量个数、向量维度与需返回的数量
 • M：共 n + 1 行的矩阵，前 n 行为候选向量（对应编号 1～n），第 n + 1 行为查询向量，每行恰有 d 个整数', '长度为 k 的整数数组，按距离升序（同距按编号升序）排列的前 k 个候选向量的 1-based 编号', 'nearestVectors(N: int[], M: int[][]) -> int[]', NULL, '场次 2026-11-15', NULL, '[]', '问题抽象
@@ -884,34 +893,37 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('csdn:164314780', 'applied', 'data-structures', 4, '螳螂领地争霸', '["区间","排序","合并"]', 100, '基础', '1 秒', '262 MB', NULL, '在一根竹子上生活着一群螳螂，每只螳螂占据一段闭区间领地 [x, y]（满足 x < y），所有初始领地信息记录在二维数组 originalLand 中。
 若两段领地 [a, b] 与 [c, d] 满足 max(a, c) ≤ min(b, d)（即存在重叠或端点重合，如 [1, 4] 与 [4, 5]），它们会发生争斗并合并为一个闭区间领地 [min(a, c), max(b, d)]。
 合并后的新领地若与其他领地继续重叠或接触，也会继续合并，直到所有剩余领地互不接触为止。
+**边界规则**：只有满足 max(a, c) ≤ min(b, d) 的两段领地才合并。两段领地之间若存在不被任何领地覆盖的空隙（例如 [1, 4] 与 [5, 6] 之间的 (4, 5)，二者没有公共点，max(1, 5) > min(4, 6)），则视为互不接触，必须保持为两段，绝不能因为端点数值相邻就合并。
 **请计算领地争霸结束后剩余的所有领地，并按区间起点从小到大的顺序返回。**
 数据范围：1 ≤ originalLand.length ≤ 50，每个区间 originalLand[i] = [x, y] 满足 0 ≤ x < y ≤ 150，初始输入不保证按坐标排序。', '• originalLand：初始螳螂领地的闭区间列表，每项 [x, y] 表示一段领地的起点和终点坐标', '返回合并完成后按起点坐标升序排列的闭区间二维数组。', 'mergeTerritories(originalLand: int[][]) -> int[][]', NULL, '', NULL, '[]', '问题抽象
-给定至多 50 个闭区间 [x, y]（0 ≤ x < y ≤ 150，输入无序），两区间有公共点（端点相接也算）就合并成 [min 起点, max 终点]，并且合并会连锁传播。要求输出最终互不接触的区间，按起点升序。
+给定至多 50 个闭区间 [x, y]（0 ≤ x < y ≤ 150，输入无序），两区间有公共点就合并成 [min 起点, max 终点]，端点相接也算有公共点；合并会连锁传播。要求输出最终互不接触的区间，按起点升序。
 
 思路一 · 排序后线性合并（最优解）
-对应 optimal。把所有区间按起点排序后，最终会合并成同一片的区间在序列中必然连续。维护一个正在扩张的区间 [L, R]：遇到新区间 [s, e]，只有 s ≤ R 才需要合并，此时 R 更新为 max(R, e)；s > R 说明 [L, R] 已经定型，另起一段。一次扫描就能处理任意长度的连锁合并，不需要反复两两检查到不再变化。
+把所有区间按起点排序后，最终合并成同一片的区间在序列中必然连续。维护一个正在扩张的区间 [L, R]：遇到新区间 [s, e]，只有 s ≤ R 才需要合并，此时 R 更新为 max(R, e)；s > R 说明 [L, R] 已经定型，另起一段。一次扫描处理任意长度连锁合并，不用反复两两检查。
 
-思路二 · 坐标标记扫描（机试好记解）
-对应 exam。坐标上限只有 150，直接把每个区间覆盖的每个整数点都打上标记，再从左到右扫一遍布尔数组，把连续被标记的点还原成一段区间即可。不用写排序比较器、不用维护当前区间，缺点是完全依赖「值域很小」这个条件。
+思路二 · 两两合并直到收敛（机试好记解）
+不做排序也不用坐标数组，直接把所有区间放进 List，反复扫描所有无序对 (i, j)：只要两段满足 max(a[0], b[0]) ≤ min(a[1], b[1])（即有公共点、含端点重合）就合并成 [min, max] 并从 List 删掉一个，然后重新开始扫描；直到某一轮没有任何合并为止，最后按起点升序排序返回。逻辑直白、边界判断与题面公式逐字对应，代价是重复扫描，好在 n ≤ 50。
 
 正确性说明
-1. 排序合并：排序后有 L ≤ s，两区间有公共点等价于 s ≤ R，合并结果恰为 [L, max(R, e)]；若 s > R，后面所有区间起点都不小于 s，再也不会碰到 [L, R]，可以安全定型。
-2. 坐标标记：若干闭区间的并集就是被覆盖整数点的集合，标记数组正是这个集合，扫描还原出的是极大连续段，彼此不相接且天然升序。
+1. 排序合并：排序后有 L ≤ s，两段有公共点等价于 s ≤ R，合并结果恰为 [L, max(R, e)]；若 s > R，后面所有区间起点都不小于 s，再也不会碰到 [L, R]，可以安全定型。
+2. 两两合并：每轮只做「有公共点就合并」，合并后的区间与原两段的并集完全相同，因此不改变答案集合；当再也找不到有公共点的两段时，剩余区间两两无公共点，正是题面要求的状态；最后排序只调整输出顺序。
 
 复杂度对比
 最优解：时间 O(n log n)，空间 O(n)
-好记解：时间 O(n·C)，空间 O(C)，C 为坐标上界（本题 151）
+好记解：时间 O(n³)，空间 O(n)，n ≤ 50 时完全够用
 
 边界与易错点
-1. 判连接要写 s <= R，端点相接（[1,4] 与 [4,5]）必须合并，漏等号会少合并一次。
-2. 扩张右端点取 max(R, e)，遇到被完全包含的区间（[1,10] 与 [2,6]）不能把 R 改小。
-3. 输入不保证有序，必须先排序；不要就地打乱传入数组，复制一份再排。
-4. 标记法的循环要写成 x <= y（右端点包含），数组长度开到最大值 + 1。
+1. 判连接要写 max(a[0], b[0]) ≤ min(a[1], b[1])，端点相接（[1,4] 与 [4,5]）必须合并，漏等号会少合并一次。
+2. 端点数值相邻但不相接（[1,4] 与 [5,6]）不能合并，答案应为两段；这是最容易写错的地方。
+3. 扩张右端点取 max(R, e)，遇到被完全包含的区间（[1,10] 与 [2,6]）不能把 R 改小。
+4. 输入不保证有序，输出前必须按起点升序排序。
+5. 合并后要重新开始扫描（连锁合并），不能只扫一轮就结束。
 
 机试建议
-先写排序合并，模板最稳、也最容易解释。若题目明确给出「坐标很小」且想省脑子，标记法十几行就够，但记得闭区间两端都标记。返回类型是 int[][]，用 List<int[]> 收集后 toArray 即可。');
+两版都值得会：排序合并是标准答案、代码稳定；两两合并与题面公式逐字对应，考场上一时想不清排序边界时可以直接写它，n 很小不怕慢。返回类型是 int[][]，用 List<int[]> 收集后 toArray 即可。');
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('csdn:164119849', 'applied', 'data-structures', 5, '仓库查询', '["二分查找","数组","查询"]', 100, '基础', '1 秒', '262 MB', NULL, '有一批共 n 件货物按顺序进入仓库，各件货物的价格按入库顺序记录在数组 prices 中。管理员共发起 m 次独立查询，查询参数记录在数组 queries 中。
 **对第 j 次查询，求前 queries[j - 1] 件货物中价格第 j 小的值。**
+**规则**：这里的“第 j 小”中的 j 是查询的序号（从 1 开始编号，即第 j 次查询取第 j 小），指的是前 queries[j - 1] 件货物按价格升序排列（含重复价格）后的第 j 个元素，与 queries[j - 1] 的数值本身无关。
 各次查询的 queries[j - 1] 相互独立，不保证按查询顺序递增（后一次查询的前缀长度可能小于前一次），但输入保证每次查询均合法，始终满足 j ≤ queries[j - 1] ≤ n。
 数据范围：1 ≤ m ≤ n ≤ 5000，prices 的长度为 n，queries 的长度为 m；1 ≤ prices[i] ≤ 1000000，且对每个 1 ≤ j ≤ m 均满足 j ≤ queries[j - 1] ≤ n。', '• n：入库货物的总数量，等于 prices 的长度
 • m：查询的总次数，等于 queries 的长度
@@ -1408,6 +1420,7 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 • 等待与放行：每辆车最早尝试通行的时刻为“自身到达时刻”与“本车道上一辆车离开时刻”的较大值；若此时本方向为绿灯则立即通行，若为红灯则等待至本方向下一段绿灯开始时再通行。
 **请计算全部车辆通行的总耗时以及最后一辆车的绝对离开时刻。**
 总耗时即第一辆车到达时刻到最后一辆车完全离开时刻的时间差。
+**规则**：题面中的「末辆车」指全部车辆中离开时刻最大的那一辆车（即决定总耗时终点的车），并不一定是输入顺序中的最后一辆车；多辆车离开时刻相同时，两者取同一时刻。首辆车固定为 arrivalTime 的第 1 个元素。
 数据范围：车辆数为 1 到 1000；1 ≤ R, W ≤ 1000；0 ≤ arrivalTime[i] ≤ 1000000，且 arrivalTime 按非递减顺序给出，同一时刻到达的车辆按输入顺序排队；方向仅取 E、W、S、N。', '• R：东西方向每一周期内的红灯时长（秒）。
 • W：东西方向每一周期内的绿灯时长（秒）。
 • directs：按顺序排列的每辆车的行驶方向列表。
@@ -1552,6 +1565,10 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 2. 20% 到 80% 时：充电电流恒为 maxCurrent；
 3. 80% 以上时（80% 到 100%）：任一电量点 soc 处的电流按 maxCurrent × (1 - (soc - 80) × 0.045) 线性衰减；在该区间内充电时，使用所经子区间首尾两端电流的算术平均值作为等效电流。
 跨越不同区间时需按 20% 和 80% 分界点分段计算再将各段时间相加。每段所需充入的电量为 batteryCapacity × 该段SOC跨度 ÷ 100，分段耗时等于该段充入电量除以该段等效电流。最终总耗时按四舍五入保留一位小数。
+**规则**：
+• 三段按左闭右开划分（[0,20)、[20,80)、[80,100]），分界点只作为一个端点参与该段首尾电流取值，不会让同一段电量被重复计算；
+• 「四舍五入」按半数向上进位（HALF_UP），即恰好为 x.x5 时向上进一位（0.05 记作 0.1）；
+• 请用精确有理数或十进制定点计算总耗时再舍入，不要用浮点数逐步累加，以免临界值结果抖动。
 数据范围：1 <= batteryCapacity, maxCurrent <= 1000000000，0 <= initialSOC <= targetSOC <= 100（四个参数均为整数）。', '• batteryCapacity：电池容量（单位：mAh）
 • maxCurrent：充电器最大电流（单位：mA）
 • initialSOC：初始电量百分比
@@ -1644,6 +1661,7 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('csdn:164765237', 'applied', 'foundation', 9, '数列求值', '["模拟","滑动窗口","排序"]', 100, '基础', '1 秒', '262 MB', NULL, '有一个连续的数列，它的前 7 个数依次为 1, 2, 3, 4, 5, 6, 7（位置从 1 开始编号）。从第 8 个数开始，每个数的值都等于它前面紧挨着的连续 7 个数中，最大的两个数之和减去最小的两个数之和。
 例如第 8 个数前面的 7 个数为 1, 2, 3, 4, 5, 6, 7，其中最大的两个数是 6 和 7，最小的两个数是 1 和 2，因此第 8 个数的值为 6 + 7 - 1 - 2 = 10。
 **给定数列中的位置编号 n，请计算并返回该位置上的数值。**
+**规则**：取「最大的两个数」「最小的两个数」时按元素计数，允许重复选中同一数值的多次出现——若某数值在窗口中出现 k 次，最多可被计入 k 次（例如窗口为 35, 27, 32, 35, 35, 34, 21 时，最大的两个数是 35 与 35，最小的两个数是 21 与 27）。窗口内 7 个数互不相同或存在重复，都按此规则处理。
 数据范围：1 <= n <= 1000。', '• n：数列中的位置编号（从 1 开始计数）', '返回数列第 n 个位置上的数值。', 'getResult(n: int) -> int', NULL, '', NULL, '[]', '问题抽象
 a1 到 a7 固定为 1 到 7；对 i >= 8，a_i = 窗口 a_{i-7} 到 a_{i-1}（连续 7 项）中最大的两个数之和 减去 最小的两个数之和。给定 n（最大 1000）求 a_n。窗口长度恒为 7，每一步需要的只是“两个最大”和“两个最小”。
 
@@ -1720,19 +1738,25 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 角色初始位于坐标 0，目标是安全到达或越过终点坐标 n - 1：
 1. 若落点在跑道内（坐标 ≤ n - 1）且该格子为陷阱（tiles[i] = -1），则立即判定失败（即使落点恰好是终点 n - 1 但 tiles[n - 1] = -1，也算失败；若起点 tiles[0] = -1，同样立即失败）。
 2. 若当前位置不是陷阱且坐标达到或超过 n - 1（包括从 n - 2 处的弹簧垫直接跳到坐标 n 越过终点），则立即通关（当 n = 1 且 tiles[0] ≠ -1 时，初始即在终点，所需步数为 0）。
+**规则**：每到一个落点（含起点坐标 0）都先判陷阱、再判通关，判定与“该格是不是终点”无关——只要落点在跑道内且 tiles[落点] = -1 就失败，不会因为是终点 n - 1 而跳过陷阱判定；一次移动（含越过终点坐标 n 的那一跳）计 1 步。
 **请计算角色从坐标 0 出发成功通关所需的步数；若无法通关，则返回 -1。**
 数据范围：1 ≤ tiles.length ≤ 10000，tiles[i] 的取值仅可能为 -1、0 或 1。', '• tiles：跑道格子类型序列，0 表示普通空地，1 表示弹簧加速垫，-1 表示陷阱', '返回角色从坐标 0 出发成功到达或越过终点所需的步数；若途中踩到陷阱无法通关，则返回 -1。', 'sprintSteps(tiles: int[]) -> int', NULL, '', NULL, '[]', '问题抽象
-一维跑道 tiles 长度为 n（n ≤ 10000），坐标 0 到 n-1。角色的下一跳由所站格子唯一决定：tiles[i]=0 → i+1，tiles[i]=1 → i+2。判定规则是：落点在跑道内且为 -1 立即失败；落点安全且坐标 >= n-1 立即通关；n=1 且起点不是陷阱时步数为 0。求通关步数，无解返回 -1。因为每一步没有选择，本题是"确定性路径上的计数与判定"。
+一维跑道 tiles 长度为 n（n ≤ 10000），坐标 0 到 n-1。下一跳由所站格子唯一决定：tiles[i]=0 → i+1，tiles[i]=1 → i+2，没有第二种选择。判定顺序是：先看落点（起点也算落点）是否为陷阱 -1，是则立即失败；落点安全且坐标达到或超过 n-1 才通关；n=1 且起点不是陷阱时步数为 0。求通关步数，无解返回 -1。
 
 思路一 · 位置单调递增的正向模拟（最优解）
-核心观察是每个格子的去向固定，不存在分支，所以直接按规则走即可，不需要搜索。用 pos 表示当前位置、steps 表示已走步数，循环里严格按三步执行：先判 pos 是否为陷阱（对应规则一，起点与终点都会被这一步覆盖），再判 pos 是否已到或越过终点（对应规则二），最后按 tiles[pos] 是 0 还是 1 决定加 1 还是加 2，步数加一。位置每步至少加一，最多迭代 n 次，时间 O(n)、空间 O(1)。
+每个格子的去向固定，不存在分支，所以直接按规则走即可。用 pos 表示当前位置、steps 表示已走步数，循环里严格按三步执行：先判 pos 是否为陷阱（起点与终点都会被这一步覆盖），再判 pos 是否已到或越过终点，最后按 tiles[pos] 是 0 还是 1 决定加 1 还是加 2，步数加一。位置每步至少加一，最多迭代 n 次，时间 O(n)、空间 O(1)。
 
 思路二 · 从右往左递推 f(i)（机试好记解）
-把"从某点出发要走几步"当一个状态：f(i) 表示站在安全格子 i 上通关所需步数。边界是 f(n-1)=0；若 tiles[i]=-1 则该格不可站，f(i)=-1。其他位置看一步之后落在 next = i+1 或 i+2：next 已到或越过终点（next >= n-1）则 f(i)=1，否则 f(i)= f(next)+1（f(next) 为 -1 时 f(i) 也是 -1）。因为 next 恒大于 i，从 n-1 往 0 倒着填一遍表就全部算好，答案就是 f(0)。它与思路一的区别是不模拟而是逆推，代价是要一张长度 n 的表。
+把「从某个安全格子出发还要几步」当成状态：f(i) 表示站在安全格子 i 上通关所需步数，tiles[i] = -1 的位置不可站，f(i) = -1。边界 f(n-1) = 0。
+其他位置看一步之后的落点 next = i + 1 或 i + 2：
+1. next ≥ n（越过跑道）：一定通关，f(i) = 1；
+2. next 在跑道内（包括 next = n-1）：先查 tiles[next]，是陷阱则 f(i) = -1；
+3. next 安全时，next == n-1 则 f(i) = 1，否则 f(i) = f(next) + 1（f(next) 为 -1 时 f(i) 也是 -1）。
+因为 next 恒大于 i，从 n-1 往 0 倒着填一遍表就全部算好，答案就是 f(0)。区别是不模拟而是逆推，代价是一张长度 n 的表。
 
 正确性说明
-1. 思路一：每次循环处理的都是"刚落定、尚未判定"的位置，先查陷阱再查是否到达/越过终点，与题面两条规则的先后完全一致；移动严格按格子类型，位置单调递增保证循环终止，返回的 steps 就是实际步数。
-2. 思路二：f(i) 的递推枚举了 i 处的全部情形（不可站、已在终点、一步越界通关、一步后继续），且子问题下标更大，倒序填表保证用到的 f(next) 已被正确计算，所以 f(i) 等于真实步数，f(0) 即答案。
+1. 思路一：每次循环处理的都是「刚落定、尚未判定」的位置，先查陷阱再查是否到达/越过终点，与题面两条规则的先后完全一致；移动严格按格子类型，位置单调递增保证循环终止，返回的 steps 就是实际步数。
+2. 思路二：f(i) 的递推枚举了 i 处的全部情形（不可站、已在终点、越过跑道、落在跑道内继续），且子问题下标更大，倒序填表保证用到的 f(next) 已被正确计算；落在终点时同样先判陷阱，因此与实际规则一致。
 
 复杂度对比
 最优解：时间 O(n)，空间 O(1)
@@ -1740,20 +1764,21 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 
 边界与易错点
 1. n=1 且 tiles[0] != -1 时答案为 0（初始就在终点），不要返回 1。
-2. 终点本身是陷阱也算失败，陷阱判定必须在"是否到终点"之前。
-3. 从 n-2 的弹簧跳 2 格会落到 n（越界），这算通关，判断写 next >= n-1 而不是 next == n-1。
-4. 被跳过的陷阱不触发失败，不能预先扫描整个数组找 -1。
+2. 终点本身是陷阱也算失败，陷阱判定必须在「是否到终点」之前；反例 tiles = [0, -1]，答案是 -1 而不是 1。
+3. 只有越过跑道（next ≥ n）才无条件通关；落在终点 n-1 仍然要查 tiles[n-1]。
+4. 被跳过的格子（从 i 直接跳到 i+2）不触发陷阱，不能预先扫描整个数组找 -1。
 5. 起点是陷阱立即返回 -1，不能先移动再判定。
 
 机试建议
-思路一最短，先把"判陷阱 → 判终点 → 移动"的顺序写死再动手。若担心死循环或漏判末尾，用思路二逆推，天然没有循环边界问题，但注意 n=1 时 f(0)=0 的特判要写出来。');
+思路一最短，先把「判陷阱 → 判终点 → 移动」的顺序写死再动手。若担心循环边界写错，用思路二逆推，但一定要把「落在终点先判陷阱」这条写进递推里，否则 [0,-1] 这种用例会错。');
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('csdn:166578861', 'applied', 'foundation', 12, '世界杯徽章换购', '["逻辑分析"]', 100, '基础', '1 秒', '262 MB', NULL, 'n 名球迷排成一队换购世界杯徽章，初始时按数组下标 0 到 n - 1 从队头到队尾依次排列。换购规则如下：
 • 每次为当前位于队头的球迷换购 1 枚徽章，耗时 1 个单位时间；
 • 换购后，若该球迷仍有未换完的徽章，则立即排到当前队伍的队尾继续等待；
 • 若该球迷所需的徽章已全部换完，则直接离队，不再参与后续排队。
 给定每位球迷需要换购的徽章数量列表 medals 以及目标球迷的初始下标 k。
-**请计算初始下标 k 的球迷换完徽章的总耗时（不含正号和前导零的字符串）。**
-数据范围：1 <= n <= 15000（n 为 medals 的长度），0 <= k < n；medals[i] 为包含 1 到 15000 位数字的十进制正整数字符串，开头最多带一个 + 号，可能含前导零（不含负号，实际数值大于 0），所有字符串总长度不超过 100000。注意：单个球迷的需求量和最终总耗时均可能远超 64 位整数范围，请使用大整数处理。', '• medals：长度为 n 的字符串数组，medals[i] 表示初始下标为 i 的球迷需要换购的徽章数量
+**请计算初始下标 k 的球迷换完徽章时的总耗时**：即从开始换购（时间 0）到该球迷换完自己最后一枚徽章为止，全队累计消耗的时间单位数（等于这一期间发生的换购总次数，该球迷换完那一刻的换购也计入）。
+数据范围：1 <= n <= 15000（n 为 medals 的长度），0 <= k < n；medals[i] 为十进制正整数字符串，开头最多带一个 + 号，可能含前导零（不含负号，实际数值大于 0），去掉正号与前导零后的数字位数为 1 到 15000 位，所有字符串总长度（含符号与前导零）不超过 100000。注意：单个球迷的需求量和最终总耗时均可能远超 64 位整数范围，请使用大整数处理。
+**输出格式**：返回总耗时的十进制字符串，不含正号与前导零。', '• medals：长度为 n 的字符串数组，medals[i] 表示初始下标为 i 的球迷需要换购的徽章数量
 • k：目标球迷在初始队伍中的下标（从 0 开始计数）', '返回初始下标为 k 的球迷换完全部徽章时的总耗时（以不含前导零和正号的十进制整数字符串表示）。', 'medalCompletionTime(medals: string[], k: int) -> string', NULL, '', NULL, '[]', '问题抽象
 n 个球迷按初始下标 0..n-1 排队，每人每次被服务 1 枚、耗时 1 单位，服务完立即离队，否则回到队尾。队内相对顺序永远是初始顺序的循环。给定需求量字符串数组与目标下标 k（0 <= k < n），求第 k 人服务完时的总耗时，以十进制字符串输出。n ≤ 15000，单个需求可达 15000 位十进制，答案远超 64 位，必须大数。
 
@@ -1952,6 +1977,11 @@ n ≤ 20，两种写法都是几十行，优先写思路二的并查集：模板
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('csdn:163718277', 'applied', 'graphs-trees', 1, '分层找节点', '["二叉树","BFS"]', 100, '基础', '1 秒', '262 MB', NULL, '给定一棵包含 n 个节点的二叉树，节点编号为 0 到 n - 1，其中根节点固定为 0。数组 values 给出了每个节点的值（values[i] 表示节点 i 的值），二维数组 edges 明确给出了树中的所有父子有向边 [parent, child]。
 定义根节点的深度为 0，根的子节点深度为 1，依此类推。
 **请去重并按升序返回深度恰好为 k 的全部节点值；超深返回空数组。**
+**规则**：
+1. 输入保证 edges 恰好包含 n−1 条边，0 号节点是这棵树唯一的根：每个非根节点恰好作为某个节点的子节点出现一次，因此每个节点至多有两个孩子、深度唯一确定，不会出现环或从 0 号节点无法到达的节点；边的记录顺序与深度无关。
+2. 深度只由从 0 号节点出发经过的父→子边数决定；k = 0 时返回根节点的值（即单元素数组 [values[0]]）。
+3. k 大于树的最大深度时（例如 n = 1 且 k ≥ 1，或 edges 为空且 k ≥ 1）返回空数组。
+4. 同一深度可能有多个节点取值相同，相同的值只保留一个；结果按“值”的大小升序排列，不是按节点编号顺序。
 数据范围：1 <= n <= 1000，-1000 <= values[i] <= 1000，0 <= k <= 1000。', '• n：树节点总数，节点编号为 0 到 n - 1
 • values：每个节点的值构成的数组
 • edges：父节点与子节点编号构成的二维数组
@@ -1984,6 +2014,10 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('csdn:163902695', 'applied', 'graphs-trees', 2, '二叉树守卫', '["二叉树","动态规划"]', 200, '进阶', '1 秒', '262 MB', NULL, '给定一棵二叉树 root，每个真实节点都带有在该节点布置守卫的正整数成本（即节点的值）。在某个节点布置一名守卫后，可以同时覆盖该节点自身、它的父节点以及它的左右直接子节点。
 **请布置守卫覆盖所有真实节点并求最小总成本；空树返回 0。**
 测试用例中的二叉树采用层序序列表示（以英文逗号分隔，空节点用 # 表示，末尾多余的 # 可省略）：按队列依次解析，先取首元素作为根节点，之后仅对队列中的真实节点依次读取左、右子节点，# 不进入队列。例如 1,#,2,3 表示根节点 1 的左子节点为空、右子节点为 2，节点 2 的左子节点为 3。
+**规则**：
+1. 守卫只能布置在真实节点上（# 位置不能布置）。同一节点重复布置会重复计费且不会多覆盖任何节点，因此最优方案中每个节点至多布置一名守卫；可以同时在多个不同节点各布置一名守卫，总成本为这些节点成本之和。
+2. 一个节点只要被任意一名守卫覆盖一次就算已覆盖，不需要重复覆盖；覆盖是相互的——在子节点布置守卫同样能覆盖其父节点，在父节点布置守卫能覆盖其两个直接子节点，但覆盖不到孙子节点。
+3. 空树（输入为空串，或只包含 # ）视为没有真实节点，返回 0。
 数据范围：真实节点数量在 0 到 1000 之间，树的最大深度不超过 1000，每个节点的守卫成本在 1 到 1000000 之间。', '• root：二叉树的根节点，每个节点的值表示在该节点布置守卫的成本', '返回一个整数，表示覆盖整棵二叉树所有真实节点所需的最小守卫总成本；空树返回 0。', 'minimumFogCost(root: TreeNode) -> int', NULL, '', NULL, '[]', '问题抽象
 输入一棵二叉树（真实节点数 ≤ 1000），节点值就是「在该节点布置守卫」的正整数成本。在节点 u 放守卫可以覆盖 u 自身、它的父节点和它的左右直接子节点。要求选一组节点放守卫，使全部真实节点都被覆盖且总成本最小；空树返回 0。约束是成本可大可小（1 ~ 10^6），所以不能按「层数或个数」贪心，只能做树形 DP。
 
@@ -2112,7 +2146,12 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 每经过一条通道的路径长度计为 1（例如从房间 1 经过房间 2 到达房间 3，共经过 2 条通道，路径长度为 2）。
 **请计算从房间 start 到 target 的最短路径长度（同点为 0，不可达返回 -1）。**
 注意通道列表中可能存在连接同一房间的自环，或连接同一对房间的多条重复通道。
-数据范围：1 <= n <= 10000；通道数量 m 满足 0 <= m <= min(n(n - 1) / 2, 100000)；每条通道 [u, v] 满足 1 <= u, v <= n；1 <= start, target <= n。', '• n：城堡中的房间总数，房间编号为 1 到 n
+**规则**：
+1. 路径长度等于经过的通道条数，每次经过一条通道计 1；结果取所有可能走法中的最小值。
+2. 自环 [u,u] 只在原地往返、重复通道等价于同一条无向边，二者都不会改变任何两个房间之间的最短距离，也不会把不连通的两组房间连通。
+3. m 是 edges 的元素个数（通道条数），因为允许自环与重复通道，m 不受“不同房间对的数目”限制，上界只看 100000。
+4. start 与 target 相同时，无论是否存在自环，答案都是 0（无需移动）；两者不同且不连通时返回 -1。
+数据范围：1 <= n <= 10000；通道数量 m 满足 0 <= m <= 100000（m = edges.length，允许包含自环与重复通道）；每条通道 [u, v] 满足 1 <= u, v <= n；1 <= start, target <= n。', '• n：城堡中的房间总数，房间编号为 1 到 n
 • edges：双向通道列表，每项包含两个房间编号，表示这两个房间之间有一条双向通道
 • start：出发房间的编号
 • target：宝藏所在房间的编号', '返回从房间 start 到房间 target 最少需要经过的通道数量；若起点与终点相同则返回 0，若无法到达则返回 -1。', 'shortestTreasurePath(n: int, edges: int[][], start: int, target: int) -> int', NULL, '', NULL, '[]', '问题抽象
@@ -2484,6 +2523,11 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 给定正整数上限 n 和严格递增的质数列表 nums。
 **请统计 1 到 n 中质因子全部属于 nums 的正整数个数。**
 特别地，数字 1 没有质因子，默认作为符合条件的数字计入统计结果。由于列表中给出的质数可能非常大（甚至超过 n），nums 中的每个质数均以不含符号和前导零的十进制字符串给出。
+**规则**：
+1. 质因子按“不同质数的集合”理解，质数的重数不影响判断：例如 4 = 2 × 2 的质因子集合为 {2}，只要 2 在 nums 中，4 就计入；12 = 2 × 2 × 3 的质因子集合为 {2, 3}，需要 2 和 3 都在 nums 中才计入。
+2. 每个符合条件的整数只统计一次。
+3. 质数列表的长度 m 就是 nums 的元素个数，不需要单独作为输入参数传入（机试输入首行的 n m 中，m 与 nums 的元素个数一致）。
+4. 某个质数若大于 n，则它不可能成为 1 到 n 内任何正整数的质因子，可视为对本次统计没有贡献，因此结果只由 nums 中不超过 n 的质数（以及数字 1）决定。
 数据范围：1 <= n <= 10^12；质数列表 nums 的长度 m 满足 1 <= m <= 5；nums 中的每项为 1 到 100 位十进制正整数字符串，保证确为质数且按数值严格递增。注意：统计上限 n 可达 10^12，且列表中的质数可能超过 64 位整数范围（大于 n 的质数显然无法整除 1 到 n 内的正整数），请留意大数判断与 64 位整数运算。', '• n：统计范围的正整数上限（统计 1 到 n 之间的正整数）
 • m：质数列表 nums 的长度（自测输入首行为 n m）
 • nums：严格递增的质数列表，每个质数以十进制字符串表示', '返回 1 到 n 之间所有质因子均在 nums 列表内的正整数数量（包含数字 1）。', 'countSmoothNumbers(n: long, nums: string[]) -> int', NULL, '', NULL, '[]', '问题抽象
@@ -2589,6 +2633,11 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 部分按钮还接有联动线路。关系 [u,v] 表示按下 u 时，灯 v 也翻转一次。灯 v 的变化不会继续触发按钮 v 的线路，只有实际按下的按钮才执行它的直接联动。
 
 需要把所有灯熄灭。先使按键总次数最少；若仍有多个方案，把各方案的按钮编号升序排列，取字典序最小的列表。比较两个等长列表时，从左到右找第一个不同位置，该位置编号较小的列表更小。
+
+**规则**：
+1. 一次按键的效果是「按钮自身与它的全部直接联动同时翻转」，所有翻转同时生效，最终灯状态只取决于按了哪些按钮，与按下顺序无关（联动只由“实际按下”触发，不会被灯的亮灭再次触发）。
+2. 同一按钮允许按多次，但按两次的效果相互抵消并且多计两次按键，因此在“按键总次数最少”的前提下每个按钮至多按一次，答案是一个不含重复编号的升序列表。
+3. 返回的列表是按钮编号；无解时返回 [-1]，这里的 -1 是“无解”的哨兵值，不是按钮编号。
 
 **请返回按键编号列表；初始全灭返回空数组，无解返回 [-1]。**', '• n：按钮和指示灯的数量，1≤n≤23
 • m：直接联动关系的条数，0≤m≤n(n-1)，m=links.length
@@ -3192,13 +3241,18 @@ m × n 的网格（m、n ≤ 1000，最多 10^6 格），每格有高度 h 和�
 
 机试建议
 考场上优先写思路二：把格子装进数组按高度排序，然后一次线性扫描做最长路，代码结构简单、不用维护手写栈，10^6 级别也过得去。只有当题目卡时间或有 10^7 规模、必须做到严格 O(m·n) 时，才写思路一的手写栈迭代 DFS（记住 ptr / acc / stack 三个数组的分工）。两条路都要先确认「严格增高」和「异色」两个条件写得一致，答案初值设为 1。');
-INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('hwod-20261211-10', 'mock', 'paper-02', 1, '路灯覆盖', '[]', 100, '基础', '1 秒', '256 MiB', '一星', '一条笔直道路上有 `n` 段需要夜间照明的路段 `roads`，每条路段记为 `[l, r]`，代表道路上的**连续实数闭区间**（即区间内的**每一个实数点**都必须被覆盖；当 `l == r` 时表示该路段退化为单个点）。
+INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('hwod-20261211-10', 'mock', 'paper-02', 1, '路灯覆盖', '[]', 100, '基础', '1 秒', '256 MiB', '一星', '一条笔直道路上有 `n` 段需要夜间照明的路段 `roads`，每条路段记为 `[l, r]`，代表道路上的**连续实数闭区间**（区间内每一个实数点都必须被覆盖；`l == r` 时退化为单个点）。所有端点 `l`、`r` 都是整数。
 
-每盏路灯只能安装在任意整数坐标 `pos` 上，其灯光能完整覆盖 `[pos - R, pos + R]` 这一连续实数闭区间（即每盏灯的有效实数覆盖跨度为 `2R`）。
+每盏路灯只能安装在**任意整数坐标** `pos` 上（可以装在没有任何照明需求的空白位置），灯光覆盖 `[pos - R, pos + R]` 这一连续实数闭区间，跨度为 `2R`。
 
-**请计算完整覆盖所有路段实数区间所需的最少路灯数量。**
+**计分规则（重要）**：
+1. 只有路段并集中的实数点需要被照亮，路段之间的空白**不要求照明**，灯照在空白处不额外扣分。
+2. **路灯不归属某一段路**：一盏灯的光照范围可以同时照亮多段路段上的点；两段之间的距离不超过 `2R` 时，同一盏灯（或同一条灯链）可以把它们一起覆盖。
+3. 只有跨不过去的远距离空档，才必须另起灯链。
 
-1 ≤ n ≤ 100000，1 ≤ l ≤ r ≤ 10^9，1 ≤ R ≤ 10^9；计算右边界延长时请注意使用 64 位整数防止溢出。', '• n：路段总数
+**请计算照亮所有路段上每一个实数点所需的最少路灯数量。**
+
+1 ≤ n ≤ 100000，1 ≤ l ≤ r ≤ 10^9，1 ≤ R ≤ 10^9；计算右边界与灯数时请注意使用 64 位整数防止溢出。', '• n：路段总数
 • R：单盏路灯的照射半径
 • roads：每行 [l, r] 的连续实数闭区间集合', '使所有路段并集中的全部实数点都被照亮所需安装的最少路灯数', 'minStreetLights(n: int, R: int, roads: int[][]) -> int', 'import java.util.*;
 
@@ -3215,31 +3269,41 @@ public class Solution {
     }
 }
 ', '模拟卷 02', NULL, '[]', '问题抽象
-输入 n 条实数闭区间 [l, r]（l == r 表示单点），灯只能装在整数点 pos，一盏灯照亮 [pos-R, pos+R]，等价于长度 2R 的实数覆盖段。要求用最少段数盖住所有区间的并集。n ≤ 1e5，端点和 R ≤ 1e9，故 2R、灯数 × 2R 都要用 long。三个隐藏要素：区间会重叠、包含、重复；端点相接也算连通；单点路段也要一盏灯。
+输入是一组端点均为整数的实数闭区间；灯只能装在整数坐标，单灯覆盖长度 2R 的实数区间。只有「路段并集中的实数点」需要被照亮，区间之间的空白不需要照明，因此灯可以照进空白、一条灯链可以连续跨过多段。求覆盖全部路段的最少灯数。
 
-思路一 · 增量覆盖指针（最优解）
-按左端点排序后只需要一个变量 reach，表示“到目前为止已经被照亮的最右实数点”。顺序扫每个区间 [l, r]：若 r ≤ reach，这段已被盖住，直接跳过；否则这段最左的未覆盖点是 from = max(l, reach)，从 from 往右等距铺 ceil((r - from) / 2R) 盏灯（结果不足 1 时补成 1，用来处理单点路段），铺完把 reach 推到 from + 灯数 × 2R。覆盖只能向右延伸，所以一趟扫描就能得到答案，也不必把合并后的区间存下来，额外指针空间是 O(1)。
+思路一 · 正向贪心（最优解）
+把所有区间按左端点排序，维护 reach = 已经连续照到的最右实数点（初始为 -∞）。
+逐个区间 [l, r]：
+1. 若 r ≤ reach，整段已被照亮，跳过；
+2. 否则本段最左的未照亮点是 start = max(l, reach)，从 start 起等距铺灯，需要 ceil((r - start) / 2R) 盏（结果为 0 时补成 1，处理 l == r 的单点）；
+3. 铺完把 reach 推到 start + 灯数 × 2R，下一段自动共享这条灯链，空白可以借道。
+复杂度 O(n log n)（排序）+ O(n)（扫描），额外空间 O(1)。
 
-思路二 · 合并极大覆盖区后整段取整（机试好记解）
-先把区间按左端点排序，再用 while 把重叠或端点相接（a[i][0] <= curR）的区间合并成互不相交的极大连续覆盖区；两块覆盖区之间至少隔开正的距离，一盏灯不可能同时照亮两段，因此可以逐段独立计数。对一段连续覆盖区 [l, r]，答案就是 ceil((r - l) / 2R)（0 补 1）。相比思路一，这里是先把合并结果显式算完再做一次除法，写法更贴近“先求并集、再数灯”的直白叙述，代价是多存一份合并结果。
+思路二 · 反向贪心（机试好记解）
+把区间按右端点从大到小排序，维护 low = 已经连续照到的最左实数点（初始为 +∞），从最右的未照亮点往左铺灯：
+1. 若 l ≥ low，整段已被照亮，跳过；
+2. 否则本段最右的未照亮点是 end = min(r, low)，需要 ceil((end - l) / 2R) 盏（0 补 1）；
+3. 铺完 low = end - 灯数 × 2R。
+它是思路一的镜像写法，边界条件对称，适合考场快速默写；两者时间复杂度相同。
 
 正确性说明
-1. 最优解：循环不变式是“扫过的部分中 [1, reach] 全部被照亮且用灯最少”。l > reach 时中间没有可借用的灯光，只能从 l 重新起算，而 ceil(跨度 / 2R) 既是下界（单灯最多覆盖 2R）又能由等距铺灯取到；l ≤ reach 时只需补 (reach, r]，从 reach 起铺灯同样是该前缀的最优铺法。故总灯数最优。
-2. 好记解：合并后各覆盖区互不相交，一盏灯无法跨越空隙，总灯数等于各段灯数之和；单段上“每盏灯覆盖不超过 2R”给出下界，从左端等距铺灯恰好达到下界，取整公式给出最优值，单点段补 1 也不漏。
+1. 正向贪心：设 p 为最左未照亮点，任何方案都必须有一盏灯覆盖 p，而覆盖 p 的灯右端最多到 p + 2R；把这盏灯移到 p + R 不会让任何已覆盖部分失效，右端也不会更短，故存在包含该灯的最优方案，归纳即得最优。
+2. 反向贪心同理：设 q 为最右未照亮点，覆盖 q 的灯左端最多到 q - 2R，把灯移到 q - R 即可，结论对称。
+3. 两段之间的空白不需要照亮，所以 reach/low 只代表「真实已照亮的范围」，灯跨空白不会浪费覆盖能力。
 
 复杂度对比
-最优解：时间 O(n log n)（排序 + 一次扫描），空间 O(n)（排序用的一份拷贝），指针额外空间 O(1)。
-好记解：时间 O(n log n)（排序 + 合并扫描），空间 O(n)（区间副本）。
+最优解：时间 O(n log n)，空间 O(1)（除输入排序）
+好记解：时间 O(n log n)，空间 O(1)（除输入排序）
 
 边界与易错点
-1. 单点路段 l == r 时 ceil(0 / 2R) = 0，必须补成 1，否则示例二会答错。
-2. 实数轴上端点相接也算连通，判据只能是 a[i][0] <= curR，不能写成 curR + 1。
-3. 2R 最大 2e9、灯数 × 2R 更大，必须用 long，用 int 会溢出成负数。
-4. 输入 n 与实际数组长度可能不一致，按 roads.length 遍历更安全。
-5. 重复区间、被完全包含的区间要能被正确吞掉，合并时右端点要取 max。
+1. 覆盖率是实数区间，不能只检查整数点：[[4,5],[6,7],[7,9]]、R = 1 的答案是 3 而不是 2，(5,6) 与 (6,7) 这样的空白必须被灯真正照亮。
+2. l == r 的单点路段 ceil(0 / 2R) = 0，必须补成 1，否则示例二会答错。
+3. 端点相接（下一段 l 恰好等于 reach）时该点已被照到，不能再起一盏。
+4. 不能把「间距 ≤ 2R 的区间合并成一个块再整体 ceil」当作答案：合并会丢掉灯与段的相对位置，容易出现多算或少算。
+5. 2R 最大 2e9，灯数 × 2R 更大，reach、low、总数都要用 long。
 
 机试建议
-优先写思路二：排序 → 合并 → 每段除法取整，一个模板加一个除法，出错概率最低，注意先处理 l == r 补 1。若想省内存或输入已有序，再换思路一的 reach 指针，但要把 l > reach 与 l ≤ reach 两种情形分开写。无论哪版，都把 span = 2R 用 long 计算（写成 2 * (long) R 或 2L），否则 int 会溢出成负数。');
+优先写思路二：排序 + 一次循环 + 一个向上取整，边界对称、抄写不易错。无论哪版，都把 span = 2R 用 long 计算，并且先写死「单点补 1」这条分支，再补 reach/low 的推进。');
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('hwod-20261211-11', 'mock', 'paper-02', 2, 'Agent 推理服务器空闲监控', '[]', 100, '基础', '1 秒', '256 MiB', '一星', '集群共有 `n` 台推理服务器与 `m` 个连续时间片（下标 `0` 到 `m - 1`）。二维矩阵 `loads[i][t]` 记录第 `i` 台服务器在时刻 `t` 的并发负载：值为 `0` 表示处于**空闲**状态，任意大于 `0` 的值表示处于**忙碌**状态。
 
 现有 `q` 次查询请求 `queries`，每次询问为 `[t, k]`，要求统计截至时刻 `t`（包含 `t` 本身），从时刻 `t` 往回数已经**连续**保持空闲状态不少于 `k` 个时间片（即从时刻 `t - k + 1` 到时刻 `t` 负载全部为 `0`）的服务器共有多少台（若 `k > t + 1`，显然没有任何服务器满足条件，该次结果为 `0`）。
@@ -3612,6 +3676,11 @@ INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, dif
 
 **请返回 `[状态码, 最优连续序列...]` 格式的结果数组。**
 
+**规则**：
+- 只含 1 个编号的子序列同样合法（此时没有需要检查的相邻差值），因此最优长度至少为 1；当 `seqs` 中不存在任何差值为 `1` 的元素对时，最优序列就是序列中最大的那个编号（长度为 1）；
+- 长度相同且结尾编号也相同的两条序列，其编号必然完全相同，所以『结尾编号更大』这一并列规则足以保证答案唯一；
+- 状态码只由最终选出的最优连续递增子序列的长度与 `threshold` 比较得出，与并列取舍无关。
+
 1 ≤ seqs.length ≤ 1024，1 ≤ seqs[i], threshold ≤ 1024。', '• seqs：按到达顺序排列的消息序号整数数组
 • threshold：评估网络状态良好的长度下限门限', '长度比最优连续递增子序列多 1 的数组：首项为 0 或 1 的状态码，后续依次还原最优连续递增子序列', 'longestConsecutiveMessages(seqs: int[], threshold: int) -> int[]', 'import java.util.*;
 
@@ -3706,9 +3775,11 @@ public class Solution {
 考场先写思路二：前缀和 + 每条查询二分，核心只有五行、不用离线，q = 1e5 也只有 1e5 次二分。若查询量更大再写思路一的离线排序 + 单调指针，但要记住“指针只前进”依赖 x 升序，且最后必须按原序回填。两版都要先把 long 写对。');
 INSERT INTO questions(id, collection_id, group_id, sort, title, tags, score, difficulty, time_limit, memory_limit, topic, description, input, output, method, starter_code, source, source_url, images, review) VALUES('hwod-20261211-02', 'mock', 'paper-05', 2, '魔法树能量收集', '[]', 100, '基础', '1 秒', '256 MiB', '一星', '一棵魔法二叉树上每个节点都蕴含整数能量值 `val`（可能为正数、负数或零）。只有当某条从根节点出发、一路走到某个**叶子节点**（左右子节点均为空）的完整路径上所有节点能量之和**恰好等于** `target` 时，该路径才是合法的收集路线。
 
-平台已定义并构建好 `TreeNode` 节点结构直接传入根节点 `root`（各语言的字段名以初始代码提示为准）。自测数据以层序紧凑序列形式表示树结构：例如 `[1, 2, 3, null, 4]` 表示根 `1` 的左孩子为 `2`、右孩子为 `3`，节点 `2` 无左孩子、右孩子为 `4`，叶子 `3` 的空孩子省略不写。
+平台已定义并构建好 `TreeNode` 节点结构直接传入根节点 `root`（各语言的字段名以初始代码提示为准）。自测数据以层序紧凑序列形式表示树结构：按层从上到下、同层从左到右依次列出各节点，每个节点的两个孩子都各占序列中的一个位置，缺失的孩子写作 `null`，并且**只省略序列末尾多余的 `null`**（位于序列中段的空孩子必须照常写出）。例如 `[1, 2, 3, null, 4]` 表示根 `1` 的左孩子为 `2`、右孩子为 `3`，节点 `2` 无左孩子、右孩子为 `4`（节点 `3` 与节点 `4` 都是叶子，它们的空孩子排在序列末尾，因此被省略）；只有一个节点的树写作 `[1]`。
 
 **请按先序遍历顺序返回所有路径和等于目标值的根到叶路径。**
+
+**规则**：路径必须从根节点开始、到叶子节点（左右孩子都为空）结束，中途经过的节点不能当作终点；节点值与 `target` 都可能为负数或零，因此不能因为当前路径和已经达到或超过 `target` 就提前停止向下搜索；输出的每条路径按其完整节点值序列给出，同一条路径只输出一次。
 
 0 ≤ 节点总数 ≤ 100，-10000 ≤ 节点值, target ≤ 10000；空树或无合法路径时返回空二维数组 `[]`。', '• root：二叉树根节点（支持空树）
 • target：路径节点和需恰好等于的目标值', '所有满足「根到叶节点总和 == target」的路径列表，按先左子树后右子树的遍历顺序列出；无解返回 []', 'findMagicTreePaths(root: tree, target: int) -> int[][]', 'import java.util.*;
@@ -11778,6 +11849,20 @@ INSERT INTO examples(question_id, sort, input, expected_output, explanation) VAL
     ]
   ]
 }', '2', '半径 R = 1（每盏灯盖实数跨度 2），两处孤立单点 [1, 1] 与 [5, 5] 间距为 4 > 2，一盏灯无法同时照亮两端，各需 1 盏灯共 2 盏。');
+INSERT INTO examples(question_id, sort, input, expected_output, explanation) VALUES('hwod-20261211-10', 2, '{
+  "n": 2,
+  "R": 1,
+  "roads": [
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      3
+    ]
+  ]
+}', '1', '两段间距 2，等于一盏灯的跨度 2R，把灯装在整数点 2 处即可同时照亮 [1, 1] 与 [3, 3]，一盏足够。');
 INSERT INTO examples(question_id, sort, input, expected_output, explanation) VALUES('hwod-20261211-11', 0, '{
   "n": 3,
   "m": 5,
@@ -14243,6 +14328,7 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:163902695', 3, '1,#,2,3', '[[1,null,2,3]]', '2', '2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164011718', 1, '0,1,-1,0,0', '[[0,1,-1,0,0]]', '3', '3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164011718', 2, '1,0,-1,0', '[[1,0,-1,0]]', '-1', '-1');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164011718', 3, NULL, '[[0,-1]]', '-1', '-1');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164011725', 1, '6 7
 2 3 1 2 4 3', '[6,7,[2,3,1,2,4,3]]', '3', '3');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164011725', 2, '3 11
@@ -14291,6 +14377,7 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164314780', 1, '1,5 4,6 8,15', '[[[1,5],[4,6],[8,15]]]', '[[1,6],[8,15]]', '1,6 8,15');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164314780', 2, '3,7 9,13', '[[[3,7],[9,13]]]', '[[3,7],[9,13]]', '3,7 9,13');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164314780', 3, '1,4 4,5', '[[[1,4],[4,5]]]', '[[1,5]]', '1,5');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164314780', 4, NULL, '[[[1,4],[5,6]]]', '[[1,4],[5,6]]', '1,4 5,6');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('csdn:164314887', 1, '3
 1 2
 3 1
@@ -15768,6 +15855,7 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
     ]
   ]
 }', '[[3,2,3],[[1,1],[2,2],[3,3],[0,0]]]', '[1,2,3]', '[1,2,3]');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261125-04', 4, NULL, '[[3,2,1],[[1,0],[0,1],[-1,0],[0,0]]]', '[1]', '[1]');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261125-05', 1, '{
   "goods": [
     [
@@ -16543,6 +16631,11 @@ INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VA
     ]
   ]
 }', '[2,1,[[1,1],[5,5]]]', '2', '2');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261211-10', 3, NULL, '[2,1,[[1,1],[3,3]]]', '1', '1');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261211-10', 4, NULL, '[3,1,[[1,1],[3,3],[5,5]]]', '2', '2');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261211-10', 5, NULL, '[2,2,[[1,2],[5,6]]]', '2', '2');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261211-10', 6, NULL, '[3,1,[[4,5],[6,7],[7,9]]]', '3', '3');
+INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261211-10', 7, NULL, '[1,3,[[1,10]]]', '2', '2');
 INSERT INTO testcases(question_id, idx, input, args, expected, expected_text) VALUES('hwod-20261211-11', 1, '{
   "n": 3,
   "m": 5,
@@ -20510,25 +20603,22 @@ INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, 
         }
     }
 }', 1, '2026-12-20 13:45:13');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164011718', 'exam', '机试好记解 · 从右往左逆推步数', 'f(i) 表示从 i 出发通关所需步数，next 越界则为 1，否则 f(next)+1，倒序填表得 f(0)，不模拟、无死循环风险；时间 O(n)，空间 O(n)。', 'java', 'import java.util.*;
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164011718', 'exam', '机试好记解 · 从右往左逆推步数', '倒序递推 f[i]，落点若是陷阱（含终点陷阱）判失败，越过终点直接通关 O(n)/O(n)', 'java', 'import java.util.*;
 
 public class Solution {
     public int sprintSteps(int[] tiles) {
         int n = tiles.length;
+        if (tiles[0] == -1) return -1;
         int[] f = new int[n];
         Arrays.fill(f, -1);
         for (int i = n - 1; i >= 0; i--) {
-            if (tiles[i] == -1) {
-                f[i] = -1;
-                continue;
-            }
-            if (i == n - 1) {
-                f[i] = 0;
-                continue;
-            }
-            int next = tiles[i] == 1 ? i + 2 : i + 1;
-            if (next >= n - 1) f[i] = 1;
-            else f[i] = f[next] == -1 ? -1 : f[next] + 1;
+            if (tiles[i] == -1) { f[i] = -1; continue; }
+            if (i == n - 1) { f[i] = 0; continue; }
+            int next = i + (tiles[i] == 1 ? 2 : 1);
+            if (next >= n) { f[i] = 1; continue; }            // 越过终点，通关
+            if (tiles[next] == -1) { f[i] = -1; continue; }   // 落点陷阱（含终点陷阱）
+            if (next == n - 1) { f[i] = 1; continue; }        // 落在安全的终点
+            f[i] = f[next] == -1 ? -1 : f[next] + 1;
         }
         return f[0];
     }
@@ -20942,28 +21032,32 @@ class Solution {
         return merged.toArray(new int[0][]);
     }
 }', 1, '2026-12-20 13:52:53');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314780', 'exam', '机试好记解 · 坐标标记扫描', '坐标不超过 150，标记被覆盖的整数点后顺序还原区间，不用排序和比较器；时间 O(n·C)，空间 O(C)。', 'java', 'import java.util.*;
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314780', 'exam', '机试好记解 · 两两合并直到收敛', '反复扫描任意两段，闭区间相交（含端点重合）就合并，直到没有可合并，再按起点排序 O(n^3)/O(n)', 'java', 'import java.util.*;
 
-class Solution {
+public class Solution {
     public int[][] mergeTerritories(int[][] originalLand) {
-        int max = 0;
-        for (int[] seg : originalLand) {
-            if (seg[1] > max) max = seg[1];
+        List<int[]> list = new ArrayList<>();
+        for (int[] seg : originalLand) list.add(new int[]{seg[0], seg[1]});
+        boolean changed = true;
+        while (changed) {
+            changed = false;
+            outer:
+            for (int i = 0; i < list.size(); i++) {
+                for (int j = i + 1; j < list.size(); j++) {
+                    int[] a = list.get(i), b = list.get(j);
+                    // 闭区间相交（含端点重合）：max(起点) <= min(终点)
+                    if (Math.max(a[0], b[0]) <= Math.min(a[1], b[1])) {
+                        a[0] = Math.min(a[0], b[0]);
+                        a[1] = Math.max(a[1], b[1]);
+                        list.remove(j);
+                        changed = true;
+                        break outer;
+                    }
+                }
+            }
         }
-        boolean[] used = new boolean[max + 2];
-        for (int[] seg : originalLand) {
-            for (int x = seg[0]; x <= seg[1]; x++) used[x] = true;
-        }
-        List<int[]> merged = new ArrayList<>();
-        int i = 0;
-        while (i <= max) {
-            if (!used[i]) { i++; continue; }
-            int start = i;
-            while (i + 1 <= max && used[i + 1]) i++;
-            merged.add(new int[]{start, i});
-            i++;
-        }
-        return merged.toArray(new int[0][]);
+        list.sort((a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]));
+        return list.toArray(new int[0][]);
     }
 }', 1, '2026-12-20 13:52:53');
 INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('csdn:164314887', 'optimal', '最优解 · 状态压缩 DP（按集合顺推）', 'dp[mask][last] 存已访问集合与终点位置的最短路程，按 mask 递增把未访问塔逐个并入，时间 O(n²·2^n)，空间 O(n·2^n)。', 'java', 'import java.util.*;
@@ -27650,14 +27744,13 @@ class Solution {
         }
     }
 }', 1, '2026-12-20 13:45:41');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-04', 'optimal', '最优解 · 容量为 k 的大顶堆筛选', '维护装「最差候选」的容量 k 大顶堆，超出即弹出最远者，最后倒序出堆得升序结果；时间 O(n·d + n log k)，空间 O(k)。', 'java', 'import java.util.*;
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261125-04', 'optimal', '最优解 · 容量为 k 的大顶堆筛选', '大顶堆按（距离远优先、同距编号大优先）淘汰，堆内保留 k 个最近且编号小的候选 O(n log k)', 'java', 'import java.util.*;
 
-class Solution {
+public class Solution {
     public int[] nearestVectors(int[] N, int[][] M) {
-        int n = N[0];
-        int d = N[1];
-        int k = N[2];
+        int n = N[0], d = N[1], k = N[2];
         int[] query = M[n];
+        // 大顶堆：堆顶是「最该被淘汰」的候选——距离更远者优先；距离相同时编号更大者优先
         PriorityQueue<long[]> heap = new PriorityQueue<>((x, y) ->
                 x[0] != y[0] ? Long.compare(y[0], x[0]) : Long.compare(y[1], x[1]));
         for (int i = 0; i < n; i++) {
@@ -27667,15 +27760,11 @@ class Solution {
                 dist += diff * diff;
             }
             heap.offer(new long[]{dist, i + 1});
-            if (heap.size() > k) {
-                heap.poll();
-            }
+            if (heap.size() > k) heap.poll();
         }
         int size = heap.size();
         int[] res = new int[size];
-        for (int i = size - 1; i >= 0; i--) {
-            res[i] = (int) heap.poll()[1];
-        }
+        for (int i = size - 1; i >= 0; i--) res[i] = (int) heap.poll()[1];
         return res;
     }
 }', 1, '2026-12-20 13:45:42');
@@ -28949,7 +29038,7 @@ public class Solution {
         return (int) now;
     }
 }', 1, '2026-12-20 14:16:31');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-10', 'optimal', '最优解 · 增量覆盖指针', '按左端点排序后用 reach 记录已照亮的最右点，每段只补右侧新增部分，时间 O(n log n)、指针额外空间 O(1)。', 'java', 'import java.util.*;
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-10', 'optimal', '最优解 · 正向贪心（单指针跨段共享）', '按左端点排序，维护 reach 单趟铺灯，灯链可跨空白 O(n log n)/O(1)', 'java', 'import java.util.*;
 
 public class Solution {
     public int minStreetLights(int n, int R, int[][] roads) {
@@ -28961,57 +29050,51 @@ public class Solution {
             a[i][1] = roads[i][1];
         }
         Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]));
-        long span = 2 * (long) R;
+
+        long span = 2 * (long) R;          // 一盏灯的实数覆盖跨度
+        long reach = Long.MIN_VALUE / 4;   // 已经连续照到的最右实数点
         long total = 0;
-        long reach = 0;
         for (int[] seg : a) {
             long l = seg[0];
             long r = seg[1];
-            if (l > reach) {
-                long need = (r - l + span - 1) / span;
-                if (need < 1) need = 1;
-                total += need;
-                reach = l + need * span;
-            } else if (r > reach) {
-                long need = (r - reach + span - 1) / span;
-                total += need;
-                reach += need * span;
-            }
+            if (r <= reach) continue;              // 整段都已被照亮
+            long start = Math.max(l, reach);       // 本段最左的未照亮点
+            long need = (r - start + span - 1) / span;   // 实数长度向上取整
+            if (need < 1) need = 1;                // l == r 的单点也要一盏灯
+            total += need;
+            reach = start + need * span;           // 灯链右端延伸，空白可以借道
         }
         return (int) total;
     }
-}
-', 1, '2026-12-20 14:16:26');
-INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-10', 'exam', '机试好记解 · 合并极大覆盖区后整段取整', '排序后合并重叠与相接路段，每段用 ceil(跨度 / 2R) 计数、单点段补 1，逻辑直白最适合默写。', 'java', 'import java.util.*;
+}', 1, '2026-12-20 14:57:11');
+INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-10', 'exam', '机试好记解 · 反向贪心（从最右未覆盖点往左铺灯）', '按右端点降序镜像贪心，排序 + 一次循环 + 向上取整 O(n log n)/O(1)', 'java', 'import java.util.*;
 
 public class Solution {
     public int minStreetLights(int n, int R, int[][] roads) {
-        int len = roads.length;
-        if (len == 0) return 0;
-        int[][] a = new int[len][];
-        for (int i = 0; i < len; i++) a[i] = new int[]{roads[i][0], roads[i][1]};
-        Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]));
+        int[][] a = new int[roads.length][2];
+        for (int i = 0; i < roads.length; i++) {
+            a[i][0] = roads[i][0];
+            a[i][1] = roads[i][1];
+        }
+        // 反向贪心：按右端点从大到小，从最右的未照亮点往左铺灯
+        Arrays.sort(a, (x, y) -> Integer.compare(y[1], x[1]));
 
         long span = 2 * (long) R;
+        long low = Long.MAX_VALUE / 4;   // 已经连续照到的最左实数点
         long total = 0;
-        int i = 0;
-        while (i < len) {
-            long l = a[i][0];
-            long r = a[i][1];
-            i++;
-            // 端点相接（a[i][0] == r）也要合并，实数轴上没有“隔一个点”的说法
-            while (i < len && a[i][0] <= r) {
-                if (a[i][1] > r) r = a[i][1];
-                i++;
-            }
-            long need = (r - l + span - 1) / span;
-            if (need < 1) need = 1;   // l == r 的单点路段也要一盏灯
+        for (int[] seg : a) {
+            long l = seg[0];
+            long r = seg[1];
+            if (l >= low) continue;            // 整段都已被照亮
+            long end = Math.min(r, low);       // 本段最右的未照亮点
+            long need = (end - l + span - 1) / span;
+            if (need < 1) need = 1;
             total += need;
+            low = end - need * span;
         }
         return (int) total;
     }
-}
-', 1, '2026-12-20 14:16:26');
+}', 1, '2026-12-20 14:57:11');
 INSERT INTO solutions(question_id, approach_key, approach_title, approach_desc, lang, code, verified, created_at) VALUES('hwod-20261211-11', 'optimal', '最优解 · 连空长度 + 后缀计数表', '预处理每台服务器各时刻连空片数，再按时刻建“连空 ≥ k”的后缀计数表，每次查询 O(1)。', 'java', 'public class Solution {
     public int[] queryIdleServers(int n, int m, int[][] loads, int q, int[][] queries) {
         int[][] run = new int[n][m];
