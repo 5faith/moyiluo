@@ -258,23 +258,35 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
 .sol-code .copy{position:absolute;top:8px;right:8px;font-size:11.5px;color:var(--text-3);border:1px solid var(--line);border-radius:7px;padding:2px 8px;background:var(--panel)}
 .sol-code .copy:hover{color:var(--brand);border-color:var(--brand)}
 .sols-empty{padding:14px 2px;color:var(--text-3);font-size:13px}
-.jhint{margin:10px 0 0;font-size:12px;color:var(--text-3)}
+.jhint{margin:10px 0 0;font-size:12.5px;color:var(--text-3)}
 .empty{padding:40px;text-align:center;color:var(--text-3);font-size:14px}
 .hide{display:none !important}
 
-/* ---------- judge ---------- */
-.jbar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.jbar .jmode{font-size:12px;color:var(--text-3);letter-spacing:.02em}
+/* ---------- judge (LeetCode 风格) ---------- */
+.jbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.jbar .jmode{font-size:12px;color:var(--text-2);background:var(--chip);border-radius:6px;padding:4px 9px;letter-spacing:.02em}
 .jbar .jspacer{flex:1}
-.jbtn{font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:10px}
-.jbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
-.jbtn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.jbtn{font-size:13px;color:var(--text-2);background:var(--panel-2);border:1px solid transparent;border-radius:8px;padding:7px 13px;transition:.15s}
+.jbtn:hover:not(:disabled){background:var(--chip);color:var(--text)}
+.jbtn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;padding:7px 20px}
 .jbtn.primary:hover:not(:disabled){color:#fff;filter:brightness(1.06)}
 .jbtn:disabled{opacity:.55;cursor:not-allowed}
-.editor{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg-soft)}
-.editor .ln{padding:12px 10px;text-align:right;color:var(--text-3);background:var(--panel-2);border-right:1px solid var(--line-soft);user-select:none;overflow:hidden;white-space:pre;min-width:46px}
-.editor .ln,.editor textarea{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
-.editor textarea{flex:1;min-height:200px;max-height:360px;padding:12px 14px;border:0;outline:none;resize:vertical;background:transparent;color:var(--text);white-space:pre;overflow:auto;tab-size:4}
+.editor{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel-2)}
+.editor .ln{
+  padding:16px 10px 16px 14px;text-align:right;color:var(--text-3);
+  background:transparent;user-select:none;overflow:hidden;white-space:pre;
+  min-width:54px;opacity:.6;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+.editor textarea{
+  flex:1;min-height:320px;max-height:480px;padding:16px 16px 16px 8px;border:0;outline:none;resize:none;
+  background:transparent;color:var(--text);white-space:pre;overflow:auto;tab-size:4;
+  font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+.editor textarea::-webkit-scrollbar{width:10px;height:10px}
+.editor textarea::-webkit-scrollbar-track{background:transparent}
+.editor textarea::-webkit-scrollbar-thumb{background:rgba(125,143,159,.45);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.editor textarea::-webkit-scrollbar-thumb:hover{background:rgba(125,143,159,.7);background-clip:padding-box}
+.editor textarea::-webkit-scrollbar-corner{background:transparent}
 .jstatus{margin-top:10px;padding:8px 12px;border-radius:9px;font-size:13px;background:var(--chip);color:var(--text-2)}
 .jstatus.ok{background:var(--brand-soft);color:var(--brand)}
 .jstatus.bad{background:var(--warn-bg);color:var(--warn)}
@@ -320,8 +332,8 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
   .ex-body pre{font-size:12px}
   .sol-code pre{font-size:12px}
   .sol-code .copy{position:static;display:block;width:max-content;margin:0 0 8px auto}
-  .editor .ln,.editor textarea{font-size:16px; line-height:1.5}
-  .editor textarea{min-height:170px; max-height:260px; padding:10px 12px}
+  .editor .ln{font-size:13px; line-height:1.65; min-width:44px; padding:14px 8px 14px 10px}
+  .editor textarea{font-size:13px; line-height:1.65; min-height:240px; max-height:340px; padding:14px 12px 14px 6px}
   .jcase pre{max-height:200px}
   .rich a{overflow-wrap:anywhere}
   .detail-main .rich p,.detail-main .rich li{max-width:none}
@@ -1090,6 +1102,7 @@ function judgeCardHtml(q){
       : (methodTextOf(q) ? '该题暂以标准输入 / 输出方式判题，函数签名仅供参考。' : '编写 Main 类，从标准输入读取数据并输出答案。');
   return `<div class="card" id="judgeCard">
     <h2>在线判题 · Java</h2>
+    <p class="jhint" style="margin:0 0 10px">${esc(hint)}</p>
     <div class="jbar">
       <span class="jmode">${esc(modeText)}</span>
       <span class="jspacer"></span>
@@ -1098,7 +1111,6 @@ function judgeCardHtml(q){
       <button class="jbtn" id="jRun">运行示例</button>
       <button class="jbtn primary" id="jSubmit">提交</button>
     </div>
-    <p class="jhint">${esc(hint)}</p>
     <div class="editor">
       <div class="ln" id="jLn" aria-hidden="true"></div>
       <textarea id="jCode" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Java 代码"></textarea>
