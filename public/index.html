@@ -169,8 +169,11 @@ main{min-width:0;display:flex;flex-direction:column}
 .detail-top .navbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
 .detail-top .navbtn:disabled{opacity:.4;cursor:not-allowed}
 .detail-top .module-wrap{position:relative;min-width:0}
-.detail-top .module-btn{display:inline-flex;align-items:center;gap:6px;max-width:min(52vw,440px)}
-.detail-top .module-btn .m-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--brand);font-weight:600}
+.detail-top .module-btn{display:inline-flex;align-items:center;gap:6px;max-width:min(60vw,560px)}
+.detail-top .module-btn .m-count{flex:none;font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:20px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.detail-top .module-btn .m-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--brand);font-weight:600;flex:none;max-width:min(22vw,200px)}
+.detail-top .module-btn .m-cur{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2);font-weight:400;max-width:min(28vw,260px)}
+.detail-top .module-btn .m-cur b{color:var(--text-3);font-weight:600;margin-right:5px;font-variant-numeric:tabular-nums}
 .detail-top .module-menu{
   position:absolute;top:calc(100% + 8px);left:0;z-index:6;min-width:280px;max-width:min(76vw,480px);
   max-height:min(62vh,440px);overflow:auto;background:var(--panel);border:1px solid var(--line);
@@ -267,7 +270,7 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
 .editor{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg-soft)}
 .editor .ln{padding:12px 10px;text-align:right;color:var(--text-3);background:var(--panel-2);border-right:1px solid var(--line-soft);user-select:none;overflow:hidden;white-space:pre;min-width:46px}
 .editor .ln,.editor textarea{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
-.editor textarea{flex:1;min-height:280px;padding:12px 14px;border:0;outline:none;resize:vertical;background:transparent;color:var(--text);white-space:pre;overflow:auto;tab-size:4}
+.editor textarea{flex:1;min-height:200px;max-height:360px;padding:12px 14px;border:0;outline:none;resize:vertical;background:transparent;color:var(--text);white-space:pre;overflow:auto;tab-size:4}
 .jstatus{margin-top:10px;padding:8px 12px;border-radius:9px;font-size:13px;background:var(--chip);color:var(--text-2)}
 .jstatus.ok{background:var(--brand-soft);color:var(--brand)}
 .jstatus.bad{background:var(--warn-bg);color:var(--warn)}
@@ -314,7 +317,7 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
   .sol-code pre{font-size:12px}
   .sol-code .copy{position:static;display:block;width:max-content;margin:0 0 8px auto}
   .editor .ln,.editor textarea{font-size:16px; line-height:1.5}
-  .editor textarea{min-height:220px; padding:10px 12px}
+  .editor textarea{min-height:170px; max-height:260px; padding:10px 12px}
   .jcase pre{max-height:200px}
   .rich a{overflow-wrap:anywhere}
   .detail-main .rich p,.detail-main .rich li{max-width:none}
@@ -783,6 +786,7 @@ function renderDetail(){
   const flat = [];
   scope.groups.forEach(gg => gg.questions.forEach(qq => flat.push({ q: qq, g: gg })));
   const idx = flat.findIndex(x => x.q.id === q.id);
+  const gIdx = Math.max(0, g.questions.findIndex(x => x.id === q.id));
 
   const chips = [];
   if (q.score) chips.push(`<span class="chip k">${q.score} 分</span>`);
@@ -817,7 +821,7 @@ function renderDetail(){
         <button class="back" id="back">← 返回列表</button>
         <div class="module-wrap">
           <button class="navbtn module-btn" id="moduleBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
-            <span>本模块：</span><span class="m-name">${esc(g.title)}</span><span>（${g.questions.length}）▾</span>
+            <span class="m-count">${g.questions.length}</span><span class="m-name">${esc(g.title)}</span><span class="m-cur"><b>${String(gIdx + 1).padStart(2, '0')}</b>${esc(q.title)}</span><span>▾</span>
           </button>
           <div class="module-menu hide" id="moduleMenu" role="listbox" aria-label="本模块题目">
             ${g.questions.map((qq, i) => `
