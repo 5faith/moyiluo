@@ -169,12 +169,15 @@ main{min-width:0;display:flex;flex-direction:column}
 .detail-top .navbtn:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
 .detail-top .navbtn:disabled{opacity:.4;cursor:not-allowed}
 .detail-top .module-wrap{position:relative;min-width:0}
-.detail-top .module-btn{display:inline-flex;align-items:center;gap:6px;max-width:min(60vw,560px)}
-.detail-top .module-btn .m-count{flex:none;font-size:11.5px;font-weight:500;color:var(--text-3);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.detail-top .module-btn .m-sep{flex:none;width:1px;height:12px;background:var(--line);opacity:.9}
-.detail-top .module-btn .m-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--brand);font-weight:600;flex:none;max-width:min(22vw,200px)}
-.detail-top .module-btn .m-cur{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2);font-weight:400;max-width:min(28vw,260px)}
-.detail-top .module-btn .m-cur b{color:var(--text-3);font-weight:600;margin-right:5px;font-variant-numeric:tabular-nums}
+.detail-top .module-btn{display:inline-flex;align-items:center;gap:8px;max-width:min(64vw,600px)}
+.detail-top .module-btn>span{display:inline-flex;align-items:center;line-height:1}
+.detail-top .module-btn .m-count{flex:none;font-size:12px;font-weight:500;color:var(--text-3);letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
+.detail-top .module-btn .m-sep{flex:none;align-self:center;width:1px;height:12px;background:var(--line)}
+.detail-top .module-btn .m-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--brand);font-weight:600;flex:none;max-width:min(22vw,200px);font-size:14px;line-height:1}
+.detail-top .module-btn .m-dot{flex:none;color:var(--text-3);font-size:12px;line-height:1;opacity:.65}
+.detail-top .module-btn .m-cur{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:500;max-width:min(30vw,280px);gap:5px;font-size:14px;line-height:1}
+.detail-top .module-btn .m-cur b{flex:none;font-size:12px;font-weight:600;line-height:1;color:var(--text-3);font-variant-numeric:tabular-nums}
+.detail-top .module-btn .m-caret{flex:none;align-self:center;font-size:10px;line-height:1;color:var(--text-3);margin-left:1px}
 .detail-top .module-menu{
   position:absolute;top:calc(100% + 8px);left:0;z-index:6;min-width:280px;max-width:min(76vw,480px);
   max-height:min(62vh,440px);overflow:auto;background:var(--panel);border:1px solid var(--line);
@@ -822,7 +825,7 @@ function renderDetail(){
         <button class="back" id="back">← 返回列表</button>
         <div class="module-wrap">
           <button class="navbtn module-btn" id="moduleBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
-            <span class="m-count">${g.questions.length} 题</span><span class="m-sep"></span><span class="m-name">${esc(g.title)}</span><span class="m-cur"><b>${String(gIdx + 1).padStart(2, '0')}</b>${esc(q.title)}</span><span>▾</span>
+            <span class="m-count">${g.questions.length} 题</span><span class="m-sep"></span><span class="m-name">${esc(g.title)}</span><span class="m-dot">·</span><span class="m-cur"><b>${String(gIdx + 1).padStart(2, '0')}</b>${esc(q.title)}</span><span class="m-caret">▾</span>
           </button>
           <div class="module-menu hide" id="moduleMenu" role="listbox" aria-label="本模块题目">
             ${g.questions.map((qq, i) => `
