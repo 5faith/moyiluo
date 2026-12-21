@@ -13,8 +13,11 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const INDEX_FILE = path.join(PUBLIC_DIR, 'index.html');
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 8787);
-const JAVA = process.env.JAVA || 'java';
-const JAVAC = process.env.JAVAC || 'javac';
+// JDK 路径优先取 JAVA_HOME，其次依赖 PATH，仍可用 JAVA / JAVAC 单独覆盖
+const JAVA_HOME = process.env.JAVA_HOME || '';
+const BIN_EXT = process.platform === 'win32' ? '.exe' : '';
+const JAVA = process.env.JAVA || (JAVA_HOME ? path.join(JAVA_HOME, 'bin', 'java' + BIN_EXT) : 'java');
+const JAVAC = process.env.JAVAC || (JAVA_HOME ? path.join(JAVA_HOME, 'bin', 'javac' + BIN_EXT) : 'javac');
 const DB_FILE = process.env.DB_FILE || DEFAULT_DB;
 
 const BODY_LIMIT = 512 * 1024;
@@ -384,7 +387,7 @@ function javaArgs(dir, extra = []) {
 
 function compileFailure(build, started) {
   if (build.spawnError) {
-    return { status: 500, body: { error: '无法启动 javac，请确认 JDK 已安装并在 PATH 中：' + build.spawnError.message } };
+    return { status: 500, body: { error: '无法启动 javac，请确认 JAVA_HOME 指向有效 JDK 或 javac 已在 PATH 中：' + build.spawnError.message } };
   }
   if (build.timedOut) {
     return {

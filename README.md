@@ -20,7 +20,7 @@
 | 依赖 | 要求 | 用途 |
 | --- | --- | --- |
 | Node.js | >= 22.5 | 启动服务、读写 SQLite |
-| JDK | 17+，`java` / `javac` 在 `PATH` 中 | 编译与运行判题代码 |
+| JDK | 17+，设置 `JAVA_HOME`，或 `java` / `javac` 在 `PATH` 中 | 编译与运行判题代码 |
 
 只有打包安卓安装包时才额外需要 Gradle 与 Android SDK，见[打包 APK](#打包-apk)。
 
@@ -184,11 +184,13 @@ gradle assembleDebug
 `PORT=9000 npm start`（Windows CMD 用 `set PORT=9000 && npm start`），再访问新端口。
 
 **判题提示找不到 javac**
-JDK 未安装或未加入 `PATH`，也可以显式指定：
+JDK 未安装，或 `JAVA_HOME` 未指向 JDK 且 `javac` 不在 `PATH` 中。优先指向 `JAVA_HOME`：
 
 ```bash
-JAVA="C:/Program Files/Java/jdk-21/bin/java" JAVAC="C:/Program Files/Java/jdk-21/bin/javac" npm start
+JAVA_HOME="C:/Program Files/Java/jdk-21" npm start
 ```
+
+Windows CMD 用 `set JAVA_HOME=C:\Program Files\Java\jdk-21 && npm start`；也可用 `JAVA` / `JAVAC` 单独覆盖可执行文件路径。
 
 **想重置题库数据**
 `npm run db:init` 会删除并重建 `data/app.db`，再导入 `db/seed.sql`。
