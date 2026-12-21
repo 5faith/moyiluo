@@ -271,11 +271,12 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
 .jbtn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;padding:7px 20px}
 .jbtn.primary:hover:not(:disabled){color:#fff;filter:brightness(1.06)}
 .jbtn:disabled{opacity:.55;cursor:not-allowed}
-.editor{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel-2)}
+.editor{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel-2);max-height:480px;align-items:stretch}
 .editor .ln{
   padding:16px 10px 16px 14px;text-align:right;color:var(--text-3);
   background:transparent;user-select:none;overflow:hidden;white-space:pre;
-  min-width:54px;opacity:.6;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  min-width:54px;max-height:480px;opacity:.6;
+  font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
 .editor textarea{
   flex:1;min-height:320px;max-height:480px;padding:16px 16px 16px 8px;border:0;outline:none;resize:none;
@@ -332,7 +333,8 @@ html[data-theme="dark"] .review{background:var(--panel-2)}
   .ex-body pre{font-size:12px}
   .sol-code pre{font-size:12px}
   .sol-code .copy{position:static;display:block;width:max-content;margin:0 0 8px auto}
-  .editor .ln{font-size:13px; line-height:1.65; min-width:44px; padding:14px 8px 14px 10px}
+  .editor{max-height:340px}
+  .editor .ln{font-size:13px; line-height:1.65; min-width:44px; max-height:340px; padding:14px 8px 14px 10px}
   .editor textarea{font-size:13px; line-height:1.65; min-height:240px; max-height:340px; padding:14px 12px 14px 6px}
   .jcase pre{max-height:200px}
   .rich a{overflow-wrap:anywhere}
