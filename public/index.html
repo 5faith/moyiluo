@@ -40,6 +40,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
 .sidebar{
   background:var(--panel); border-right:1px solid var(--line);
   display:flex; flex-direction:column; position:sticky; top:0; height:100vh;
+  /* sticky 会自建层叠上下文，不确定层级时折叠后的题目浮层会被后方定位元素（如 .sol-code）盖住 */
+  z-index:50;
 }
 .brand{padding:20px 20px 14px;display:flex;align-items:baseline;gap:10px}
 .brand b{font-size:19px;letter-spacing:.14em;font-weight:800}
